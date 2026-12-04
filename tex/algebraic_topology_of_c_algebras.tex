@@ -795,7 +795,7 @@ If both  $\varphi_1 : \sX_1\to \sX_2$ and $\varphi_2 : \sX_2 \to \sX_3$  are par
 The Definition \ref{part_top_defn} complies with the explained int the Appendix \ref{cat_part_map_sec} theory of partial maps.
 \end{remark}
 \begin{empt}\label{part_lat_empt}
-		Let   $\varphi: \mathscr L' \to  \mathscr L''$ be a homomorphism of  meet semi-lattices. Denote by 
+		Let   $\varphi: \mathscr L' \to  \mathscr L''$ be a homomorphism of nonunital meet semi-lattices. Denote by 
 		\be\label{semi_major_eqn}
 		\begin{split}
 	\mathfrak{Ultrafilters}\left(\mathscr L'' \right)_\varphi \bydef\\ \left\{\xi'' \in 	\mathfrak{Ultrafilters}\left(\mathscr L'' \right)\left| \exists L' \in\mathscr L'~~\exists L'' \in\mathscr L''~~ L'' \in \xi''\text{ AND } L'' \le \varphi\left( L'\right) \right.\right\}	
@@ -820,26 +820,27 @@ From \eqref{non_u1_eqn} it follows that there are $\la_0 \in \La$ then
 \end{split}
 \ee
 From \eqref{non_u2_eqn} it turns out that $\xi''$ is not an ultrafilter. it contradicts with the above hypothesis. This contradiction proves that $\xi'$ is an ultrafilter. Having $\xi'$ and $\xi''$   we  define the map 
-\be\label{non_u2_eqn}
+\bean
 \begin{split}
 \phi: \mathfrak{Ultrafilters}\left(\mathscr L'' \right)_\varphi \to \mathfrak{Ultrafilters}\left(\mathscr L'' \right),\\
 \phi\left(\xi'' \right) \bydef \xi'.
 \end{split}
-\ee
+\eean
 		
 \end{empt}
 \begin{rem}
 The set 	$\mathfrak{Ultrafilters}\left(\mathscr L'' \right)_\varphi$ given by \eqref{semi_major_eqn}  is an open subset of 	$\mathfrak{Ultrafilters}\left(\mathscr L'' \right)$,
 \end{rem}
 \begin{lemma}\label{part_lat_lem}
-	Under the hypothesis \ref{part_lat_empt} one has partial continuous map (cf. Definition \ref{part_top_defn}) 
+If  $\varphi: \mathscr L' \to  \mathscr L''$ be a homomorphism of nonunital meet semi-lattices then  there is the  partial continuous map (cf. Definition \ref{part_top_defn}) 
 		\be\label{lattice_partial_eqn}
 	\mathfrak{Ultrafilters}\left(\varphi \right) : \mathfrak{Ultrafilters}\left(\mathscr L'' \right)\to 	\mathfrak{Ultrafilters}\left(\mathscr L'\right).
 	\ee
 	given by the pair 
 	\be\label{lattice_partial_p_eqn}
 \left(  \mathfrak{Ultrafilters}\left(\mathscr L'' \right)_\varphi, \phi\right).	
-	\ee 
+	\ee
+	(cf. \ref{part_lat_empt}) 
 \end{lemma}
 \begin{proof}
 If 	$L'' \in  \mathscr L''$ and  $L' \in \mathscr L''$ with $\varphi\left(  L'\right) \ge L''$ then
@@ -866,7 +867,7 @@ From the hypothesis of this corollary it follows that $\mathfrak{Ultrafilters}\l
 	\item  unital commutative $C^*$-algebras and $*$-homomorphisms,
 	\item compact Hausdorff  spaces and continuous maps.
 \end{itemize} 
-!!!Here we would like construct a category such that objects of it are all $C^*$-algebras and a functor to the category of locally compact Hausdorff topological  spaces  and continuous maps.
+Here we would like construct a category such that objects of it are all $C^*$-algebras and a functor to the category of locally compact Hausdorff topological  spaces  and partial continuous maps.
 \subsection{Preliminaries}
 \paragraph{}
 	Let $A$ be a $C^*$-algebra. Denote by $A^{\sim}$ the unital $*$-algebra given by
@@ -917,6 +918,19 @@ where $L', L'' \subset A$ are closed ideals
 \begin{remark}\label{compact_rem}
 From the Lemma \ref{hausdorff_geland_eqn}  and the Proposition \ref{filted_conv_defn} it follows that the space  $\mathfrak{Ultrafilters}\left( A\right)$ is Hausdorff and compact.
 \end{remark}
+\begin{lemma}\label{top_lattices_iso_lem}
+	For any  compact Hausdorff space $\sX$ (cf. Definition \ref{top_locally_compact_defn}) there is an isomorphism of  meet-semilattices
+	\be
+	\begin{split}
+		\mathfrak{Lattice}_\sX : \mathfrak{Lattice}\left( C\left(  \sX\right)\right)\cong \mathfrak{Lattice}\left(\sX \right).
+		%	L \mapsto\sX \setminus \left\{x \in \sX | \forall a \in L \quad a(x) = 0\right\}.
+	\end{split}
+	\ee	
+	where  $\mathfrak{Lattice}\left(\sX \right)$ is the lattice of open subsets of $\sX$.
+\end{lemma}
+\begin{proof}
+	Any left ideal of  $C\left(  \sX\right)$ is a two-sided ideal. This lemma can be deduced from the proof of the Theorem \ref{gelfand-naimark_thm}.
+\end{proof}
 
 \begin{definition}\label{compactly_supported_defn}
 If $A$ is a $C^*$-algebra then an element $a \in A$ is {\it \textit{compactly} supported} if there is $b \in A_+$ such that $ab = a$. A closed left ideal $L\in \mathfrak{Lattice}\left( A\right)$ of $A$-lattice (cf. Definition \ref{lattice_a_defn}) is  {\it compactly  supported} if there is  $b \in A_+$ such that
@@ -959,7 +973,11 @@ From \eqref{cs_eqn} it follows that $a_\eps$ is compactly supported. Using this 
 \end{proof}
 Clearly that the set of compactly supported subsets of $\mathfrak{Lattice}\left( A\right)$ is a nonunital  meet {semi}-{lattice} (cf. Definition \ref{nu_lattice_defn})
 \begin{definition}\label{gelfand_space_defn}
-Denote by $\mathfrak{LatticeCompact}\left( A\right)\subset \mathfrak{Lattice}\left( A\right)$ the set of  compactly supported elements of $A$-meet-semilattice (cf. Definition \ref{compactly_supported_defn}). The space of ultrafilters of $\mathfrak{LatticeCompact}\left( A\right)$ (cf. Definition \ref{topology_l_defn}) is the {\it Gelfand space} of $A$. We denote it by $\mathfrak{Gelfand}\left( A\right)$.
+	If $A$ is a $C^*$-algebra then the {\it compactly supported semi-lattice  of} $A$ is the subset $\mathfrak{LatticeCompact}\left( A\right)$ of the set of $\mathfrak{Lattice}\left( A\right)$ (cf. Definition \ref{lattice_a_defn} containing all compactly supported elements of $A$-meet-semilattice (cf. Definition \ref{compactly_supported_defn}). The space of ultrafilters of $\mathfrak{LatticeCompact}\left( A\right)$ (cf. Definition \ref{topology_l_defn}) is the {\it Gelfand space} of $A$. We denote it by $\mathfrak{Gelfand}\left( A\right)$. For any $L \in \mathfrak{LatticeCompact}\left( A\right)$ denote by the given by 
+	\be\label{gelfand_space_eqn}
+	\mathfrak{Gelfand}\left( A\right)_L \bydef \left\{\xi \in 	\mathfrak{Gelfand}\left( A\right)| L \in \xi\right\}
+	\ee
+	open subspace of $\mathfrak{Gelfand}\left( A\right)$. 
 \end{definition}
 
 	\begin{lemma}\label{gelfand_u_compact_lem}
@@ -1002,9 +1020,31 @@ i.e. $A$ is not a maximal proper ideal of $A^+$. It is contradiction, from the c
 (c) Follows from the Lemma \ref{gelfand_u_compact_lem}.\\
 From the Theorem \ref{locally_compact_hausdorff_thm} it turns out that the space $\mathfrak{Gelfand}\left(A \right)$ is locally compact.
 \end{proof}
+\begin{lemma}\label{lem_g_lem} (Generalized commutative Gelfand theorem).
+	If $\sX$ is compact (cf. Definition \ref{top_compact_defn}), Hausdorff  space then  is a natural  homeomorphism $ \mathfrak{Gelfand}_\sX: \mathfrak{Gelfand}\left(C\left( \sX\right) \right)\cong \sX$, where  $\mathfrak{Gelfand}\left(C\left( \sX\right)\right)$ is the Gelfand space.
+\end{lemma}
+\begin{proof}
+	
+	From the Lemma \ref{top_lattices_iso_lem}  it turns out that for any locally compact space $\sX$ (cf. Definition \ref{top_locally_compact_defn}) there is an isomorphism of  meet-semilattices
+	
+	\bean
+	\begin{split}
+		\mathfrak{Lattice}_\sX : \mathfrak{Lattice}\left( C\left(  \sX\right)\right)\cong \mathfrak{Lattice}\left(\sX \right).
+		%	I \mapsto\sX \setminus \left\{x \in \sX | \forall a \in I \quad a(x) = 0\right\}.
+	\end{split}
+	\eean  
+	It follows that there is a homeomorphism 
+	$$
+	\mathfrak{Ultrafilters}_\sX : \mathfrak{Ultrafilters}\left( C\left(  \sX\right)\right)\cong \mathfrak{Ultrafilters}\left(\sX \right)
+	$$ 	
+	of spaces of ultrafilters. Now this lemma follows from the Proposition \ref{top_ultra_prop}.
+\end{proof}
+From the lemma \ref{lem_g_lem} and the Theorem \ref{gelfand_u_compact_thm} it turns out that 
+\begin{cor}\label{lem_g_cor} (Generalized commutative Gelfand theorem).
+	If $\sX$ is a locally compact, Hausdorff  space then  is a natural  homeomorphism $ \mathfrak{Gelfand}_\sX: \mathfrak{Gelfand}\left(C\left( \sX\right) \right)\cong \sX$, where  $\mathfrak{Gelfand}\left(C\left( \sX\right)\right)$ is the Gelfand space.
+\end{cor}
 
 \begin{remark}\label{topology_base_herdem}
-	Using the construction of the proof of the Lemma \ref{lat_lem} and Definition \ref{open_close_ideal_defn} one can replace  the semilattice $\mathfrak{Lattice}\left(A \right)$ with the semilattices of closed left, right  ideals of $A$.
 	Using the Lemma \ref{hered_ideal_lem} one can replace the closed left ideals in the Definition \ref{gelfand_space_defn} with right ones or hereditary $C^*$-subalgebras. For any  $\xi$ we use a following notation
 	\be\label{hered_ideal_eqn}
 	L \in \xi \quad \Leftrightarrow \quad B \bydef L \cap L^* \in \xi\quad \Leftrightarrow \quad L^* \in \xi.
@@ -1054,12 +1094,11 @@ $$
 L' \bydef \left\{ a \in A | \lim \left\| a - aa_\la\right\| = 0 \right\}
 $$
 then $L'= L_p$ is $p$-ideal (cf. Definition \ref{ideal_proj_defn}), so the map $L \mapsto p_L$ is surjective.
-!!!!
 \end{proof}
 \begin{notation}\label{normal_not}
 	If $A$ is an  $C^*$-algebra then we denote by  $\mathfrak{Normal}\left( A\right)$ the set of normal elements (cf. Definition \ref{normal_defn})
 \end{notation}
-\begin{theorem}\label{normali_one_one_c_thn}
+\begin{theorem}\label{normali_one_one_c_thm}
 	If $A$ is a $C^*$-algebra then  is the natural  continuous with respect to $C^*$-norm topology, bijective  map $\mathfrak{Normal}_A: \mathfrak{Normal}\left( A\right)\to C_0\left(\mathfrak{Gelfand}\left( A\right) \right)$ (cf. Notation \ref{normal_not}) such that
 	\be\label{normali_one_one_comm_eqn}
 \begin{split}
@@ -1122,11 +1161,7 @@ where $A_c \subset A$ is the left ideal of compactly supported elements (cf. Def
 	A_+ = \left\{a \in B \left| \mathfrak{Normal}_B|_{  B_+}\left(a \right)\left( x^+\right) = 0 \right.\right\}\quad \Rightarrow \quad \mathfrak{Normal}_B\left(A_+ \right) = C_0\left(\mathfrak{Gelfand}\left( A\right)  \right)_{\mathrm{s.a.}},\\
 	\mathfrak{Normal}_B\left(A_+ \right) = C_0\left(\mathfrak{Gelfand}\left( A\right)  \right)_{\mathrm{s.a.}}
 	\eean 
-	If $a \in A_+$ is such that $\mathfrak{Normal}_B\left(a\right) \in C_c\left(\mathfrak{Gelfand}\left( A\right)\right)_+$ there is $f \in C_c\left(\mathfrak{Gelfand}\left( A\right)\right)_+$ such that $\mathfrak{Normal}_B\left( a\right)  = \mathfrak{Normal}_B\left( a\right)f$.  From this fact it follows that
-	
-	
-	
-!!!!
+
 	
 	If $a \in C\left( \mathfrak{Normal}\left(B  \right)\right)$ then $b = b' + i b''$ where both $b'$ and $b''$ are self-adjoint and one has
 	\be\label{normali_comm_eqn}
@@ -1143,23 +1178,37 @@ where $A_c \subset A$ is the left ideal of compactly supported elements (cf. Def
 	\eean 
 	then the map $\mathfrak{Normal}_B$ satisfies to the condition \eqref{normali_one_one_st_eqn}. The conditions \eqref{normali_one_one_comm_eqn} and \eqref{normali_one_one_f_eqn} follow from the equation \eqref{normali_commbb_eqn} and the Theorem \ref{spectral_thm}.
 	
-	If $a \im A_c$ then from the Definition \ref{compactly_supported_defn} it follows that there is $b \in A_+$ with $a b = a$. If $f_{\frac{1}{2}}: \R\to \R$ is given by \eqref{f_eps_eqn} and  $b'\bydef 2 f_{\frac{1}{2}}\left(b \right) $ then one has
+	If $a \in A_c$ then from the Definition \ref{compactly_supported_defn} it follows that there is $b \in A_+$ with $a b = a$. If $f_{\frac{1}{2}}: \R\to \R$ is given by \eqref{f_eps_eqn} and  $b'\bydef 2 f_{\frac{1}{2}}\left(b \right) $ then one has
 		\bean
 		b'\in A_c,\\
 		a b' =a
 		\eean 
 		From the equation \eqref{normali_one_one_f_eqn} it follows that 
 		$$
-		\mathfrak{Normal}_A\left(b' \right)= 2 f_{\frac{1}{2}}\left(	\mathfrak{Normal}_A\left(b \right) \right) \in C_c\left( 	\mathfrak{Gelfanf}\left(A \right) \right).
+		\mathfrak{Normal}_A\left(b' \right)= 2 f_{\frac{1}{2}}\left(	\mathfrak{Normal}_A\left(b \right) \right) \in C_c\left( 	\mathfrak{Gelfand}\left(A \right) \right).
 		$$
 		From \eqref{normali_one_one_comm_eqn} ir turns out that
 			$$
-	\mathfrak{Normal}_A\left(a\right)= 	\mathfrak{Normal}_A\left(a\right)	\mathfrak{Normal}_A\left(a'\right)\in C_c\left( 	\mathfrak{Gelfanf}\left(A \right) \right), 
+	\mathfrak{Normal}_A\left(a\right)= 	\mathfrak{Normal}_A\left(a\right)	\mathfrak{Normal}_A\left(a'\right)\in C_c\left( 	\mathfrak{Gelfand}\left(A \right) \right), 
 	$$
 	i.e. the condition \eqref{normali_one_one_c_eqn} holds.
 	
 \end{proof}
-
+\begin{corollary}\label{comm_bsais_cor}
+	If $A$ is a $C^*$-algebra then for any $\xi \in \mathfrak{Gelfand}\left(A \right)$ there is a normal element  $a\in \mathfrak{Normal}\left(A \right)$ and the basis of neighborhoods of $\xi$ given by 
+	\bean
+	\left\{  \mathfrak{Gelfand}\left( A\right)_{ A C_\la} \right\}_{\la\in \La}
+	\eean  
+(cf. notation  \eqref{gelfand_space_eqn})	where  $C_\la$ is a $C^*$-subalgebra of generated by $a$ commutative $C^*$-subalgebra of $A$. 
+\end{corollary}
+\begin{proof}
+	If $\xi \in \mathfrak{Gelfand}\left( A\right)$ then there is $f \in C_0\left( \mathfrak{Gelfand}\left( A\right)\right)$ such that $f\left(\xi  \right)\neq 0$. The Theorem \ref{normali_one_one_c_thm} yields the unique normal element $a \in A$. Let $\left\{L_\la \right\}_{\la\in \La}$ be  a net of closed left ideals which generates an ultrafilter $\xi$. If    $C$ is generated by $a$ commutative $C^*$-subalgebra of $A$ and $C_\la \bydef C \cap L_\la$ then from 
+	\bean
+	\forall \la \in \La \quad AC_\la \subset L_\la
+	\eean 
+	it turns out that  the net  $\left\{C \cap L_\la \right\}_{\la\in \La}\subset \mathfrak{Comm}\left( A\right)$ generates the ultrafilter $\xi$
+	
+\end{proof}
 
 \subsection{The map to the spectrum}
 
@@ -1190,11 +1239,12 @@ where $A_c \subset A$ is the left ideal of compactly supported elements (cf. Def
 \paragraph{} If both  $A$ and $B$ are $C^*$-algebras then  there is the  natural homomorphism of nonunital meet-semilattices (cf. Definition \ref{nu_lattice_defn}) given by
 \be\label{lat_ab_hom_eqn} 
 \begin{split}
-	\mathfrak{Lattice}\left(\varphi \right) :	\mathfrak{Lattice}\left( A \right) \to 	\mathfrak{Lattice}\left( B  \right) ,\\
-\forall 	L_A\in \mathfrak{Lattice}\left(A\right)\quad \mathfrak{Lattice}\left(\varphi \right)\left( L_A\right)  \bydef \text{the $C^*$-norm closure of } B\varphi\left(L_A \right), 
+	\mathfrak{LatticeCompact}\left(\varphi \right) :	\mathfrak{LatticeCompact}\left( A \right) \to 	\mathfrak{LatticeCompact}\left( B  \right) ,\\
+\forall 	L_A\in \mathfrak{LatticeCompact}\left(A\right)\quad \mathfrak{LatticeCompact}\left(\varphi \right)\left( L_A\right)  \bydef \\ \bydef \text{the $C^*$-norm closure of } B\varphi\left(L_A \right), 
 \end{split}
 \ee
-where 	$\mathfrak{Lattice}\left( A  \right)$ and 	$\mathfrak{Lattice}\left( B  \right)$ is the $A$-semi-lattice and $B$-semi-lattice respectively (cf. Definition \ref{lattice_a_defn}).
+where 	$\mathfrak{LatticeCompact}\left( A  \right)$ and 	$\mathfrak{LatticeCompact}\left( B  \right)$ are
+compactly supported lattices  of $A$ and $B$ (cf. Definition \ref{gelfand_space_defn})
 \begin{lemma}\label{part_a_lem}
 If  both  $A$ and $B$ are  $C^*$-algebras, and  $\varphi :A \to B$ is an   $*$-homomorphism then one has:
 \begin{enumerate}
@@ -1323,7 +1373,7 @@ a_1 \otimes f_1 + ... + a_1 \otimes f_1\mapsto \left( x \mapsto a_1f_1(x) + ... 
 		\varphi_A : A^\sim \hookto C\left(\sX^\sim\right)  \otimes A^\sim,\\ 
 		\varphi_\sX : C\left( \sX^\sim\right) \hookto  C\left(\sX^\sim \right) \otimes A^\sim
 		\eean
-		are good (cf. Definition \ref{good_hom_defn}).
+		are nondegenerate(cf. Definition \ref{non_deg_hom_defn}).
 		So the Theorem \ref{good_thm}  yields surjective continuous maps
 		\bean
 		\varphi_A:		\mathfrak{Gelfand}\left(C\left(\sX^\sim, A^\sim \right) \right)\onto \mathfrak{Gelfand}\left(A^\sim  \right),\\
@@ -1359,63 +1409,15 @@ a_1 \otimes f_1 + ... + a_1 \otimes f_1\mapsto \left( x \mapsto a_1f_1(x) + ... 
 		\eean 
 		
 		\end{proof}
-				\begin{empt}\label{sp_empt}
-			Let $A$ be an  $C^*$-algebra. If $a \in A$ is a normal element then from the  Proposition \ref{sp_comm_prop} it follows that:
-			\begin{itemize}
-				\item the  generated by $a$ commutative  $C^*$-subalgebra of $A$ is isomorphic to $C_0\left( \mathfrak{Sp}_A\left(a \right)\right)$ so there is the natural injective $*$-homomorphism $\psi_a : C_0\left( \mathfrak{Sp}_A\left(x \right)\right)\hookto A$,
-				\item if $z\bydef \id_\C : \C \cong \C$ is the identical map then $\psi_a\left(a \right)= z|_{\mathfrak{Sp}_A\left(x \right)}$.
-			\end{itemize}
- The Lemma \ref{part_a_lem} yields the partial surjective continuous map $\varphi : \mathfrak{Gelfand}\left(A  \right) \onto \mathfrak{Sp}_A\left(x \right)$ (cf. Definition \ref{part_top_defn}). Suppose that the the partial surjective continuous map $\varphi$ is a pair  $\left( \sU, \phi\right)$ such that
-			\begin{itemize}
-				\item $\sU \subset  \mathfrak{Gelfand}\left(A  \right)$ is a subspace,
-				\item $\phi: \sU \to \mathfrak{Sp}_A\left(x \right)$ is a continuous map.
-			\end{itemize}
-			According to (ii) of the Lemma \ref{part_a_lem} the subspace $\sU$ is open.
-			We define 
-			\be\label{global_map_eqn}
-			\begin{split}
-			\mathfrak{Normal} !!!!(a)\in C_0\left(\mathfrak{Gelfand}\left(A  \right) \right),\\
-		\forall \xi \in \mathfrak{Gelfand}\left(A  \right) \quad 		\mathfrak{Normal} !!!!(a)\left(\xi \right)\bydef \begin{cases}
-		z|_{\mathfrak{Sp}_A\left(a \right)}\left( \phi^{1}\left(a \right) \right) & \xi  \in \sU\\
-		0 & \xi \in \mathfrak{Gelfand}\left(A  \right)\setminus \sU
-		\end{cases} 
-			\end{split}
-			\ee
-			\begin{lemma}
-			The given by the equation \eqref{global_map_eqn} is a bijection from the set of normal elements of $A$ and  $C_0\left(\mathfrak{Gelfand}\left(A  \right) \right)$
-			\end{lemma}
-			\begin{proof}
-			If $b \in C_0\left(\mathfrak{Gelfand}\left(A  \right) \right)$ then there is an injective $*$-homomorphism $\psi_b : C_0\left( \mathfrak{Sp}_{ C_0\left(\mathfrak{Gelfand}\left(A  \right) \right)}\left(x \right)\right)\hookto  C_0\left(\mathfrak{Gelfand}\left(A  \right) \right)$
-			\end{proof}
-			There is the natural injective $*$-homomorphism $C_0\left( \varphi\right): C_0\left( \mathfrak{Sp}_A\left(x \right)\right) \hookto C\left( \mathfrak{Gelfand}\left(A  \right)\right)$. One can consider $a$ as an element of  $C_0\left( \mathfrak{Sp}_A\left(x \right)\right)$ so one has a map
-			\be\label{global_map_eqn!}
-			\mathfrak{Normal} !!!!:	a \mapsto b \bydef C_0\left( \varphi\right)\left(a \right) 
-			\ee 
-			from the set of normal elements of $A$ to $C\left( \mathfrak{Gelfand}\left(A  \right)\right)$. 
-		\end{empt}
+		 \begin{definition}\label{connected_c_a_defn}
+			We say that a $C^*$-algebra $A$ is \textit{connected} if it cannot be represented as a direct sum  $A \cong A' \oplus A''$ of nontrivial $C^*$-algebras $A'$ and $A''$.
+			
+			% (the Gelfand spectrum of the center of $M\left( A\right) $ is connected). Let $A \subset B$ be a connected subalgebra. We say that $A$ is a \textit{connected component} of $B$ if  $1_{M\left( A\right) }$ lies in the center of $1_{M\left( B\right) }$.
+		\end{definition}
 		
-		\begin{empt}\label{sp_empt!}
-		Let $A$ be an unital $C^*$-algebra. If $a \in A$ is a normal element then the Proposition \ref{sp_comm_prop} yields the natural injective $*$-homomorphism $C_0\left( \mathfrak{Sp}_A\left(x \right)\right) \hookto A$. The Theorem \ref{good_thm} yields the natural surjective continuous map $\varphi : \mathfrak{Gelfand}\left(A  \right) \onto \mathfrak{Sp}_A\left(x \right)$. There is the natural injective $*$-homomorphism $C_0\left( \varphi\right): C_0\left( \mathfrak{Sp}_A\left(x \right)\right) \hookto C\left( \mathfrak{Gelfand}\left(A  \right)\right)$. One can consider $a$ as an element of  $C_0\left( \mathfrak{Sp}_A\left(x \right)\right)$ so one has a map
-		from the set of normal elements of $A$ to $C\left( \mathfrak{Gelfand}\left(A  \right)\right)$. 
-		\end{empt}
-		
-	\begin{lemma}\label{normal_map_lem} if $A$ is an unital $C^*$-algebra then one has:
-		\begin{enumerate}
-			\item [(i)]  the given by  \eqref{global_map_eqn} map $\mathfrak{Normal} !!!!$ is surjective,
-			\item[(ii)] there is a one-to-one correspondence between  self-adjoint elements $a \in A$ and bounded real-valued functions $b \in  C\left( \mathfrak{Gelfand}\left(A  \right), \R\right)$.
-		\end{enumerate}
- 	\end{lemma}
-	\begin{proof}!!! DELETE
-	\end{proof}
-	\begin{remark}
-	One has
-	\begin{equation}\label{unity_image_eqn}
-	\mathfrak{Normal} !!!!\left(1_A \right)= 1_{C\left( \mathfrak{Gelfand}\left(A  \right)\right)  } 
-	\end{equation}
-	\end{remark}
-\begin{definition}\label{covering_defn}
-		Let   $A$ and  $\widetilde{A}$ be  $C^*$-algebras.  An injective good     $*$-homomorphism $\lift: M(A) \hookto M\left( \widetilde{A}\right)$ (cf. Definition 
-		\ref{good_hom_defn}) is a \textit{noncommutative covering} if
+	\begin{definition}\label{covering_defn}
+		Let  both  $A$ and  $\widetilde{A}$ be connected $C^*$-algebras.  An injective nondegenerate   $*$-homomorphism $\lift: A \hookto M\left( \widetilde{A}\right)$ (cf. Definition 
+		\ref{non_deg_hom_defn}) is a \textit{noncommutative covering} if
 		the given by \eqref{gelfand_map_eqn}	
 		\be\label{covering_a_eqn}
 		\mathfrak{Gelfand}\left(\widetilde A \right)\xrightarrow{\mathfrak{Gelfand}\left(\lift \right)}\mathfrak{Gelfand}\left(A \right)
@@ -1429,12 +1431,8 @@ a_1 \otimes f_1 + ... + a_1 \otimes f_1\mapsto \left( x \mapsto a_1f_1(x) + ... 
 		
 	\end{definition}
 	
-	  \begin{definition}\label{connected_c_a_defn}
-		We say that a $C^*$-algebra $A$ is \textit{connected} if it cannot be represented as a direct sum  $A \cong A' \oplus A''$ of nontrivial $C^*$-algebras $A'$ and $A''$.
 		
-		% (the Gelfand spectrum of the center of $M\left( A\right) $ is connected). Let $A \subset B$ be a connected subalgebra. We say that $A$ is a \textit{connected component} of $B$ if  $1_{M\left( A\right) }$ lies in the center of $1_{M\left( B\right) }$.
-	\end{definition}
-		\begin{definition}\label{fund_defn}
+	 		\begin{definition}\label{fund_defn}
 		If both  $A$ and $\widetilde A$ are a connected $C^*$ -algebras (cf. Definition \ref{connected_c_a_defn})then a noncommutative covering $\lift: M\left( A\right)   \hookto M\left( \widetilde{A}\right) $ is \textit{universal}, if for any noncommutative covering   $\lift': M\left( A\right)   \hookto M\left( \widetilde{A}'\right) $ with connected $\widetilde A'$ there is natural noncommutative covering $\lift'': M\left( \widetilde{A}' \right) \hookto M\left( \widetilde{A}\right)$ with commutative diagram
 		\bean
 		\begin{tikzcd}
@@ -1454,7 +1452,7 @@ a_1 \otimes f_1 + ... + a_1 \otimes f_1\mapsto \left( x \mapsto a_1f_1(x) + ... 
 		From the Lemma \ref{lem_g_lem}  it follows that in case of commutative $C^*$-algebras the theory of coverings of $C^*$-algebras coincides with the theory of coverings of topological spaces.
 	\end{remark}
 	\begin{definition}\label{dixmier_douady_defn}
-		If both  $A$ and $B$ are $C^*$-algebras and $\varphi :M\left(  A\right) \to M\left( B\right)$ is a good $*$-homomorphism (cf. Definition \ref{good_hom_defn}) then the Theorem \ref{good_thm} it follows that there is a continuous map
+		If both  $A$ and $B$ are $C^*$-algebras and $\varphi :A \to M\left( B\right)$ is a nondegenerate $*$-homomorphism (cf. Definition \ref{non_deg_hom_defn}) then the Theorem \ref{good_thm} it follows that there is a continuous map
 		\be\label{gelfand_dd_map_eqn}
 		\mathfrak{Gelfand}\left(\varphi \right) :	\mathfrak{Gelfand}\left( B\right) \to \mathfrak{Gelfand}\left( A\right). 
 		\ee 
@@ -1463,48 +1461,33 @@ a_1 \otimes f_1 + ... + a_1 \otimes f_1\mapsto \left( x \mapsto a_1f_1(x) + ... 
 	\begin{remark}
 	The definition \ref{dixmier_douady_defn} is motivated by the discussed in the Section \ref{ctr_dd_sec} construction.
 	\end{remark}
-	
-	\section{Bohr space and Gelfand space}
+	\subsection{Bohr topos and physical meaning of Gelfand space}
 	\paragraph{}
-	 Let $A$ be an unital $C^*$-algebra. The Gelfand spectrum $\ulS(\uA)$ is a topos  (cf. Definition \ref{gelfand_spectrum_defn}) but it is not a topological space. If is naturally define a single  space  which contains the full information about  $\ulS(\uA)$. The natural way to define this space by the following equation 
-\be\label{bohr_lim_eqn}
-	G\left( A\right) \bydef \lim_{C \in \mathcal{C}(A)} \Sigma \left(C \right) = \varprojlim \Sigma \circ  \functor{\alg{A}} 
-\ee
-		where the limit  $ \varprojlim$ of functor is explained in the Appendix \ref{limits_of_functors_sec}. The lattice $\mathcal{C}(A)$ is not a directed partially ordered set, so the limit  \eqref{bohr_lim_eqn} should not always exist.		
-		However the Kochen-Specker Theorem \ref{prop:kochenspecker} implies a structural collapse. If \(A = \mathbb{M}_n(\mathbb{C})\) for $n \ge 3$ (e.g., standard matrix quantum mechanics), the colimit of \(\mathcal{C}(A)\) in commutative \(C^{*}\)-algebras should collapses to $0$, meaning this limit yields the trivial (empty) locale.  It means that in general  the Kochen-Specker Theorem yields an obstruction to the existence of the given by \eqref{bohr_lim_eqn}. Instead of of the limit  \eqref{bohr_lim_eqn} we will construct the Bohr space which accumulates all spaces $\left\{
-	 \Sigma \left(C \right)\right\}_{C \in \mathcal{C}(A)}$.
-	 \begin{definition}
-	 Let  $A$ be an unital $C^*$-algebra, and let $\mathfrak{Comm}\left( A\right)$ be  the meet-semilattice (cf. Definition \ref{lattice_defn}) of commutative $C^*$-subalgebras of $A$. The {\it pre}-{\it Bohr space} of $A$ (write $\mathfrak{PreBohr}\left(A \right)$ ) is the { space of ultrafilters} of $\mathfrak{Comm}\left( A\right)$ (cf. Definition \ref{lattice_s_defn}).   The \textit{Bohr space} $\mathfrak{Bohr}\left(A \right)$ of $A$ is the universal Hausdorff  quotient space of $\mathfrak{PreBohr}\left(A \right)$ (cf. Definition \ref{blowing_uni_h_defn}), i.e. $\mathfrak{Bohr}\left(A \right)\bydef \mathfrak{Hausdorff}\left(\mathfrak{PreBohr}\left(A \right) \right)$ (cf. equation \eqref{hausdorff_funct_eqn}).
-	 \end{definition}
-	 For any $C \in  \mathcal{C}(A)$ there is the natural inclusion $ \phi_C : \Sigma \left(C \right)\hookto \mathfrak{Bohr}\left(A \right)$. If $\left\{\sX_\la\subset \mathfrak{Bohr}\left(A \right)\right\}_{\la \in \La}$ is a set of finite unions given by
-	 \bean
-	 \forall \la \in \La\quad \exists ~C_1, ..., C_n \in \mathcal{C}(A)\quad \sX_\la = \Sigma \left(C_1 \right) \cup ... \cup \Sigma \left(C_n \right)
-	 \eean
-	 then the set $\left\{\sX_\la\right\}$ is directed (cf. Definition \ref{directed_set_defn}). Moreover one has
-	 \be \label{bohr_invlim_eqn}
-	 \mathfrak{Bohr}\left(A \right)= \varprojlim_{\la\in \La} \sX_\la
-	 \ee
-	 (cf. Definitions \ref{colim_defn} and \ref{top_init_defn})
-	 The equation \eqref{bohr_lim_eqn} can be regarded as a correct proxy of the \eqref{bohr_lim_eqn} one. From the Theorem \ref{good_thm} it turns out that for any $C \in \mathcal{C}(A)$ there is a surjective continuous map
-	 \be\label{bohr_c_eqn} 
-	 \mathfrak{Gelfand}\left( A \right)\onto	 \Sigma \left(C \right).
-	 \ee
-	Using  \eqref{bohr_c_eqn} one can construct following surjective continuous  maps
-	\bean
-	\forall \la \in \La \quad  \mathfrak{Gelfand}\left( A \right)\onto \sX_\la
-	\eean
-	and taking into account \eqref{bohr_invlim_eqn} one has the natural surjective continuous map
-			\be\label{gelfand_to_bohr_eqn}
-	\mathfrak{Gelfand}\left( A \right)\onto \mathfrak{Bohr}\left( A \right)
-	\ee
+	Here we prove that Gelfand space comes from the Bohr topos by refinement of the topology, i.e. the Bohr topos is a subcategory of the category of sheaves on the Gelfand space.
+	\begin{lemma}
+	If $A$ is a $C^*$-algebra  and $\mathfrak{Comm}\left( A\right)$ is nonunital meet-semilattice of  commutative $C^*$-subalgebras of $A$ (cf. Definition \ref{nu_lattice_defn}) then there is the natural homeomorphism between the  the space of ultrafilters $\mathfrak{Ultrafilters}\left( \mathfrak{Comm}\left( A\right)\right)$  of  $\mathfrak{Comm}\left( A\right)$ (cf. Definition \ref{topology_l_defn}) and Gelfand space $\mathfrak{Gelfand}\left( A\right)$ of $A$ (cf. Definition \ref{gelfand_space_defn}).
+	\end{lemma}
+	\begin{proof}
+			There is the natural homomorphism of lattices 
+		\bean
+		\varphi	: \mathfrak{Comm}\left( A\right) \to \mathfrak{LatticeCompact}\left( A\right),\\
+		C \mapsto AC
+		\eean 
+		where $\mathfrak{LatticeCompact}\left( A\right)$ compactly supported semi-lattice  of $A$. According to the Lemma \ref{part_lat_lem} one has  the natural  partial continuous map (cf. Definition \ref{part_top_defn}) 
+		\bean
+	\psi : \mathfrak{Ultrafilters}\left( \mathfrak{Comm}\left( A\right)\right)\to  \mathfrak{Gelfand}\left( A\right)
+	\eean 
+	If $\eta \in \mathfrak{Ultrafilters}\left( \mathfrak{Comm}\left( A\right)\right)$ and $\eta$ is represented by a net $\left\{C_\la\right\}_{\la \in \La}\subset \mathfrak{Comm}\left( A\right)$ then from  \ref{part_lat_empt} it follows that the net $\left\{AC_\la\right\}_{\la \in \La}\subset \mathfrak{LatticeCompact}\left( A\right)$ generates an ultrafilter $ \xi\bydef \psi \left( \eta\right)$.
+	  
+	If $\xi \in \mathfrak{Gelfand}\left( A\right)$ then the Corollary \ref{comm_bsais_cor} yields a commutative $C^*$-subalgebra $C\subset A$ such that there is  basis of neighborhoods of $\xi$ given by 
+	\be\label{nbas_eqn}
+	\left\{  \mathfrak{Gelfand}\left( A\right)_{ A C_\la} \right\}_{\la\in \La},
+	\ee 
+	The net $\left\{C_\la\right\}_{\la \in \La}\subset \mathfrak{LatticeCompact}\left( A\right)$ generates an ultrafilter in $\mathfrak{Ultrafilters}\left( \mathfrak{Comm}\left( A\right)\right)$ so one has the natural map $\xi \mapsto\eta$.
 	
-	 
-	 		\begin{remark}
-		If $A$ is an unital commutative $C^*$-algebra then the natural surjective map \eqref{gelfand_to_bohr_eqn}
-	is a homeomorphism.  It is not known whether the map \eqref{gelfand_to_bohr_eqn}is a homeomorphism for any unital  $C^*$-algebra $A$.
-		\end{remark}
-	
-		
+The maps $\eta \mapsto \xi$ and $\xi \mapsto \eta$ are mutually inverse, i.e $\psi$ is a bijection. The equation  \eqref{nbas_eqn} means that the basis of neighborhoods which comes from $\mathfrak{Gelfand}\left( A\right)$ is equivalent to $\mathfrak{Ultrafilters}\left( \mathfrak{Comm}\left( A\right)\right)$. So from (c) of the Theorem \ref{top_continuous_thm}	it turns out that $\psi$ is a homeomorphism.
+	\end{proof}
+!!! DISCUSSION !!!	
 		
 	\section{Gelfand space and $K$-theory}
 		\subsection{Basic constructions}
@@ -1527,9 +1510,9 @@ a_1 \otimes f_1 + ... + a_1 \otimes f_1\mapsto \left( x \mapsto a_1f_1(x) + ... 
 	\end{split}
 	\ee
 	The diagram \eqref{ba_eqn} yields the exact sequence
-		\bean
+		\be\label{unity_k0_eqn}
 	\{0\}\hookto K_0\left( A\right) \xrightarrow{\phi} K_0\left(A^+\right)\xrightarrow{\psi}\Z \onto \{0\}
-	\eean
+	\ee
 	such that
 	\be\label{unity_k_eqn}
 	\forall x \in K_0\left(A \right)\quad \forall z \in \Z \quad  \psi\left(z \left[1_A\right] + \phi\left(x \right)  \right) = z.
@@ -1550,32 +1533,105 @@ a_1 \otimes f_1 + ... + a_1 \otimes f_1\mapsto \left( x \mapsto a_1f_1(x) + ... 
 		
 	\end{definition}
 \begin{empt}\label{k_0_constr_empt}
-If $A$ is a $C^*$-algebra  then for any $n \in \N$ there is the natural inclusion
+	
+If   $A$ is  a stable $C^*$-algebra (cf. Definition \ref{stable_ca_defn}) then for any $n \in \N$ there is $*$-isomorphism 
+\be\label{m_stable_eqn}
+A \cong \mathbb{M}_n \left( A\right) 
+\ee
+If $M_\infty\left( A^+\right)$ is given by the Definition \ref{m_inf_defn}  then any projection $s \in M_\infty\left( A^+\right)$ can be represented  by the following way
+$$
+s = k 1_{\mathbb{M}_n \left( A\right)} + q
+$$
+where $k \in \C$ and $q \in \mathbb{M}_n \left( A\right)$.
+From 
 \bean
-\mathbb{M}_n\left(A \right)\hookto \K\left( A\right)\cong A \otimes \K,\\
-a \mapsto \mathrm{diag}\left(a, 0 \right).
-\eean
-(cf. Definition \ref{m_inf_defn}). Any projection $p \in \mathbb{M}_n\left(A \right)$ yields a projection $p_\infty \in A \otimes \K$. From the Proposition \ref{open_closed} it follows that $p_\infty \in \left( A \otimes \K\right)^{**}$ is open and close, from $p_\infty p_\infty= p_\infty$ and  it follows that $p_\infty \in \left( A \otimes \K\right)^{**}$ is compact (cf. Definition \ref{compact_p_defn}). From the Lemma \ref{normal_map_lem} it turns out that $\mathfrak{Normal} !!!!\left( p_\infty\right)$ is represented by continuous map $\mathfrak{Gelfand}\left(A \otimes \K \right) \to \R$. From the construction \ref{global_map_eqn} it follows that $\mathfrak{Sp}_{C_0\left(\mathfrak{Gelfand}\left(A \otimes \K \right) \right)}\left(\mathfrak{Normal} !!!!\left( p_\infty\right) \right)=\mathfrak{Sp}_{A \otimes \K}\left(p_\infty \right)= \left\{0,1\right\}$ it follows that $\mathfrak{Normal} !!!!\left( p_\infty\right)$ is a projection. The projection $p_\infty$ is compact, so from the Corollary \ref{gelfand_compact_cor} it follows that the support of $\mathfrak{Normal} !!!!\left( p_\infty\right)$ is compact. According to the  Shilov idempotent Theorem (cf. Appendix \ref{commutative_k_empt}) any projection in $C_0\left(\mathfrak{Gelfand}\left(A\otimes \K \right) \right)$ corresponds to an element of the group of the sheaf cohomology 
-\bean 
-H^0_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right); \Z \right)\cong  C_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right); \Z \right)
+s^2 = \left( k 1_{\mathbb{M}_n \left( A\right)^+} + q\right)^2= k^2 1_{\mathbb{M}_n\left(A \right)^+}  + 2k q + q^2  
 \eean 
-with compact support (cf. Appendix \ref{commutative_k_empt}). 
+it follows that  $s^2 = s$ if and only if one of following two options hold
+\be\label{s1_m_eqn}
+	\begin{split}
+		s = 1_{\mathbb{M}_n \left( A\right)^+}- q,\\
+		q^2 = q 
+	\end{split}
+	\ee 
+\be\label{s2_m_eqn}
+	\begin{split}
+		s = q,\\
+		q^2 = q 
+	\end{split}
+	\ee 
+where $q \in \mathbb{M}_n \left( A\right)$.
+From \eqref{m_stable_eqn} it follows that any projection in $M_\infty\left( A^+\right)$ can be represented by one of both 
+\be\label{s1_eqn}
+	\begin{split}
+		s = 1_{A^+}- q,\\
+		q^2 = q 
+	\end{split}
+	\ee 
+	\be\label{s2_eqn}
+		\begin{split}
+			s = q,\\
+			q^2 = q 
+		\end{split}
+		\ee 
+		where $q \in A$.
+		From  the Theorem \ref{normali_one_one_c_thm} it follows that  any projection  $p \in A^+$ uniquely depends of a projection $\mathfrak{Normal}_{A_+}\left( p\right) \in C\left( \mathfrak{Gelfand}\left( A^+ \right)\right)$. Using this circumstance one has the natural isomorphisms
+		\be\label{k_000_eqn}
+		K_0\left(A^+ \right) \cong K_0\left( C\left( \mathfrak{Gelfand}\left( A^+ \right)\right)\right) \cong  K^0\left( \mathfrak{Gelfand}\left( A^+ \right)\right).
+		\ee
+According to the  Shilov idempotent Theorem (cf. Appendix \ref{commutative_k_empt})  any projection in $\mathfrak{Gelfand}\left( A^+ \right)$ corresponds to an element 
+ of the group of the sheaf cohomology 
+\be\label{h0_eqn}
+H^0\left(\mathfrak{Gelfand}\left( A^+ \right); \Z \right)\cong  C\left(\mathfrak{Gelfand}\left( A^+\right)  ; \Z \right).
+\ee
+In the above equation we use functors  $H^0$ and $C$ instead $H^0_c$ and $C_c$ since the space $\mathfrak{Gelfand}\left( A^+ \right)$ is compact (cf. Lemma  \ref{gelfand_u_compact_lem}). 
+Taking into account the Definition \ref{k00_defn}  one has
+\be\label{k_00_h_eqn}
+K_{00}\left( A^+\right) \cong K_0\left(A^+ \right) \cong H^0\left(\mathfrak{Gelfand}\left( A^+ \right); \Z \right)/\sim~~ \cong  C\left(\mathfrak{Gelfand}\left( A^+\right)  ; \Z \right)/\sim
+\ee
+where the $\sim$ means the equivalence of $A^+$-modules.
+Usage of the equations \eqref{long_pair_eqn} and \eqref{setmunus_h_eqn} one can construct the following exact sequence
+\be
+\begin{split}
+\{0\} \hookto H^0_c\left(\mathfrak{Gelfand}\left( A^+ \right)\setminus \{\xi_+\} ; \Z\right) \hookto  H^0\left(\mathfrak{Gelfand}\left( A^+ \right) ; \Z\right)\onto\\\onto  H^0\left(\{\xi_+\} ; \Z\right)\onto \{0\}
+\end{split}
+\ee
+cf. proof ot the Theorem \ref{gelfand_u_compact_thm}. From the Theorem \ref{gelfand_u_compact_thm} it follows that $\mathfrak{Gelfand}\left( A^+ \right)\setminus \{\xi_+\} \cong \mathfrak{Gelfand}\left( A\right)$. From  $ H^0\left(\{\xi_+\} ; \Z\right)\cong \Z$ the equation \eqref{k_00_h_eqn} and the diagram \ref{ba_eqn}
+one has the following commutative diagram
+\bean\label{baa_eqn} 
+\begin{tikzcd}
+	\{{0}\}\arrow[r]& K_0\left(A \right) \arrow[r] \arrow[d, dashed]& K_0\left(A^+ \right) \arrow[r] \arrow[d, equal] &  \Z \arrow[r]\arrow[d, equal]& \{{0}\}\\
+	\{{0}\}\arrow[r]& H_c^0\left(\mathfrak{Gelfand}\left( A \right); \Z \right)/\sim \arrow[r] &  H^0\left(\mathfrak{Gelfand}\left( A^+ \right); \Z \right)/\sim \arrow[r] & \Z \arrow[r]& \{{0}\}
+\end{tikzcd}
+\eean
+The above diagram and the 5 lemma yields the following isomorphism 
+\be\label{k0h0_eqn}
+K_0\left( A\right)\cong  H_c^0\left(\mathfrak{Gelfand}\left( A \right); \Z \right)
+\ee 
+Using the equation \eqref{k_000_eqn} one can construct the diagram 
+\bean\label{baaz_eqn} 
+\begin{tikzcd}
+	\{{0}\}\arrow[r]& K_0\left(A \right) \arrow[r] \arrow[d, dashed]& K_0\left(A^+ \right) \arrow[r] \arrow[d, equal] &  \Z \arrow[r]\arrow[d, equal]& \{{0}\}\\
+	\{{0}\}\arrow[r]& K^0\left(\mathfrak{Gelfand}\left( A \right)\right) \arrow[r] &  K^0\left(\mathfrak{Gelfand}\left( A^+ \right)\right)\arrow[r] & \Z \arrow[r]& \{{0}\}
+\end{tikzcd}
+\eean
+which yields the natural isomorphism
+\be\label{k0k0_eqn}
+K_0\left( A\right)\cong  K_0\left(C_0\left( \mathfrak{Gelfand}\left( A \right) \right)\right) \cong  K^0\left( \mathfrak{Gelfand}\left( A \right) \right).
+\ee 
+
 In result one has the following theorem 
 \end{empt} 
 \begin{theorem}
 	If $A$ is an unital $C^*$-algebra then one has
 	\begin{enumerate}
-		\item [(i)] For any finitely generated projective $A$-modules there is an element of $H^0_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right)\right)$.
-		\item[(ii)] \be\label{k_00_eqn}	K_0\left(A \right) \cong H^0_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right); \Z \right)/\sim
+		\item [(i)] For any finitely generated projective $A$-module there is an element of $H^0_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right)\right)$.
+		\item[(ii)] \be\label{k_00_eqn}	K_0\left(A \right)  \cong  K^0\left( \mathfrak{Gelfand}\left( A \right) \right)\cong  H^0_c\left(\mathfrak{Gelfand}\left( A \right); \Z \right)/\sim
 		\ee
 		where the equivalence relation $\sim$ corresponds to isomorphisms of  $A$-modules.
 		
 	\end{enumerate}
 \end{theorem}
-\begin{proof}
-	(i) Follows from the construction \ref{k_0_constr_empt}.\\
-		(ii) The Theorem \ref{rosen_ak1_thm} states that the comparison map $c_* : K_0^{\mathrm{alg}}(A) \to  K_0^{\mathrm{top}}(A)$ between the functor $K_0^{\mathrm{alg}}$ of algebraic $K$-theory and functor  $K_0^{\mathrm{top}}(A)$ of $K$-theory of $C^*$-algebras is identity. Now this statement follows from (i).
-\end{proof}
 \begin{remark}
 	From the Theorem \ref{ga_proj_thm} it follows that that the group  $U\left(A\otimes \K \right)$  acts on  the set $\mathrm{Pr}\left(\left(A\otimes \K \right) ^+ \right)\cong H^0_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right); \Z \right)$, i.e.
 	\be\label{g_act_eqn}
@@ -1605,21 +1661,7 @@ In result one has the following theorem
 	Since $U\left(\left(A\otimes \K \right) ^+ \right)$ acts on $A\otimes \K$ by  isomorphisms it acts on $\mathfrak{Gelfand}\left(A\otimes \K \right)$ by homeomorphisms. So $g \in U\left(\left(A\otimes \K \right) ^+ \right)$ yields a ring automorphism.
 	it turns that $g$ yields a ring automorphisms.
 \end{proof}
-\begin{empt}
-The isomorphism $A \otimes \K \cong \mathbb{M}_2\left( A \otimes \K\right)$ yields a homeomorphism $\mathfrak{Gelfand}\left(A\otimes \K \right)\cong \mathfrak{Gelfand}\left( \mathbb{M}_2\left( A \otimes \K\right)\right)$ The $C^*$-algebra has two left ideals
-\bean
-L_1 = \mathbb{M}_2\left( A \otimes \K\right)\mathrm{diag}\left( 1_{\left( A \otimes \K\right)^+}, 0\right) ,\\
-L_2 = \mathbb{M}_2\left( A \otimes \K\right)\mathrm{diag}\left( 0, 1_{\left( A \otimes \K\right)^+}\right).
-\eean
-The decomposition  $\mathbb{M}_2\left( A \otimes \K\right)= L_1 \oplus L_2$ one can construct a homeomorphisms 
-\be\label{h_space_eqn}
-\mathfrak{Gelfand}\left(A\otimes \K \right)\cong \mathfrak{Gelfand}\left(A\otimes \K \right)\bigsqcup \mathfrak{Gelfand}\left(A\otimes \K \right)
-\ee
-\end{empt}
-\begin{definition}\label{h_space_defn}
-The decomposition is the {\it Gelfand $H$-space}. Similarly to described in \cite{spanier:at} $H$-spaces it is used for proves of homomorphisms of Abelian groups.
-\end{definition}
-	\begin{theorem}\label{k_h_thm}
+\begin{theorem}\label{k_h_thm}
 	If $A$ is an unital $C^*$-algebra then one has:
 	\begin{enumerate}
 		\item [(i)] the natural isomorphism of Abelian groups
@@ -1654,128 +1696,101 @@ $K_0\left( A\right) \cong  K^0\left(\mathfrak{Gelfand}\left(A \right) \right)$.
 
 
 \begin{lemma}\label{k_1_coh_lem}
-For any  $C^*$-algebra $A$ there is the natural isomorphism of Abelian groups.
+For any stable $C^*$-algebra $A$ there is the natural isomorphism of Abelian groups.
 \be\label{k_1_coh_eqn}
-K_1\left(A \right) \cong H^1_c\left( \mathfrak{Gelfand}\left(  A \otimes \K\right); \Z \right). 
+K_1\left(A \right) \cong K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)\cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right). 
 \ee
 
 \end{lemma}
 \begin{proof}
-		If $\left[u\right]\in K_1\left( A\right)$ is represented by $u \in U_1\left(  A \otimes \K \right)$ the from \ref{k1_c_empt} it follows that $u =  1_{\left(  A \otimes \K \right)^+} + u_n$ such that the support of  $\mathfrak{Normal} !!!!\left(u_n \right)$(cf. \eqref{global_map_eqn}) is a compact subset of  $\mathfrak{Gelfand}\left(A\otimes \K \right)$ is compact. It follows that 
+	From the equation \eqref{stab_k1_eqn} ir turns out that any element of $K_1\left( A\right)$ can be represented by   
+\bean
+u = 1_{A^+}	+ u' \in U_1\left(  A  \right),\\
+u' \in A
+\eean
+If  $\mathfrak{Normal}_A$  is given by the Theorem \ref{normali_one_one_c_thm} then the  element 
+$$
+1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u' \right)\in U_1\left(C_0\left( \mathfrak{Gelfand}\left(A \right) \right)\right)  
+$$
+is unitary and represents an element of 
+$$
+K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right) \right)\right) \cong K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)
+$$
+The support of $\mathfrak{Normal}_A\left(u' \right)$ is compact since it is a close subset of compact set $\mathfrak{Gelfand}\left(  A^+\right)$. 
+		
+		\bea	\label{stab_k1_eqn!}
+		K_1\left(A \right) \cong U_1\left(  A \otimes \K \right) / U_1\left( A \otimes \K \right)_0 
+		\eea
+		Suppose that there is a homotopy $u_t : \left[0,1\right]\to  U_1\left(  A  \right)$ with $u_0 = u$. The homotopy can be represented by unitary $U_t \in U_1\left(A\otimes C\left( \left[0,1\right]\right)\right) $. From the Lemma \ref{product_lem}  it follows that  
 		$$
-		1_{C_b\left( \mathfrak{Gelfand}\left(A\otimes \K \right)\right)}+ \mathfrak{Normal} !!!!\left(u_n \right)\in U_1\left(C_b\left( \mathfrak{Gelfand}\left(A\otimes \K \right) \right)\right)  
-		$$
-		Suppose that there is a homotopy $u_t : \left[0,1\right]\to  U_1\left(  A \otimes \K \right)$ with $u_0 = u$. The homotopy can be represented by unitary $U_t \in U\left(\left(A\otimes \K \right)\ \right)\otimes C\left( \left[0,1\right]\right)$. From the Lemma \ref{product_lem}  it follows that  
-		$$
-		\mathfrak{Gelfand}\left(\left(A\otimes \K \right) \otimes C\left( \left[0,1\right]\right)\right)\cong\mathfrak{Gelfand}\left(A\otimes \K \right)\times \left[0,1\right].
+		\mathfrak{Gelfand}\left(A \otimes C\left( \left[0,1\right]\right)\right)\cong\mathfrak{Gelfand}\left(A \right)\times \left[0,1\right].
 		$$
 		It follows that the homotopy $u_0 \sim u_1$ is equivalent to the homotopy $U_0 \sim U_1$. In result one has the natural  bijective map
 	\be\label{uu_k1_eqn}
 	\begin{split}
-	K_1\left( A\right)=  U_1\left( A \otimes \K \right) / U_1\left( A \otimes \K \right)_0\cong  \\ \cong U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \otimes \K\right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \otimes \K\right) \right) \right)_0.
+	K_1\left( A\right)=  U_1\left( A  \right) / U_1\left( A  \right)_0\cong  \\ \cong U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right)_0.
 \end{split}
 	\ee
-Let both $\left[u'\right], \left[u''\right]\in K_1\left( A\right)$ is represented by $u', u'' \in U_1\left(  A \otimes \K \right)$ such that   $u' =  1_{\left(  A \otimes \K \right)^+} + u'_n$ and $u'' =  1_{\left(  A \otimes \K \right)^+} + u''_m$. From the  Gelfand $H$-space (cf. Definition \ref{h_space_defn}) one has a homeomorphism 
-$$
-\mathfrak{Gelfand}\left(A \otimes \K\right) \cong \sX' \bigsqcup \sX'' 
-$$
-where $\sX' \cong  \sX'' \cong \mathfrak{Gelfand}\left(A \otimes \K\right)$.
-One can select the representatives $u'$ and $u''$ such that
-\be\label{ort_im_eqn}
+Let both $\left[u_1\right], \left[u_2\right]\in K_1\left( A\right)$ are  represented by $u_1, u_2 \in U_1\left(  A  \right)$ such that   $u_1 =  1_{A^+} + u'_1$ and $u_2 =  1_{A^+} + u'_2$. From the $*$-isomorphism $A \cong \mathbb{M}_2\left(A\right) \cong A \otimes \mathbb{M}_2\left(\C \right)$ one can suppose that
+\bean
+u'_1 = \begin{pmatrix}
+	u'_1 & 0\\
+	0 & 0
+\end{pmatrix},\\
+u'_2 = \begin{pmatrix}
+	0 & 0\\
+	0 & u'_2
+\end{pmatrix}
+\eean
+
+If $L_1, L_2 \subset A \otimes \mathbb{M}_2\left(\C \right)$ are closed left ideals given by 
+\bean
+L_1 \bydef \left( A \otimes \mathbb{M}_2\left(\C \right)\right) \begin{pmatrix}
+1_{A^+} & 0\\
+0 & 0
+\end{pmatrix},\\
+L_2 \bydef \left( A \otimes \mathbb{M}_2\left(\C \right)\right) \begin{pmatrix}
+	0 & 0\\
+	0 & 1_{A^+}
+\end{pmatrix}
+\eean  
+then from 
+\bean
+A \otimes \mathbb{M}_2\left(\C \right)= L_1 + L_2,\\
+L_1 \cap L_2 = \{0\}
+\eean 
+it follows that
+\bean
+\mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)= \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_1}\bigsqcup \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_2}, \\
+\supp \mathfrak{Normal}_A\left(u'_1 \right)  \in \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_1},\\
+\supp \mathfrak{Normal}_A\left(u'_2 \right) \in \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_2}, \\
+\supp \mathfrak{Normal}_A\left(u'_1 \right)\cap \supp \mathfrak{Normal}_A\left(u'_2 \right)= \emptyset,\\ \mathfrak{Normal}_A\left(u'_1 \right) \mathfrak{Normal}_A\left(u'_2 \right)= \mathfrak{Normal}_A\left(u'_2 \right)\mathfrak{Normal}_A\left(u'_1 \right)
+\eean 
+where the Notation \ref{gelfand_space_eqn} is used.
+From 
+\bean
+\left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_1 \right)\right) \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_2 \right)\right) = \\=
+\left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_2 \right)\right) \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_1\right)\right)
+\eean 
+it turns out that the given by \eqref{uu_k1_eqn} map 	\bean
 \begin{split}
-	\supp \mathfrak{Normal} !!!!\left(u'_n \right) \subset \sX',\\
-		\supp \mathfrak{Normal} !!!!\left(u''_m \right) \subset \sX''.
+ U_1\left( A  \right)/U_1\left( A  \right)_0\cong   U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right)_0.
 \end{split}
-\ee
-From the equation \eqref{ort_im_eqn} it turns out that the image of the product $\mathfrak{Normal} !!!!\left(u' \right)\mathfrak{Normal} !!!!\left(u'' \right)$ in $ H^1_c\left( \mathfrak{Gelfand}\left(  A \otimes \K\right); \Z \right)$ equals to the sum of images of $\mathfrak{Normal} !!!!\left(u' \right)$ and $\mathfrak{Normal} !!!!\left(u'' \right)$. So the  map \eqref{k_1_coh_eqn} is an isomorphism of Abelian groups.
-\end{proof}
-\begin{theorem}\label{k_gelfand_thm}!!!
-	For any  unital $C^*$-algebra $A$ one has
-	\be\label{k_gelfand_eqn}
-	\forall j = 0, 1 \quad K_j\left(A \right) \cong K_j\left(C_0\left(\mathfrak{Gelfand}\left(  A \otimes \K\right) \right)  \right)\cong K^j\left(\mathfrak{Gelfand}\left(  A \otimes \K\right) \right).
-	\ee
-\end{theorem}
-\begin{proof} Suppose that $A$ is unital. From the equation \eqref{k_0_iso_eqn} it follows that 
-	\bean
-	K_0\left( S\left(\left(  A \otimes \K\right)^+\right) \right)\cong K_0\left( S C\left( \mathfrak{Gelfand}\left(  A \otimes \K\right)^+\right) \right) . 
-	\eean 
-	and taking into account the Theorem \ref{suspension_thm} one has
-	\bean
-		K_1\left( \left(  A \otimes \K\right)^+ \right)\cong K_1\left(  C\left( \mathfrak{Gelfand}\left(  A \otimes \K\right)^+\right) \right)\cong  K^1\left(   \mathfrak{Gelfand}\left(  A \otimes \K\right)^+ \right). 
-	\eean
-	From the equation \eqref{k_1_coh_eqn} and the Lemma \ref{gelfand_u_compact_lem} it follows that 
-	\bean
-	K_1\left( \left(  A \otimes \K\right)^+ \right)\cong H_c^1\left( \mathfrak{Gelfand}\left(  A \otimes \K\right)^+ ;\Z\right)\cong H^1\left( \mathfrak{Gelfand}\left(  A \otimes \K\right)^+ ; \Z\right) 
-	\eean 
-	From $\mathfrak{Gelfand}\left(  A \otimes \K\right) = \mathfrak{Gelfand}\left(  A \otimes \K\right)\cup \{x_0\}$ and the exact sequence \eqref{long_pair_eqn} one can deduce
-	\bean
-H^1\left( \mathfrak{Gelfand}\left(  A \otimes \K\right)^+ ;\Z\right) \cong H_c^1\left( \mathfrak{Gelfand}\left(   A \otimes \K\right);\Z \right)\quad \Rightarrow\\	K^1\left(   \mathfrak{Gelfand}\left(  A \otimes \K\right)^+ \right)\cong 	K^1\left(   \mathfrak{Gelfand}\left(  A \otimes \K\right)\right),\\
-	\eean 
-	In result one has 
-	$$
-K_1\left(A \otimes \K\right) \cong K_1\left(C_0\left(\mathfrak{Gelfand}\left(  A \otimes \K\right) \right)  \right)\cong K^1\left(\mathfrak{Gelfand}\left(  A \otimes \K\right) \right)
-	$$
-	From $K_1\left(A \otimes \K\right) \cong K_1\left(A \right)$ it follows that
-	\be\label{k_1t_eqn}
-	K_1\left(A \right) \cong K_1\left(C_0\left(\mathfrak{Gelfand}\left(  A \otimes \K\right) \right)  \right)\cong K^1\left(\mathfrak{Gelfand}\left(  A \otimes \K\right) \right)
-	\ee
-	From $K_1\left( SA \right)  \cong K_0\left( A\right)$ and taking into account \eqref{k_1t_eqn} one has
-	\bean
-	K_0\left(A \right)\cong K^1\left(S \mathfrak{Gelfand}\left(  A \otimes \K\right) \right)  
-	\eean 
-	However
-	\bean
-	 K^1\left(S \mathfrak{Gelfand}\left(  A \otimes \K\right) \right)\cong  K^0\left( \mathfrak{Gelfand}\left(  A \otimes \K\right) \right).
-	\eean 
-	so one has
-	\be\label{k_0t_eqn}
-K_0\left(A \right) \cong K_0\left(C_0\left(\mathfrak{Gelfand}\left(  A \otimes \K\right) \right)  \right)\cong K^0\left(\mathfrak{Gelfand}\left(  A \otimes \K\right) \right)
-\ee
-The equation \eqref{k_gelfand_eqn}	is the combination of the \eqref{k_1t_eqn}, \eqref{k_0t_eqn} ones.	
-\end{proof}
-\begin{corollary}\label{k_gelfand_cor}
-	For any   $C^*$-algebra $A$ one has
-	\be\label{k_gelfand_c_eqn}
-	\forall j = 0, 1 \quad K_j\left(A \right)  \cong K^j\left(\mathfrak{Gelfand}\left(  A \right) \right).
-	\ee
-\end{corollary}
-\begin{proof}
-	If $A$ is unital then the statement is the direct consequence of the Theorem \ref{k_gelfand_thm} and the following strong Morita equivalences
-	\bean
-A \sim 	A \otimes \K,\\
-C\left(\mathfrak{Gelfand}\left(  A \right) \right) \sim C\left( \mathfrak{Gelfand}\left(  A \right)\right) \otimes \K.
-	\eean 
-	
-	 If $A$ is not unital then $A^+$ is unital, and there is the diagram
-	\bean
-	\begin{tikzcd}
-		K_0\left( A\right) \arrow[r, hook, "\phi'"] \arrow[d, dashed, "\varphi"]& K_0\left( A^+\right)  \arrow[d, "\kappa"]\\
-		K^0\left( \mathfrak{Gelfand}\left( A\right) \right) \arrow[r, hook,"\phi''"]& K^0\left( \mathfrak{Gelfand}\left( A\right)^+ \right) 
-	\end{tikzcd}
-	\eean 
-	where the existence of the isomorphism $\kappa$ is already proven. One needs prove thee existence of $\varphi$. Using \eqref{ba_eqn} on can extend the above diagram up to following one,
-	\be\label{k_dia_g_eqn}
-	\begin{tikzcd}
-		K_0\left( A\right) \arrow[r, hook, "\phi'"] \arrow[d, dashed, "\varphi"]& K_0\left( A^+\right)  \arrow[d, "\kappa"] \arrow[r, two heads, "\psi'"]& K_0\left(\C \right)\arrow[d,  "\cong"] \cong \Z\\
-		K^0\left( \mathfrak{Gelfand}\left( A\right) \right) \arrow[r, hook,"\phi''"]& K^0\left( \mathfrak{Gelfand}\left( A\right)^+ \right)\arrow[r,two heads, "\psi''"] & K^0\left(\{+\} \right)\cong \Z
-	\end{tikzcd}
-	\ee
-	where $\{+\} \bydef \mathfrak{Gelfand}\left( A\right)^+\setminus \mathfrak{Gelfand}\left( A\right)$. The commutativity of the right square of \eqref{k_dia_g_eqn} follows from the equations
-	\bean
-	\kappa\left(\left[A^+\right]\right) = \left[\mathfrak{Gelfand}\left( A\right)^+\right],\\
-	\forall z \in \Z \quad \forall x \in K_0\left( A\right) \quad \psi'\left(\phi'\left( x\right)  + z \left[A^+\right]\right) = z\left[1_\C\right],\\
-	\forall z \in \Z \quad \forall x \in K^0\left( \mathfrak{Gelfand}\left( A\right) \right) \quad \psi'\left(\phi'\left( x\right)  + z \left[C\left(\mathfrak{Gelfand}\left( A\right)^+  \right) \right]\right) = z\left[1_{C\left(\{+\} \right) }\right].
-	\eean 
-	The existence of $\varphi$ follows from the  commutativity of the right square of \eqref{k_dia_g_eqn}. From the 5-lemma it turns out that $\varphi$ is an isomorphism, i.e.
-	\bean
-	\varphi :	K_0\left( A\right)\cong K^0\left( \mathfrak{Gelfand}\left( A\right) \right)
-	\eean 
-	For any $C^*$-algebra $B$ the isomorphism $K_1\left(B\right)\cong K^1\left( \mathfrak{Gelfand}\left(B\right) \right)$ follows from the Theorem \ref{suspension_thm}
-	and the isomorphisms $K_1\left( SB\right)\cong K_0\left( SC_0\left( \mathfrak{Gelfand}\left( B\right)\right)  \right)\cong K^0\left( S\mathfrak{Gelfand}\left( B\right)\right)$.
+\eean 
+is a group isomorphism. It follows that there is the natural isomorphisms 
+$$
+K_1\left(A \right) \cong K_1\left(C_0\left( \mathfrak{Gelfand}\left(A \right)\right)  \right)\cong K^1\left(\mathfrak{Gelfand}\left(A \right) \right) 
+$$
+of Abelian groups.
+Using the equation \eqref{royden_eqn} one has thr following isomorphism
+\bean
+ K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)\cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right). 
+\eean 
+
 \end{proof}
 
 \begin{theorem}\label{full_k_thm}
-For any unital $C^*$-algebra $A$ and every	 $k \ge 0$ one has
+For any  $C^*$-algebra $A$ and every	 $k \ge 0$ one has
 	\bea\label{k0_s_eqn}
 	K_{0}\left(A \right) \cong H^1_c\left(S^{2k +1}\mathfrak{Gelfand}\left(A \otimes \K\right); \Z \right)\cong H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{2k + 1}; \Z \right),\\\label{k1_s_eqn}
 	K_{1}\left(A \right)  \cong H^1_c\left(S^{2k}\mathfrak{Gelfand}\left(A \otimes \K\right); \Z \right)\cong H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{2k}; \Z \right)
@@ -2319,8 +2334,8 @@ and  following conditions hold.
 \end{split}
 \ee
 
-\begin{definition}\label{good_torus_defn}
-	Let  $n = 2k \in \N$ be ab even natural number. We say that the noncommutative torus $C\left(\T^n_\th \right)$ is \textit{good} if one has 
+\begin{definition}\label{good !!!_torus_defn}
+	Let  $n = 2k \in \N$ be ab even natural number. We say that the noncommutative torus $C\left(\T^n_\th \right)$ is \textit{good !!!} if one has 
 	\be\label{tor_prodg_eqn}
 	\begin{split}
 		K_0\left( C\left(\T^n_\th\right)\right)  \cong	H^0\left(\mathfrak{Gelfand}\left(C\left(\T^n_\th \right) \right); \Z \right)\cong   \bigoplus_{j = 1}^{2^{n-1}}\Z s_j,\\
@@ -2343,7 +2358,7 @@ and  following conditions hold.
 	\ee
 	
 \end{definition}
-Suppose that the noncommutative torus $C\left(\T^n_\th \right)$ is {good}. From the Lemma  \ref{product_lem} it follows that 
+Suppose that the noncommutative torus $C\left(\T^n_\th \right)$ is {good !!!}. From the Lemma  \ref{product_lem} it follows that 
 \be 
 \begin{split}
 	\mathfrak{Gelfand}\left(C_0\left(S^1 \right)\otimes  C\left(\T^n_\th \right)\right)   \cong S^1 \times \mathfrak{Gelfand}\left(C\left(\T^n_\th \right) \right)
@@ -2426,13 +2441,13 @@ Taking into account the Theorem \ref{pimsner_voiculesky_thm} one has the followi
 	K_*\left( C\left(\T^{n}_\th \right)\otimes C\left(S^1\right)\otimes C_0\left(\R \right) \right)
 \end{split}
 \ee
-From the equation \eqref{torhkx_prodw_eqn} one can deduce is good (cf. Definition \ref{good_torus_defn}. Using the induction one has the following theorem
+From the equation \eqref{torhkx_prodw_eqn} one can deduce is good !!! (cf. Definition \ref{good !!!_torus_defn}. Using the induction one has the following theorem
 \begin{theorem}
-	For any $n \in \N$ the noncommutative torus $C\left(\T^n_\th \right)$ is good.
+	For any $n \in \N$ the noncommutative torus $C\left(\T^n_\th \right)$ is good !!!.
 \end{theorem}
 %\subsection{The Gelfand space}
 %\paragraph*{}
-%If $C\left(\T^n _{\theta}\right)$ is the noncommutative torus (cf. 	From the Definition \ref{nt_defn}) then for  any $j =1, ..., n$ there is an injective $*$ - homomorphism $\phi_j: C\left( U_j\right)  \hookto C\left(\T^n _{\theta}\right)$. Both $C^*$-algebras $C\left( U_j\right)$ and $C\left(\T^n _{\theta}\right)$ are unital so $\phi_j$ is good homomorphism (cf. Definition \ref{good_hom_defn}), so from the Theorem \ref{good_thm} there is a continuous map
+%If $C\left(\T^n _{\theta}\right)$ is the noncommutative torus (cf. 	From the Definition \ref{nt_defn}) then for  any $j =1, ..., n$ there is an injective $*$ - homomorphism $\phi_j: C\left( U_j\right)  \hookto C\left(\T^n _{\theta}\right)$. Both $C^*$-algebras $C\left( U_j\right)$ and $C\left(\T^n _{\theta}\right)$ are unital so $\phi_j$ is good !!! homomorphism (cf. Definition \ref{non_deg_hom_defn} !!! GOOD !!! \ref{good !!!_hom_defn}), so from the Theorem \ref{good_thm} there is a continuous map
 %	$$
 %	\mathfrak{Gelfand}\left( C\left(\T^n _{\theta}\right) \right)\xrightarrow{\mathfrak{Gelfand}\left(\phi_j \right)}\mathfrak{Gelfand}\left(C\left( U_j\right)  \right)
 %	$$
@@ -2736,7 +2751,7 @@ From the equation \eqref{torhkx_prodw_eqn} one can deduce is good (cf. Definitio
 \end{remark}
 
 \begin{remark}\label{blowing_gelfandem}
-	The Lemma means that any Hausdorff blowing-up is a good $*$-homomorphism  $\mathfrak {Blowing}_{\sX-A }:C_0\left( \sX\right)\hookto M\left( A\right)$ (cf. Definition \ref{good_hom_defn}), so there is the natural surjective continuous map
+	The Lemma means that any Hausdorff blowing-up is a good !!! $*$-homomorphism  $\mathfrak {Blowing}_{\sX-A }:C_0\left( \sX\right)\hookto M\left( A\right)$ (cf. Definition \ref{non_deg_hom_defn} !!! GOOD !!! \ref{good !!!_hom_defn}), so there is the natural surjective continuous map
 	\be\label{blowing_gelfand_eqn}
 p_{\mathfrak{Gelfand}\left(A \right) - \sX}	:\mathfrak{Gelfand}\left(A \right) \onto \sX
 	\ee
@@ -3407,7 +3422,7 @@ dense $*$-subalgebra of $A$ is said to be the \textit{algebra of compactly suppo
 \paragraph{}
 Here we suppose that we have Hausdorff blowing-up and investigate conditions when they enable us to construct given by the Definition \ref{covering_defn} noncommutative coverings.
 \begin{theorem}
-Let $\varphi : M\left(A \right) \hookto M\left(\widetilde{A} \right)$ be a good injective $*$-homomorphism (cf. Definition \ref{good_hom_defn}). If every of both inclusions  
+Let $\varphi : M\left(A \right) \hookto M\left(\widetilde{A} \right)$ be a good !!! injective $*$-homomorphism (cf. Definition \ref{non_deg_hom_defn} !!! GOOD !!! \ref{good !!!_hom_defn}). If every of both inclusions  
 \bean
 \mathfrak {Blowing}_{\sY-A }:C_0\left( \sY\right) \hookto M\left(A \right),\\
 \mathfrak {Blowing}_{\widetilde\sY- \widetilde A }:C_0\left( \widetilde\sY\right) \hookto M\left( \widetilde A \right)
@@ -4258,7 +4273,7 @@ Let $B\bydef CT\left(\sX, \dl\left(B \right)  \right)$ be a stable separable alg
 \be\label{ctr_dd_eqn}
 B \cong A \times_\sX C \cong  C \times_\sX A
 \ee
-where $C \bydef  CT\left(\sX, \ga  \right)$. If $b \in B$ is represented by a pair $\left(a, c \right) \in A \times_\sX C$ them for any $a' \in A$ one can define a product $a'b \in B$ which is represented by a pair $\left(a'a, c \right) \in A \times_\sX C$. Similarly one can define a product $ba'$. Using these products one can define an inclusion $A \hookto M\left( B\right)$ which can be uniquely extended up to  $\phi : M\left( A\right) \hookto M\left( B\right)$. One can prove that $\phi$ is good (cf. Definition \ref{good_hom_defn}). The Theorem \ref{good_thm} yields a continuous map 
+where $C \bydef  CT\left(\sX, \ga  \right)$. If $b \in B$ is represented by a pair $\left(a, c \right) \in A \times_\sX C$ them for any $a' \in A$ one can define a product $a'b \in B$ which is represented by a pair $\left(a'a, c \right) \in A \times_\sX C$. Similarly one can define a product $ba'$. Using these products one can define an inclusion $A \hookto M\left( B\right)$ which can be uniquely extended up to  $\phi : M\left( A\right) \hookto M\left( B\right)$. One can prove that $\phi$ is good !!! (cf. Definition \ref{non_deg_hom_defn} !!! GOOD !!! \ref{good !!!_hom_defn}). The Theorem \ref{good_thm} yields a continuous map 
 \be\label{ctr_ba_eqn} 
 \varphi: \mathfrak{Gelfand}\left( B\right) \to \mathfrak{Gelfand}\left( A\right)
 \ee
@@ -6735,6 +6750,18 @@ to show that
 \ee
  for all $k> 0$. %Note that this doesnot hold in this generality for singular theory where one must assume thespace to be "well pointed," that is, that the base point is nondegenerate.
 \end{example}
+
+\subsection{Borel Moore homology}
+
+\subsubsection{The cap product}
+\bean
+\begin{tikzcd}
+	H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{f^{-1}\Psi } \left(\sY ; f^*\mathscr B \right) \arrow[r, "\frown" ] & H^{\left(\Phi \cap\Psi \right)\left( c\right)  }_{n-p}\left(\sX ; f^*\left(\mathscr A\otimes \mathscr B \right)  \right) \arrow[dd, "f^*" ]\\
+H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right)\arrow[u, "1\otimes f^*"]\arrow[d, "f^*\otimes 1"]	&\\
+	H_n^{\Phi}\left( \sY ; \mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right) \arrow[r, "\frown" ] & H^{\Phi \cap\Psi  }_{n-p}\left(\sY ; \mathscr A\otimes \mathscr B   \right)
+\end{tikzcd}
+\eean
+%PAGE 337 
 
 \section{$C^*$-algebras}
 
