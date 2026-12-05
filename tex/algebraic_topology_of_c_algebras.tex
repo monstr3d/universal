@@ -705,6 +705,8 @@
 \paragraph{}	Any $C^*$-algebra can be regarded as a generalization of locally compact, Hausdorff  topological space $\mathcal X$. From the commutative  Gelfand-Na\u{\i}mark theorem it follows that the spectrum of any commutative $C^*$-algebra is a locally  compact, Hausdorff  space which have the exact information about the $C^*$-algebra.  Here we consider a Gelfand spaces of $C^*$-algebras which can be regarded as a generalization of the spectrum. In case of commutative $C^*$-algebras the Gelfand space coincides with the spectrum. Generally Gelfand spaces are not Hausdorff and provide more detailed information of noncommutative  $C^*$-algebras. Usage of Gelfand spaces of $C^*$-algebra enables us to define some $C^*$-algebraic analogs of several notions of the classical algebraic topology, e.g. fundamental group, cohomology,  multiplicative structure of $K$-theory and Adams operations. Application of the  Gelfand spaces yields a generalization of Dixmier-Douady theory. Also Gelfand space provides interoperability between topological invariants and quantum logic.
 \end{abstract}
 
+\tableofcontents
+
 \section{Spaces of ultrafilters}
 \paragraph{} Here we define topological spaces related to meet-semilattice (cf. Definition \ref{lattice_defn}).
 \begin{definition}\label{nu_lattice_defn}
@@ -1194,6 +1196,8 @@ where $A_c \subset A$ is the left ideal of compactly supported elements (cf. Def
 	i.e. the condition \eqref{normali_one_one_c_eqn} holds.
 	
 \end{proof}
+
+
 \begin{corollary}\label{comm_bsais_cor}
 	If $A$ is a $C^*$-algebra then for any $\xi \in \mathfrak{Gelfand}\left(A \right)$ there is a normal element  $a\in \mathfrak{Normal}\left(A \right)$ and the basis of neighborhoods of $\xi$ given by 
 	\bean
@@ -1333,6 +1337,23 @@ $\left\{\mathfrak{Lattice}\left( \varphi \right)\left( L_\la\right) \right\}_{\l
 			\item $\mathfrak{Top}$ is the category of topological. spaces and continuou
 		\end{itemize}
 	\end{definition}
+	\begin{theorem}\label{norm_f_thm}
+		For any  morphism $\phi: A \to M\left( B\right)$ of nondegenerate category (cf. Definition \ref{non_deg_cat_defn}) one has the following commutative diagram
+		\be\label{norm_f_dgm}
+		\begin{tikzcd}
+			A \arrow[d, "\phi"]& \arrow[l, hook] 	\mathfrak{Normal}\left(A \right) \arrow[d, "\phi|_{	\mathfrak{Normal}\left(A \right)}"] \arrow[r, equal]&  C_0\left( 	\mathfrak{Gelfand}\left(A \right)\right)\arrow[d, "\psi"]\\
+			M(B) & \arrow[l, hook] 	\mathfrak{Normal}\left(B \right) \arrow[r, equal]&  C_0\left( 	\mathfrak{Gelfand}\left(B \right)\right) 
+		\end{tikzcd}
+		\ee
+		where the map $\psi$ comes from the given by the Theorem \ref{good_thm} continuous map $\mathfrak{Gelfand}\left(\phi \right):\mathfrak{Gelfand}\left(B \right)\to \mathfrak{Gelfand}\left(A \right)$ and the notation of the Theorem \ref{normali_one_one_c_thm} is used.
+	\end{theorem}
+	\begin{proof}
+		The existence of the restriction $\phi|_{	\mathfrak{Normal}\left(A \right)}$ follows from the equation 
+		\bean
+		\forall a \in A \quad \mathfrak{Normal}_A\left(aa^* \right)= \mathfrak{Normal}_A\left(a \right)\mathfrak{Normal}_A\left(a^* \right).
+		\eean 
+		If $a\in A_+$ is a positive element and $\sU\subset \R$ is an open subset then the $\sU$-spectral projection of $a$ corresponds to the closed left ideal $L_A^a$. The $\sU$-spectral projection of $\phi(a)$ corresponds to the closed left ideal $L_B^{\phi\left(a \right) }$ which is the $C^*$-norm closure of the left  ideal $B \phi(A)$. Using this fact one can prove the commutativity of the right square of the Diagram \ref{norm_f_dgm}.
+	\end{proof}
 \begin{empt}
 	If $A$ is a $C^*$-algebra and $\sX$ is a locally compact Hausdorff space then algebraic tensor product $A \odot C_0\left(\sX \right)$ has the unique $C^*$-cross norm $\left\| \cdot \right\|\to \R_+$ (cf. Appendix \ref{tensor_sec}). One can prove that this norm is given by
 	\be\label{a_x_norm_eqn}
@@ -1622,8 +1643,8 @@ K_0\left( A\right)\cong  K_0\left(C_0\left( \mathfrak{Gelfand}\left( A \right) \
 
 In result one has the following theorem 
 \end{empt} 
-\begin{theorem}
-	If $A$ is an unital $C^*$-algebra then one has
+\begin{theorem}\label{k_0_coh_thm}
+	If $A$ is stable $C^*$-algebra then one has
 	\begin{enumerate}
 		\item [(i)] For any finitely generated projective $A$-module there is an element of $H^0_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right)\right)$.
 		\item[(ii)] \be\label{k_00_eqn}	K_0\left(A \right)  \cong  K^0\left( \mathfrak{Gelfand}\left( A \right) \right)\cong  H^0_c\left(\mathfrak{Gelfand}\left( A \right); \Z \right)/\sim
@@ -1632,68 +1653,6 @@ In result one has the following theorem
 		
 	\end{enumerate}
 \end{theorem}
-\begin{remark}
-	From the Theorem \ref{ga_proj_thm} it follows that that the group  $U\left(A\otimes \K \right)$  acts on  the set $\mathrm{Pr}\left(\left(A\otimes \K \right) ^+ \right)\cong H^0_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right); \Z \right)$, i.e.
-	\be\label{g_act_eqn}
-	\begin{split}
-		U\left(\left(A\otimes \K \right) ^+ \right) \times \mathrm{Pr}\left(A\otimes \K \right) \to \mathrm{Pr}\left(A\otimes \K \right),\\
-				U\left(\left(A\otimes \K \right) ^+ \right) \times H^0_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right); \Z \right) \to H^0_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right); \Z \right).
-	\end{split}
-	\ee
-	 Taking into account the Proposition \ref{projection_u_equivalence_prop} one can replace the equation  \ref{k_00_eqn} with the following one
-	\be\label{k_0_eqn}
-	K_0\left( A\right) \cong K_0\left( C\left( \mathfrak{Gelfand}\left(A \right)\right) \right)\cong  H^0_c\left(\mathfrak{Gelfand}\left( A\otimes \K \right); \Z \right)/	U\left(\left(A\otimes \K \right) ^+ \right).
-	\ee
-\end{remark}
-\begin{rem}\label{inv_h1em}
-	The group  $U\left(\left(A\otimes \K \right) ^+ \right)$ acts on $A\otimes \K$ by internal isomorphisms. So one has the natural action.
-	$$
-	U\left(\left(A\otimes \K \right) ^+ \right)\times \mathfrak{Gelfand}\left(A\otimes \K \right)\to\mathfrak{Gelfand}\left(A\otimes \K \right).$$ This action yields the trivial action
-	$$
-	U\left(\left(A\otimes \K \right) ^+ \right)\times H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right); \Z \right)\to H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right); \Z \right).$$ 	
-\end{rem}
-
-		\begin{lemma}\label{ring_auto_lem}  
-	Any $g \in U\left(\left(A\otimes \K \right) ^+ \right)$ yields a ring automorphism of $H^0_c\left(\mathfrak{Gelfand}\left(A\otimes \K \right)\right) $ with respect to the cup-product (cf. Definition \ref{cup_sheaf_thm}).
-\end{lemma}	
-
-\begin{proof}
-	Since $U\left(\left(A\otimes \K \right) ^+ \right)$ acts on $A\otimes \K$ by  isomorphisms it acts on $\mathfrak{Gelfand}\left(A\otimes \K \right)$ by homeomorphisms. So $g \in U\left(\left(A\otimes \K \right) ^+ \right)$ yields a ring automorphism.
-	it turns that $g$ yields a ring automorphisms.
-\end{proof}
-\begin{theorem}\label{k_h_thm}
-	If $A$ is an unital $C^*$-algebra then one has:
-	\begin{enumerate}
-		\item [(i)] the natural isomorphism of Abelian groups
-			\bea\label{k_00p_eqn}
-		K_0\left( A\right) \cong  H^0_c\left(\mathfrak{Gelfand}\left(A\otimes \K \right); \Z \right)/U\left(\left(A\otimes \K \right) ^+ \right),
-		\eea
-		\item[(ii)] the natural cup product on $H^0_c\left(\mathfrak{Gelfand}_r\left(A\otimes \K \right); \Z \right)/U\left(\left(A\otimes \K \right) ^+ \right)$ which comes from the cup-product on  $H^0_c\left(\mathfrak{Gelfand}_r\left(A\otimes \K \right); \Z \right)$,
-	\item[(iii)] the natural isomorphism of Abelian groups
-$K_0\left( A\right) \cong  K^0\left(\mathfrak{Gelfand}\left(A \right) \right)$. 
-	\end{enumerate}
-\end{theorem}
-\begin{proof}
-(i)	The $C^*$-algebra $A$ is strongly Morita equivalent to $ A\otimes \K$, so the equation \eqref{k_00p_eqn} follows from the \eqref{k_00_eqn} one. \\
-(ii) this is  the direct consequence of the  Lemma \ref{ring_auto_lem} and the Proposition \ref{projection_u_equivalence_prop}.\\
-(iii) !!!
-\end{proof}
-		\begin{empt}\label{k1_c_empt}
-	If $A$ be  a  $C^*$-algebra then From \eqref{stab_k1_eqn} it follows that 
-	\bean
-	K_1\left(A \right) \cong U_1\left( A \otimes \K \right) / U_1\left( A \otimes \K \right)_0.
-	\eean
-	If $\left[u\right]\in K_1\left( A\right)$ is represented by $u \in U_1\left(  A \otimes \K \right)$ then from \eqref{stab_un_eqn} it follows that there is $u_n \in \mathbb{M}_n\left( A\right)$ with
-	$$
-	u = 1_{\left(  A \otimes \K \right)^+} + u_n
-	$$
-	where the inclusion \bean
-	\mathbb{M}_n\left(A \right)\hookto \K\left( A\right)\cong A \otimes \K,\\
-	a \mapsto \mathrm{diag}\left(a, 0 \right).
-	\eean
-	(cf. Definition \ref{m_inf_defn}) is implied. Similarly to the construction \ref{k_0_constr_empt} the $C^*$-norm closure of the  left ideal $\left( A \otimes \K\right)  \mathbb{M}_n\left( A\right)$ of  $A \otimes \K$ corresponds to the open and closed compact projection $p \in \left( A \otimes \K\right)^{**}$ (cf. Definition \ref{gelfand_functor_defn}. So the support of  $\mathfrak{Normal} !!!!\left(u_n \right)$(cf. \eqref{global_map_eqn}) is a compact subset of  $\mathfrak{Gelfand}\left(A \right)$.
-\end{empt}
-
 
 \begin{lemma}\label{k_1_coh_lem}
 For any stable $C^*$-algebra $A$ there is the natural isomorphism of Abelian groups.
@@ -1772,11 +1731,12 @@ From
 \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_1 \right)\right) \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_2 \right)\right) = \\=
 \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_2 \right)\right) \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_1\right)\right)
 \eean 
-it turns out that the given by \eqref{uu_k1_eqn} map 	\bean
+it turns out that the given by \eqref{uu_k1_eqn} map 	
+\be\label{unuc_eqn}
 \begin{split}
  U_1\left( A  \right)/U_1\left( A  \right)_0\cong   U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right)_0.
 \end{split}
-\eean 
+\ee
 is a group isomorphism. It follows that there is the natural isomorphisms 
 $$
 K_1\left(A \right) \cong K_1\left(C_0\left( \mathfrak{Gelfand}\left(A \right)\right)  \right)\cong K^1\left(\mathfrak{Gelfand}\left(A \right) \right) 
@@ -1788,8 +1748,8 @@ Using the equation \eqref{royden_eqn} one has thr following isomorphism
 \eean 
 
 \end{proof}
-
 \begin{theorem}\label{full_k_thm}
+	
 For any  $C^*$-algebra $A$ and every	 $k \ge 0$ one has
 	\bea\label{k0_s_eqn}
 	K_{0}\left(A \right) \cong H^1_c\left(S^{2k +1}\mathfrak{Gelfand}\left(A \otimes \K\right); \Z \right)\cong H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{2k + 1}; \Z \right),\\\label{k1_s_eqn}
@@ -1812,15 +1772,72 @@ If $A$ is an unital $C^*$-algebra then from the equation \eqref{k_1_coh_eqn} it 
 	\eean
 	The equation \eqref{k0_s_eqn} can be proven by similar way, applying the  isomorphisms \eqref{ba_eqn} and the Theorem \ref{suspension_thm}
 \end{proof}
+\begin{rem}
+If $A$ is a $C^*$-algebra then 
+The Theorem \ref{k_0_coh_thm}, the Lemma \ref{k_1_coh_lem}, the Corollaries \ref{stab_k_0_cor}, \ref{stab_k_1_cor} yield the following natural isomorphism of Abelian groups
+\be\label{nat_k_eqn}
+K_*\left(A \right) \cong K^*\left( \mathfrak{Gelfand}\left(A \otimes \K\right)\right). 
+\ee 
+
+\end{rem}
+\begin{theorem}\label{k_equ_thm}
+ The equation \ref{nat_k_eqn} yields the natural equivalence 
+	$K_*\left(\cdot  \right) \cong K^*\left( \mathfrak{Gelfand}\left(\cdot  \otimes \K\right)\right)$
+	of functors from the  {nondegenerate category} ${C}^*_{\mathrm{nd}}$ (cf. Definition \ref{non_deg_cat_defn}) and the category of Abelian groups.
+\end{theorem}
+\begin{proof}
+One can proof that any ${C}^*_{\mathrm{nd}}$-morphism $\phi: A \to M\left( B\right)$ naturally yields ${C}^*_{\mathrm{nd}}$-morphism $\phi_\K :A\otimes \K \to M\left( B\otimes \K\right)$. One can prove that $\phi_\K$ is ${C}^*_{\mathrm{nd}}$-morphism. The Corollaries \ref{stab_k_0_cor}, \ref{stab_k_1_cor} yield the natural isomorphisms $K_*\left(A \right) \cong K_*\left(A \otimes K\right)$  and $K_*\left(B \right) \cong K_*\left(B \otimes K\right)$.  If $p \in \left\{0, 1\right\}$ then from the equation \eqref{unuc_eqn} one can deduce that 
+\be\label{unucl_eqn}
+\begin{split}
+	K_p\left(A  \right)\cong 	U_1\left( A \otimes \K \right)/U_1\left( A \otimes \K \right)_0\cong  \\ \cong  U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{1-p} \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \otimes \K \right)\times \R^{1-p} \right) \right)_0\cong \\ \cong K^p\left( \mathfrak{Gelfand}\left(A  \otimes \K\right)\right),\\
+	K_p\left(B  \right)\cong 	U_1\left( A \otimes \K \right)/U_1\left( B \otimes \K \right)_0\cong  \\ \cong  U_1\left( C_0\left( \mathfrak{Gelfand}\left(B \otimes \K\right)\times \R^{1-p} \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(B \otimes \K \right)\times \R^{1-p} \right) \right)_0\cong \\ \cong K^p\left( \mathfrak{Gelfand}\left(A  \otimes \K\right)\right).
+\end{split}
+\ee
+Using the diagram \ref{norm_f_dgm} one can construct the diagram
+
+\be\label{unucl_dqm}
+\begin{tikzcd}
+	U_1\left( A \otimes \K \right)/U_1\left( A \otimes \K \right)_0\arrow[r, equal]\arrow[d] &  U_1\left( C_0\left( \sX_A \right) \right) / U_1\left(C_0\left( \sX_A \right) \right)_0 \arrow[d]\\
+	U_1\left( A \otimes \K \right)/U_1\left( A \otimes \K \right)_0\arrow[r, equal] &  U_1\left( C_0\left( \sX_A \right) \right) / U_1\left(C_0\left( \sX_A \right) \right)_0\end{tikzcd}
+\ee
+where $\sX_A \bydef  \mathfrak{Gelfand}\left(A \otimes \K \right)\times \R^{1-p}$ and $\sX_B \bydef  \mathfrak{Gelfand}\left(B \otimes \K \right)\times \R^{1-p}$. The diagram \ref{unucl_dqm} and the equations \eqref{unucl_eqn} yield the diagram
+\be\label{unuclnat_dqm}
+\begin{tikzcd}
+	K_p\left(A  \right)\arrow[r, equal]\arrow[d] &  K^p\left( \mathfrak{Gelfand}\left(A  \otimes \K\right)\right) \arrow[d]\\
+	K_p\left(B  \right)\arrow[r, equal] &  K^p\left( \mathfrak{Gelfand}\left(B  \otimes \K\right)\right)\end{tikzcd}
+\ee
+which states the required by this theorem natural equivalence of functors.
+\end{proof}
+
 \subsection{Multiplicative structures}
-\paragraph{} The Appendix \ref{mult_k_sec} describes the cup  product on the topological $K$-theory given by 
+\paragraph{} The Appendix \ref{mult_k_sec} describes the internal cup  product on the topological $K$-theory given by 
 \be\label{k_top_p_eqn}
 \begin{split}
 \smile : K^p\left( \sX \right)\times  K^q\left( \sX \right) \to K^{p+q~ \mathrm{mod}~2}\left( \sX \right)
 \end{split}
 \ee
-(cf \eqref{kfn_prod_eqn}). Here for any unital $C^*$-algebra we find a generalization 
+(cf \eqref{kfn_prod_eqn}). If $A$ is a (noncommutative ) $C^*$-algebra then there the KK-theory yields the external  product $KK_*\left( \C, A\right)\otimes KK_*\left( \C, A\right)\to KK_*\left( \C, A\otimes_{\mathrm{max}} A\right)$ or equivalently   
+$$
+K_*\left(A \right) \otimes K_*\left( A\right)\to K_*\left(A \otimes_{\mathrm{max}}A \right)  
+$$
+Here we would like to define the internal product $K_*\left(A \right) \otimes K_*\left( A\right)\to K_*\left(A  \right) $ for any $C^*$-algebra.
 
+\begin{definition}\label{internal_prod_defn}
+If $A$ is a $C^*$-algebra and $\varphi : K_*\left( A\right) \cong K_*\left(\mathfrak{Gelfand}\left( A \otimes \K\right)  \right)$  is the given by the Theorem  \ref{k_equ_thm} natural equivalence of functors then the {\it internal cup product} on $A$ is the pairing 
+\be
+\begin{split}
+\smile :  K_*\left( A\right)\otimes  K_*\left( A\right) \to  K_*\left( A\right),\\
+x \otimes y \mapsto \varphi^{-1}\left(\varphi(x)\smile \varphi(y) \right)
+\end{split}
+\ee
+where $\varphi(x)\smile \varphi(y)$ is the internal cup product explained in the Appendix \ref{mult_k_sec}.
+\end{definition}
+\begin{lemma}
+The restriction of the $K$-functor of the nondegenerate category can be extended up to the functor to the category of rings. 
+\end{lemma}
+\begin{proof}
+!!!
+\end{proof}
 \be\label{cup_prodcc_eqn}
 \smile : K_p\left(A \right) \otimes K_q\left(A \right) \to K_{p+q~ \mathrm{mod}~2}\left(A \right) \quad \forall p, q \in \{0, 1\}.
 \ee
