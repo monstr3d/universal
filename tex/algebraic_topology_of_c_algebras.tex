@@ -1816,7 +1816,7 @@ which states the required by this theorem natural equivalence of functors.
 \smile : K^p\left( \sX \right)\times  K^q\left( \sX \right) \to K^{p+q~ \mathrm{mod}~2}\left( \sX \right)
 \end{split}
 \ee
-(cf \eqref{kfn_prod_eqn}). If $A$ is a (noncommutative ) $C^*$-algebra then there the KK-theory yields the external  product $KK_*\left( \C, A\right)\otimes KK_*\left( \C, A\right)\to KK_*\left( \C, A\otimes_{\mathrm{max}} A\right)$ or equivalently   
+(cf \eqref{kfn_prod_eqn}). If $A$ is a (noncommutative) $C^*$-algebra then there the KK-theory yields the external  product $KK_*\left( \C, A\right)\otimes KK_*\left( \C, A\right)\to KK_*\left( \C, A\otimes_{\mathrm{max}} A\right)$ or equivalently   
 $$
 K_*\left(A \right) \otimes K_*\left( A\right)\to K_*\left(A \otimes_{\mathrm{max}}A \right)  
 $$
@@ -1832,12 +1832,35 @@ x \otimes y \mapsto \varphi^{-1}\left(\varphi(x)\smile \varphi(y) \right)
 \ee
 where $\varphi(x)\smile \varphi(y)$ is the internal cup product explained in the Appendix \ref{mult_k_sec}.
 \end{definition}
-\begin{lemma}
-The restriction of the $K$-functor of the nondegenerate category can be extended up to the functor to the category of rings. 
-\end{lemma}
-\begin{proof}
-!!!
-\end{proof}
+
+If $A$ is a stable $C^*$-algebra then any $x \in K^0\left(\mathfrak{Gelfand}\left( A\right) \right)$ can be represented by a vector bundle  $V$ on $\mathfrak{Gelfand}\left( A\right)^+$ such that $\dim V \le 1$, i.e.
+\bean
+x = [V] - [1_{C\left(\mathfrak{Gelfand}\left( A\right)^+ \right) }]
+\eean 
+(cf. Remark \ref{standard_pictureem}). From (iii) of  the Theorem \ref{chern_class_thm} it follows that $c_j^H\left(V \right) = 0$ for any $j > 1$. From the equation \eqref{ch_q_eqn} one has
+\be\label{ch1_eqn}
+Ch \left( V\right)= 1 + c_1^H\left( V\right)  
+\ee
+
+Taking into account  \eqref{ch_add_mult_eqn} one has
+\be
+\begin{split}
+	Ch\left( V_1 \otimes  V_2 \right) = 1 + c_1^H\left( V_1\right)+ c_1^H\left( V_2\right) + c_1^H\left( V_1\right)\cdot c_1^H\left( V_2\right),\\
+\end{split} 
+\ee
+where $\cdot$ is the internal cup product in $H^*\left(\mathfrak{Gelfand}\left( A\right)^+ ; \Z\right)$ cohomology. 
+
+Roughly speaking one can suppose that the image of the Chern character (cf. Definition \ref{chern_ch_defn}) lies in $H^0_c\left(\mathfrak{Gelfand}\left( A^+\right) \right) \oplus H^1_c\mathfrak{Gelfand}\left( \mathfrak{Gelfand}\left( A^+\right)\right)$. and the equation \eqref{chern_ch_eqn} can be replaced with  following one
+\be
+Ch : K^*\left( \mathfrak{Gelfand}\left( A\right)\right) \to H^0_c\left(\mathfrak{Gelfand}\left( A\right) \right) \oplus H^1_c\mathfrak{Gelfand}\left( \mathfrak{Gelfand}\left( A\right)\right).
+\ee 
+The given by the Theorem \ref{k_0_coh_thm} and the Lemma \ref{k_1_coh_lem} equations
+\bea\label{k_0_s_coh_eqn}
+ K^0\left( \mathfrak{Gelfand}\left( A \right) \right)\cong  H^0_c\left(\mathfrak{Gelfand}\left( A \right); \Z \right)/\sim,\\ \label{k_1_s_coh_eqn}
+ K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)\cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right).
+\eea
+confirm this fact.
+
 \be\label{cup_prodcc_eqn}
 \smile : K_p\left(A \right) \otimes K_q\left(A \right) \to K_{p+q~ \mathrm{mod}~2}\left(A \right) \quad \forall p, q \in \{0, 1\}.
 \ee
@@ -1972,7 +1995,6 @@ Otherwise $\left[p\otimes q \right]$ is the representative of $\left[p \right]\s
 \eean
 of the product \eqref{top_cup_eqn}. The completion of the proof is left to the reader.
 \end{proof}
-
 
 \subsection{Graded $K$-theoretic ring}
 \paragraph{} It is known (cf. Appendix \ref{mult_k_sec}) that the topological  $K$-theory yields a contravariant  functor from the category  locally compact spaces  to the category of graded rings. Here we extend the domain of this functor.
@@ -5989,14 +6011,21 @@ Let $k$ be the field of real or complex numbers, and let $\sX$ be a topological 
 		\eean
 		\item[(ii)] If $\sV_1$ and $\sV_2$ are vector bundles on $\sX$, then 
 		\bean
-		c^K_k\left(\sV_1 \oplus \sV_2 \right) = \sum_{i + j = k} c_i\left( \sV_1\right) c^K_j\left( \sV_2\right) 
+		c^K_k\left(\sV_1 \oplus \sV_2 \right) = \sum_{i + j = k} c^K_i\left( \sV_1\right) c^K_j\left( \sV_2\right) 
 		\eean
 		\item[(iii)] If the rank of $\sV$ is one, then $c^K_1\left(\sV \right)= \chi\left(\sV \right) \bydef  1 -\left[\sV\right]$, and $c^K_i\left( \sV\right)  = 0$ for $i > 1$.
 	\end{enumerate}
 	Moreover, the characteristic classes $c^K_j\left( \sV\right)$  are uniquely determined by these axioms. 
 \end{proposition}
 
-\begin{theorem}\label{chern_class_thm}\cite{hatcher:kt}
+
+\begin{proposition}\cite{karoubi:k}
+%3.10. Proposition. 
+Let $L_1$ and $L_2$ be line bundles. Then $\chi\left(L_1 \otimes L_2 \right) = \chi\left( L_1\right) + \chi\left( L_2\right)$,  
+$\chi(L_1)$ is nilpotent, and $\chi\left(L^*_1 \otimes L_2 \right) = -\chi\left( L_1\right) +  + \chi\left( L_2\right)$.
+\end{proposition}
+
+\begin{theorem}\label{chern_class_thm}\cite{karoubi:k}
 %Theorem 3.2. 
 There is a unique sequence of functions $c^H_1, c^H_2,...$ assigning to each
 complex vector bundle $\sV \to \sX$ a class $c_j\left( \sV\right)$  depending only on the isomorphism
@@ -6007,7 +6036,7 @@ type of $\sV$ , such that
 c^H_j\left( 	\sV \right)  \right)$ where $f^*$ is the inverse image (cf. Definition \ref{vb_inv_img_funct_defn}).
 \item[(ii)] $c\left( \sV_1 \oplus \sV_2\right) = c\left(\sV_1 \right) \smile  c\left(\sV_1 \right)$ for $c \bydef 1 + c^H_1 + c^H_2 + ... \in  H^*\left(\sX, \Z \right)$.
 \item[(iii)] $c^H_j(\sV) = 0$ if $j > \dim \sV$.
-\item[(iv)]For the canonical line bundle $\sV \to \C P^\infty$  is a generator of $H^2\left(\C P^\infty, \Z \right)$.
+\item[(iv)]If the rank of $\sV$ is one, then $c^H_1\left(\sV \right)= \chi\left(\sV \right)$, and $c^K_i\left( \sV\right)  = 0$ for $i > 1$..
 \end{enumerate}
 \end{theorem}
 \begin{definition}\label{chern_class_defn}
@@ -6039,7 +6068,7 @@ Q_1\left(\sigma_1, \sigma_2, \sigma_3 \right) = \left( \sigma_1\right)^3 - 3 \si
 \ee
 There are classes $s_x\left(V \right)\in H^{2k}$ , such that $s_k\left( V_1 \oplus V_2\right) = s_k\left( V_1\right)+ s_k\left( V_1\right)$  by putting $s_k\left( V\right)  = Q_k\left(c_1,..., c_n \right)$  where $cj \bydef c_j\left( V\right)$ , and $Q_k$ is the Newton polynomial. We 
 	make the convention that $s_0\left(V \right) \bydef \rank\left(V \right)$. As well known $H^p\left( \sX, \Q\right) \cong H^p\left(\sX, \Z \right)\otimes \Q$. Thus we may define
-	\be 
+	\be \label{ch_q_eqn}
 	\begin{split}
 Ch_k\left( V\right) \bydef \frac{1}{k!}	s_k\left(V \right) = \frac{1}{k!}	Q_k\left(c_1\left(V \right), ..., c_n\left(V \right) \right)\in H^{2k} \left(\sX, \Q\right),\\
 Ch\left( V\right) \bydef \sum_{k=0}^\infty Ch_k\left( V\right) \in H^{\mathrm{even}} \left(\sX, \Q\right),\\
@@ -6050,7 +6079,7 @@ Ch\left( V\right) \bydef \sum_{k=0}^\infty Ch_k\left( V\right) \in H^{\mathrm{ev
 %3.23. Theorem. 
 Let $V_1$ and$V_2$ be vector bundles, with compact base $\sX$. Then we 
 have the formulas 
-	\be 
+	\be\label{ch_add_mult_eqn} 
 \begin{split}
 	Ch\left( V_1 + V_2 \right) =Ch\left( V_1 \right)+Ch\left( V_2 \right),\\
 	Ch\left( V_1 \otimes  V_2 \right) =Ch\left( V_1 \right)\cdot Ch\left( V_2 \right),\\
@@ -6059,10 +6088,10 @@ have the formulas
 	Moreover, if $L$ is a line bundle, then $Ch\left(L \right) = \exp\left(\chi\left(L \right)  \right)$. 
 \end{theorem}
 
-\begin{definition}\cite{karoubi:k}
+\begin{definition}\label{chern_ch_defn}\cite{karoubi:k}
 %3.24. Definition. 
 We call the ring homomorphism 
-\be
+\be\label{chern_ch_eqn}
 Ch: K(X) \to H^{\mathrm{even}} \left(\sX, \Q\right)\bydef \bigoplus_{j=0}^\infty H^{2j}\left(\sX, \Q \right) 
 \ee 
 defined by $Ch\left(\left[E\right]-\left[F\right]  \right) \bydef  Ch\left(\left[E\right]  \right)-Ch\left(\left[F\right]  \right)$, the {\it Chern character}. 
