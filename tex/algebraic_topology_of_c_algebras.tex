@@ -1748,6 +1748,52 @@ Using the equation \eqref{royden_eqn} one has thr following isomorphism
 \eean 
 
 \end{proof}
+According to \cite{bredon:sheaf} one has
+\be\label{kunnet_sheafrr_eqn}
+\begin{split}
+	H^p_c\left(\R^r; \Z \right)= \begin{cases}
+		0 & p \neq r,\\
+		1 & p = r
+	\end{cases}
+\end{split}
+\ee
+From the isomorphism $\Z \cong \Z \otimes \Z$ the equations \eqref{kunnet_sheafrr_eqn} and \eqref{kunnet_sheaf_eqn} it follows that there is the natural isomorphism
+\be\label{phi_p_eqn}
+H^p_c\left(\R^p; \Z \right)\otimes H^p_c\left(\R^r; \Z \right)\xrightarrow{\phi_p}H^{p + 1}_c\left(\R^{p + 1}; \Z \right)
+\ee
+If 
+\be\label{kunnet_sheafrr_s0_eqn}
+s_1 = s^1_1 \in H^1_c\left(\R; \Z \right)\quad H^1_c\left(\R; \Z \right)= \Z s_1
+\ee
+then the application of the equation \eqref{kunnet_sheaf_eqn} and induction yields $s^n_1 \in H^n_c\left(\R^n; \Z \right)$ for any $n \ge 0$ such that 
+\bea\label{sn1_eqn}
+s^{n+1}_1 \bydef \phi_p\left(s^n_1 \otimes s_1 \right),\\
+H^n_c\left(\R^n; \Z \right)= \Z s^n_1.
+\eea
+
+If $\sX$ is a locally compact Hausdorff space then  the isomorphism $\Z \cong \Z \otimes \Z$ the equations \eqref{kunnet_sheafrr_eqn} and \eqref{kunnet_sheaf_eqn} yield the following isomorphism
+\be\label{kunnet_psheafrrh_eqn}
+H^p_c\left(\sX ; \Z \right) \otimes H^q_c\left(\R^q; \Z \right)\xrightarrow{\phi^p_q} H^{p+ q}_c\left(\sX \times \R^{q}; \Z  \right).
+\ee
+It turns out that there is the natural isomorphism 
+\be\label{kunnet_sheafrrh_eqn}
+\begin{split}
+	H^p_c\left(\sX ; \Z \right) \xrightarrow{\varphi^p_q} H^{p+ q}_c\left(\sX \times \R^{q}; \Z  \right),\\
+	x \mapsto \phi^p_q\left(x, s^q_1 \right) 
+\end{split}
+\ee
+where both  $\phi^p_q$ and $s^q_1$ are given by the equations \eqref{kunnet_psheafrrh_eqn} and  \eqref{kunnet_sheafrr_s0_eqn} respectively. If 
+\bean
+p_\sX : \sX \times \R^{q}\to \sX,\\
+p_\R : \sX \times \R^{q}\to \R^q,\\
+\eean  
+are natural projection then one can prove that the map \eqref{kunnet_sheafrrh_eqn} is given by 
+\be\label{kunnety_sheafrrh_eqn}
+\begin{split}
+	\varphi^p_q\left(x \right) = p^*_\sX\left(x \right)  \smile p^*_\R \left( s^q_1\right) 
+\end{split}
+\ee
+where $\smile$ id given by the Theorem \ref{cup_sheaf_thm} product, homomorphisms  $ p^*_\sX: H_c^p\left( \sX \right) \to H_c^p\left( \sX\otimes \R^q \right)$ and  $ p^*_\R: H_c^q\left( R^q \right) \to H_c^q\left( \sX\otimes \R^q \right)$ come from $p_\sX$ and $p_\R$ respectively, $s^q_1$ is given by \eqref{sn1_eqn} and the isomorphism $\Z \cong \Z \otimes \Z$ is implied.
 \begin{theorem}\label{full_k_thm}
 	
 For any  $C^*$-algebra $A$ and every	 $k \ge 0$ one has
@@ -1766,11 +1812,11 @@ If $A$ is an unital $C^*$-algebra then from the equation \eqref{k_1_coh_eqn} it 
 	\bean
 	K_{1}\left(A \right) \cong H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right); \Z \right). 
 	\eean
-	From the Theorems \ref{suspension_thm} and \ref{bott_map_thm} and the Lemma \ref{product_lem} it follows that 
+	From the Theorems \ref{suspension_thm} and \ref{bott_map_thm}, the Lemma \ref{product_lem} and the isomorphism \ref{kunnet_sheafrrh_eqn} it follows that 
 	\bean
 	\forall k \in \N \quad K_{1}\left(A \right) \cong K_{1}\left(S^{2k} A \right) \cong K_{1}\left(A \otimes C_0\left( \R^{2k} \right) \right) \cong H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{2k}; \Z \right). 
 	\eean
-	The equation \eqref{k0_s_eqn} can be proven by similar way, applying the  isomorphisms \eqref{ba_eqn} and the Theorem \ref{suspension_thm}
+	The equation \eqref{k0_s_eqn} can be proven by similar way, applying the  isomorphisms \eqref{ba_eqn},  \ref{kunnet_sheafrrh_eqn} and the Theorem \ref{suspension_thm}.
 \end{proof}
 \begin{rem}
 If $A$ is a $C^*$-algebra then 
@@ -1780,6 +1826,7 @@ K_*\left(A \right) \cong K^*\left( \mathfrak{Gelfand}\left(A \otimes \K\right)\r
 \ee 
 
 \end{rem}
+
 \begin{theorem}\label{k_equ_thm}
  The equation \ref{nat_k_eqn} yields the natural equivalence 
 	$K_*\left(\cdot  \right) \cong K^*\left( \mathfrak{Gelfand}\left(\cdot  \otimes \K\right)\right)$
@@ -1821,65 +1868,44 @@ $$
 K_*\left(A \right) \otimes K_*\left( A\right)\to K_*\left(A \otimes_{\mathrm{max}}A \right)  
 $$
 Here we would like to define the internal product $K_*\left(A \right) \otimes K_*\left( A\right)\to K_*\left(A  \right) $ for any $C^*$-algebra.
-
-\begin{definition}\label{internal_prod_defn}
-If $A$ is a $C^*$-algebra and $\varphi : K_*\left( A\right) \cong K_*\left(\mathfrak{Gelfand}\left( A \otimes \K\right)  \right)$  is the given by the Theorem  \ref{k_equ_thm} natural equivalence of functors then the {\it internal cup product} on $A$ is the pairing 
-\be
-\begin{split}
-\smile :  K_*\left( A\right)\otimes  K_*\left( A\right) \to  K_*\left( A\right),\\
-x \otimes y \mapsto \varphi^{-1}\left(\varphi(x)\smile \varphi(y) \right)
-\end{split}
-\ee
-where $\varphi(x)\smile \varphi(y)$ is the internal cup product explained in the Appendix \ref{mult_k_sec}.
-\end{definition}
-
-If $A$ is a stable $C^*$-algebra then any $x \in K^0\left(\mathfrak{Gelfand}\left( A\right) \right)$ can be represented by a vector bundle  $V$ on $\mathfrak{Gelfand}\left( A\right)^+$ such that $\dim V \le 1$, i.e.
-\bean
-x = [V] - [1_{C\left(\mathfrak{Gelfand}\left( A\right)^+ \right) }]
-\eean 
-(cf. Remark \ref{standard_pictureem}). From (iii) of  the Theorem \ref{chern_class_thm} it follows that $c_j^H\left(V \right) = 0$ for any $j > 1$. From the equation \eqref{ch_q_eqn} one has
-\be\label{ch1_eqn}
-Ch \left( V\right)= 1 + c_1^H\left( V\right)  
-\ee
-
-Taking into account  \eqref{ch_add_mult_eqn} one has
-\be
-\begin{split}
-	Ch\left( V_1 \otimes  V_2 \right) = 1 + c_1^H\left( V_1\right)+ c_1^H\left( V_2\right) + c_1^H\left( V_1\right)\cdot c_1^H\left( V_2\right),\\
-\end{split} 
-\ee
-where $\cdot$ is the internal cup product in $H^*\left(\mathfrak{Gelfand}\left( A\right)^+ ; \Z\right)$ cohomology. 
-
-Roughly speaking one can suppose that the image of the Chern character (cf. Definition \ref{chern_ch_defn}) lies in $H^0_c\left(\mathfrak{Gelfand}\left( A^+\right) \right) \oplus H^1_c\mathfrak{Gelfand}\left( \mathfrak{Gelfand}\left( A^+\right)\right)$. and the equation \eqref{chern_ch_eqn} can be replaced with  following one
-\be
-Ch : K^*\left( \mathfrak{Gelfand}\left( A\right)\right) \to H^0_c\left(\mathfrak{Gelfand}\left( A\right) \right) \oplus H^1_c\mathfrak{Gelfand}\left( \mathfrak{Gelfand}\left( A\right)\right).
+ Since the given by \eqref{kunnet_sheafrrh_eqn} map 	$H^p_c\left(\sX ; \Z \right) \xrightarrow{\varphi^p_q} H^{p+ q}_c\left(\sX \times \R^{q}; \Z  \right)$  is isomorphism of Abelian groups there is the natural inverse isomorphism 
+ \be\label{ps_inv_eqn}
+ \psi^{p}_q : H^{p+ q}_c\left(\sX \times \R^{q}; \Z  \right)\cong  H^p_c\left(\sX ; \Z \right).
+ \ee
+ 	Below we denote by 
+ \bea\label{Phi_B_eqn}
+ \Phi_{r} : K_{r~ \mathrm{mod}~2 }\left(A \right) \cong H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{r+1}; \Z \right)
+ \eea
+ homomorphism which come from the equation \eqref{k01_s_eqn}. Let $x\in K_p \left( A\right)$ and $y\in K_q \left( A\right)$, and let $m, n \in \H$. The natural projections 
+ \bean
+ \mathrm{pr}_1 : \mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{p+2n+1}\times \R^{q+2m+1}\to \mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{p+2n+1},\\
+ \mathrm{pr}_2 : \mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{p+2n+1}\times \R^{q+2m+1}\to \mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{q+2m+1}  
+ \eean
+ yield homomorphisms 
+ \bean
+ \mathrm{pr}^*_1 :  H^1_c \left( \mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{p+2n +1}; \Z\right)\to H^1_c \left( \mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{p+q+2(n+m+1)}; \Z\right),\\
+  \mathrm{pr}^*_2 :  H^1_c \left( \mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{q+2m+1}; \Z\right)\to H^1_c \left( \mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{p+q+2(n+m+1)}; \Z\right) 
+ \eean
+ 
+ 
+ \begin{definition}
+ 	Let  $A$ be a $C^*$-algebra. Under the above hypothesis
+ The {\it cohomological internal cup product} $ \smile_{\mathrm{coh}}: K_*\left(A \right) \otimes K_*\left( A\right)\to K_*\left(A  \right)$ is such that
+ \be\label{k_cup_eqn}
+ \begin{split}
+x \smile_{\mathrm{coh}} y \bydef \Phi^{-1}_{p + q + 2\left(m + n \right) } \circ \psi^1_1\left( \mathrm{pr}^*_1\circ \Phi_{p + 2n}\left( x\right) \smile  \mathrm{pr}^*_2\circ \Phi_{q + 2m}\left( y\right)\right) 
+ \end{split}
 \ee 
-The given by the Theorem \ref{k_0_coh_thm} and the Lemma \ref{k_1_coh_lem} equations
-\bea\label{k_0_s_coh_eqn}
- K^0\left( \mathfrak{Gelfand}\left( A \right) \right)\cong  H^0_c\left(\mathfrak{Gelfand}\left( A \right); \Z \right)/\sim,\\ \label{k_1_s_coh_eqn}
- K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)\cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right).
-\eea
-confirm this fact.
+ \end{definition}
+ 
+ \begin{remark}
+ If $A$ is a commutative $C^*$-algebra then cohomological internal cup product differs from explained in  the  Appendix \ref{mult_k_sec} product.
+ \end{remark}
+  
 
-\be\label{cup_prodcc_eqn}
-\smile : K_p\left(A \right) \otimes K_q\left(A \right) \to K_{p+q~ \mathrm{mod}~2}\left(A \right) \quad \forall p, q \in \{0, 1\}.
-\ee
-of the product \eqref{k_top_p_eqn}.
-According to \cite{bredon:sheaf} one has
-\be\label{kunnet_sheafrr_eqn}
-\begin{split}
-	H^p_c\left(\R^r; \Z \right)= \begin{cases}
-		0 & p \neq r,\\
-		1 & p = r
-	\end{cases}
-\end{split}
-\ee
-If $\sX$ is a locally compact Hausdorff space then Theorem \ref{kunnet_sheaf_thm} it follows that
-\be\label{kunnet_sheafr_eqn}
-\begin{split}
-	\bigoplus_{p+q = n} H^p_c\left(\sX ; \Z \right) \otimes H^q_c\left(\R^r; \Z \right)\hookto H^{n}_c\left(\sX \times \R^{r}; \Z \otimes \Z \right)\onto\\ \onto  \bigoplus_{p+q = n+1} \mathrm{Tor}\left( H^p_c\left(\sX ; \Z \right),  H^p_c\left(\R^r; \Z \right) \right). 
-\end{split}
-\ee
+
+The isomorphism $\Z \cong \Z \otimes \Z$ and the Theorem \ref{}
+
 and taking into account \eqref{kunnet_sheafr_eqn} we have
 \be\label{shift_hom_eqn}
 H^p_c\left( \sX \times \R^k;\Z\right) = H^{p + k}_c\left( \sX; \Z\right).
@@ -6595,7 +6621,7 @@ $\sX$ we define
 			%7.1. Theorem. 
 			Let $\Phi$ and $\Psi$ be families of supports on $\sX$. Then there exists
 			a unique natural transformation of functors (on the category of sheaves on
-			X to Abelian groups)
+			$\sX$ to Abelian groups)
 			\be\label{cup_p_eqn}
 			\begin{split}
 				\smile : H^p_\Phi\left(\sX, \mathscr A \right) \otimes  H^p_\Psi\left(\sX, \mathscr B \right)\to H^p_{\Phi\cap\Psi}\left(\sX, \mathscr A \otimes \mathscr B\right)
