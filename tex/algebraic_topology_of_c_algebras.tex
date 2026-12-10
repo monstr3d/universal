@@ -46,6 +46,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[babel=true]{microtype}
 
+\newcommand{\cpt}{\textnormal{cpt}}
 \newcommand{\Sh}{\ensuremath{\mathrm{Sh}}}
 \newcommand{\ie}{\textit{i.e.}}
 \newcommand{\cat}[1]{\ensuremath{\mathbf{#1}}}
@@ -630,6 +631,8 @@
 	\newcommand{\ulS}{\functor{\Sigma}}
 	\newcommand{\ulR}{\underline{\mathbb{R}}}
 	\newcommand{\ulA}{\underline{A}}
+	\newcommand{\PD}{\textnormal{PD}}
+	
 	\makeatletter
 	\providecommand*{\xmapstofill@}{%
 		\arrowfill@{\mapstochar\relbar}\relbar\rightarrow
@@ -6842,6 +6845,14 @@ H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \m
 \eean
 %PAGE 337 
 
+
+\bean
+\begin{tikzcd}
+U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A  \right) \right) \right)_0 \otimes\left[C_0\left( \mathfrak{Gelfand}\left(A  \right) \right),Q^s\right] \arrow[r, "\frown" ]  & \Z \\
+	H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right)\arrow[u, "1\otimes f^*"]\arrow[d, "f^*\otimes 1"]	&\\
+	H_n^{\Phi}\left( \sY ; \mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right) \arrow[r, "\frown" ] & \Z 
+\end{tikzcd}
+\eean
 \section{$C^*$-algebras}
 
 \subsection{Basic definitions}
@@ -10235,6 +10246,188 @@ gives a sharp value to $a$ \emph{seen in a specific measurement context in which
 \emph{contextual} hidden variable corresponding to possibly \emph{discontinuous} cross-sections.
 
 The mathematics neatly fits the physics here, but it should be realized that specific examples of C*-algebras $A$ may suggest coarser natural topologies on $\CA$ than the Alexandrov topology (like the Scott topology), which in turn may imply stronger continuity conditions. We thank the referee for this comment.} 
+
+\section{Physical Fields and charges and topological invariants}
+\paragraph{}
+Here I follow to \cite{charges_fields_borel}
+\subsection{Preliminaries of electromagnetism}
+
+Let us consider an empty Minkowskian space-time $\mathbb{R}^{1,3}$. Then Maxwell equations are:
+\begin{equation}\label{MaxwellEmpty}
+	dF = 0 \qquad d*F = 0
+\end{equation}
+whose solutions represent electric and magnetic fields without sources. In particular, in a fixed reference frame:
+\begin{equation}\label{FMatrix}
+	F = \begin{bmatrix} 0 & E^{1} & E^{2} & E^{3} \\ -E^{1} & 0 & B^{3} & -B^{2} \\ -E^{2} & -B^{3} & 0 & B^{1} \\ -E^{3} & B^{2} & -B^{1} & 0
+	\end{bmatrix}
+\end{equation}
+and equations \eqref{MaxwellEmpty} assume their classical form $\nabla \times \underline{E} + \frac{\partial \underline{B}}{\partial t} = 0$ and $\nabla \cdot \underline{B} = 0$ for $dF = 0$, and $\nabla \times \underline{B} - \frac{\partial \underline{E}}{\partial t} = 0$ and $\nabla \cdot \underline{E} = 0$ for $d*F = 0$. Since $\mathbb{R}^{1,3}$ is contractible so that the cohomology is zero, both $F$ and $*F$ are exact: $F = dA$, where $A$ is the scalar potential, i.e. $A = (V, \underline{A})$ with $\underline{E} = -\frac{\partial \underline{A}}{\partial t} - \nabla V$ and $\underline{B} = \nabla \times \underline{A}$. Similarly we can find a potential $A'$ such that $*F = dA'$, satisfying the same equations replacing $\underline{B}$ by $\underline{E}$ and $\underline{E}$ by $-\underline{B}$: electric and magnetic fields are interchangable by Hodge-duality, in fact the matrix representation of $*F$ can be obtained from \eqref{FMatrix} again replacing $\underline{B}$ by $\underline{E}$ and $\underline{E}$ by $-\underline{B}$ (the minus is due to the fact that $**F = -F$ in the Minkowskian signature). Thus, up to exchange $F$ and $*F$, electric and magnetic fields without sources are are equivalent.
+
+We now consider an electric charge $q$, moving without accelerating, as a source for the electric field. In this case, Maxwell equations becomes:
+\begin{equation}\label{MaxwellCharge}
+	dF = 0 \qquad d*F = q \cdot \delta(w)
+\end{equation}
+where $w$ is the world-line of the particle. This means that we interpret $*F$ not as a form any more but as a current, which is singular in $w$, while in $\mathbb{R}^{1,3} \setminus w$ it is regular and, by equations \eqref{MaxwellCharge}, closed. Instead, $F$ is a closed current on all $\mathbb{R}^{1,3}$, thus it is also exact. Since $H^{2}_{dR}(\mathbb{R}^{1,3} \setminus w) \simeq \mathbb{R}$ ($\mathbb{R}^{1,3} \setminus w$ being homotopic to $S^{2}$), the form $*F$ is in general not exact, actually, as it follows from equations \eqref{MaxwellCharge}, if we consider a linking surface $S^{2} \subset \mathbb{R}^{1,3}$ of $w$ we have that $\int_{S^{2}} *F = q$, thus $[*F]_{dR} \simeq q$ under the isomorphism $H^{2}_{dR}(\mathbb{R}^{1,3} \setminus w) \simeq \mathbb{R}$. In contrast $F$, being exact on the whole $\mathbb{R}^{1,3}$, is exact also when restricted to $\mathbb{R}^{1,3} \setminus w$, so that it is topologically trivial. That's the well-known fact that the electric charge, represented by $F$, is not topological, while the magnetic charge, which is the electric one for $*F$, is encoded in the topology of space-time. Here we see the difference between electric and magnetic charges. In particular, considering a charged particle moving in this background, its actions minimally couples to a potential $A$ of $F$ if we consider the field as electric, in which case $A$ can be globally defined, or to a potential $A'$ of $*F$ (in $\mathbb{R}^{1,3} \setminus w$) if we consider the field as magnetic, in which case $A$ is only local and we must consider gauge transformations (or viceversa if we exchange $F$ and $*F$ up to a sign). In particular the Dirac quantization condition, i.e. the condition that $q \in \mathbb{Z}$ up to a normalization constant, is imposed only on magnetic fields, not on electric ones.
+
+The solutions of \eqref{MaxwellCharge} can all be obtained from a particular one adding the solutions of \eqref{MaxwellEmpty}. One particular solution of \eqref{MaxwellCharge}, in a reference frame in which the charge is fixed in the origin so that $w = \mathbb{R} \times \{0\}$, is:
+\[F = dA, \quad A = \textstyle-\frac{q}{r}dt
+\]
+where $r$ is the distance of a point from the origin in $\mathbb{R}^{3}$ (thus $A$ is constant in time). Note that the potential $A$ is a $L^{1}_{loc}$-form an all $\mathbb{R}^{3}$, thus $F$ is an exact current in $\mathbb{R}^{3}$. In this way, calling $\vol_{S^{2}} := x_{1}dx_{2} \wedge dx_{3} - x_{2}dx_{1} \wedge dx_{3} + x_{3}dx_{1} \wedge dx_{2}$ the 2-form on $\mathbb{R}^{3}$ restricting to the volume form on $S^{2} \subset \mathbb{R}^{3}$, we get:
+\[\begin{array}{ll}
+	& F = dA = \frac{q}{r^{2}} dr \wedge dt = \frac{q}{r^{3}} rdr \wedge dt\\
+	& *F = \frac{q}{r^{3}}\vol_{S^{2}}\\
+	\textnormal{For $r \neq 0$: } & d*F = -\frac{3q}{r^{4}}dr\wedge \vol_{S^{2}} + \frac{q}{r^{3}}3\vol_{\mathbb{R}^{3}} = \frac{3q}{r^{4}}(r\vol_{\mathbb{R}^{3}} - dr \wedge \vol_{S^{2}}) = 0 \; .
+\end{array}\]
+Instead, as a current in the whole $\mathbb{R}^{3}$, $d*F = q \cdot \delta(0)$, since:
+\[\begin{split}
+	\langle d*F, \varphi \rangle &= -\langle *F, d\varphi \rangle = -q \int_{\mathbb{R}^{3}} \frac{1}{r^{3}} \vol_{S^{2}} \wedge d\varphi \\
+	& = -q \int_{\mathbb{R}^{3}} \frac{1}{r^{3}} r \frac{d\varphi}{dr}\vol_{\mathbb{R}^{3}} = -q\int_{0}^{+\infty} \frac{d\varphi}{dr}dr = q \cdot \varphi(0)
+\end{split}\]
+up to a normalization constant. This soluton is static.
+
+\paragraph{}We now make some topological remarks. We consider the following cohomology groups for a manifold $X$:
+\begin{itemize}
+	\item $H^{n}_{dR}(X)$ is the $n$-th de Rham cohomology group, i.e. the group of closed $n$-forms up to the exact ones;
+	\item $H^{n}_{crn}(X)$ is the $n$-th de Rham cohomology group of \emph{currents} on $X$; 
+	\item $H^{n}(X, \mathbb{R})$ is $n$-th cohomology group of singular cochains with real coefficients.
+\end{itemize}
+These three groups are canonically isomorphic. In particular, the natural map $H^{n}_{dR}(X) \rightarrow H^{n}_{crn}(X)$, obtained by thinking of a form as a current, is a canonical isomorphism. To realize an isomorphism between $H^{n}(X, \mathbb{R})$ and $H^{n}_{dR}(X)$ we can use iteratively the Poincar\'e lemma, as explained in \cite{BFS}. For all of these three groups we can consider the compactly-supported version, which we call respectively $H^{n}_{dR,cpt}(X)$, $H^{n}_{crn,cpt}(X)$ and $H^{n}_{cpt}(X, \mathbb{R})$. They are still isomorphic via the restrictions of the previous isomorphisms.
+
+We can define the singular cohomology groups with integral coefficients $H^{n}(X, \mathbb{Z})$, and there is a natural map (not injective in general) $H^{n}(X, \mathbb{Z}) \rightarrow H^{n}(X, \mathbb{R})$ whose image consists of real cohomology classes satisfying Dirac's charge quantization condition: the latter correspond in the de-Rahm cohomology to the forms which give an integral value when integrated over a cycle. Poincar\'e duality provides \emph{on a manifold} a canonical isomorphism $\PD: H_{n}(X, \mathbb{Z}) \overset{\simeq}\longrightarrow H^{\dim(X) - n}_{cpt}(X, \mathbb{Z})$ with the analogous version for real coefficients.
+
+Coming back to the electric source in $\mathbb{R}^{1,3}$, if we restrict the second equation of \eqref{MaxwellCharge} to a fixed instant of time, we get $[d(*F)\vert_{\{t\} \times \mathbb{R}^{3}}]_{cpt} = q \cdot \delta(\{p\})$, for $p = w \cap (\{t\} \times \mathbb{R}^{3})$. Since the point $p$ is compact (contrary to $w$), it defines an homology class $[p] \in H_{0}(\mathbb{R}^{3}, \mathbb{Z})$, thus we can define a compactly-supported cohomology class $\PD_{\mathbb{R}^{3}}([p])$. Under the isomorphism $H^{n}_{cpt}(X, \mathbb{R}) \simeq H^{n}_{crn,cpt}(X)$ one has $\PD_{\mathbb{R}^{3}}([p]) \simeq [\delta(p)]$, hence we obtain from Maxwell equations:
+\begin{equation}\label{MaxwellCohomology}
+	[d(*F)\vert_{\{t\} \times \mathbb{R}^{3}}]_{cpt} = q \cdot \PD_{\{t\} \times \mathbb{R}^{3}}([p]) \; .
+\end{equation}
+This identity seems meaningless because we are identifying the class of an exact form with a cohomology class which is in general non-trivial. Actually, we are dealing with \emph{compactly supported} cohomology classes, which can be trivial when considered as generic cohomology classes. Thus, the identity is meaningful and implies that the support of $(*F)\vert_{\{t\} \times \mathbb{R}^{3}}$ is not compact. In this way, we can see the electric (or magnetic) source as a homology cycle conserved in time whose coefficient is the charge; its Poincar\'e dual measures the non-closureness of the associated magnetic field strength as a current.\footnote{We can consider an inertial reference frame in which the charge is fixed in the origin, so that we consider the electric field it creates in $\mathbb{R}^{1,3} \setminus \{(t, 0, 0, 0)\}$. In ths such a frame we can choose the solution of \eqref{MaxwellCharge} given by $\underline{E} = \frac{q}{r^{2}}\underline{u}_{0}$ and $\underline{B} = 0$. As it follows from \eqref{FMatrix}, $F$ is then of the form $F = dt \wedge F'$, thus $*F$ is time-independent and its restriction to any space-slice is the same. In this way we can simply write $d*F = q\cdot \delta(0)$ and $[d*F]_{cpt} = \PD_{\mathbb{R}^{3}}[\{0\}]$, but this picture is not Lorentz invariant.} This viewpoint seems redundant for a point-charge, but for an extended object as a D-brane, which can be topologically non-trivial, it is much more natural.
+
+The cohomological expression \eqref{MaxwellCohomology} is not Lorentz-invariant, since we must fix an instant of time. If we were able to treat $w$ as a homology cycle, we could get from Maxwell equations a Lorentz-invariant expression:
+\[[d*F] = q \cdot \PD_{\mathbb{R}^{1,3}}(w)
+\]
+without fixing a particular reference frame. We will develop the suitable homology theory to do this.
+
+\paragraph{}We remark that since the de-Rahm cohomology and the cohomology of currents are isomorphic, we can also think of $(*F)_{0}$ as a compactly-supported form whose support is contained in a small neighborhood of the origin. Similarly, the whole $*F$ is a form whose support is contained in a small neighborhood of $t_{0}$. In this case, when we compute the charge as $q = \int_{S^{2}} *F$, we must take $S^{2}$ outside the neighborhood. Using currents or forms is not important, since their cohomology are canonically isomorphic; what really counts is that we consider compactly-supported classes, which can be non-trivial also in $\mathbb{R}^{3}$. However, it is more natural to use currents since Maxwell equations are naturally formulated with a $\delta$-function.
+
+\subsubsection{Charge of a D-brane}
+
+We consider type II superstring theory in a ten-dimensional space-time of the form $S = \mathbb{R}^{1,3} \times X$ for $X$ in general compact but not necessarily, such that the background metric in $\mathbb{R}^{1,3}$ is the standard Minkowskian metric $\eta^{\mu\nu}$ and \emph{the $H$-flux is zero}. A Dp-brane $Y_{p}$ has a $(p+1)$-dimensional world-volume $WY_{p} \subset S$, which represents a classical trajectory in space-time. To define the charge of the D-brane, as for a particle we think that it is moving without accelerating in the non-compact directions $\mathbb{R}^{1,3}$ (so the projection on $X$ is fixed), so that the violated Bianchi identity becomes:
+\begin{equation}\label{MaxwellDBrane}
+	dG_{8-p} = q \cdot \delta(WY_{p}) \qquad dG_{p+2} = 0
+\end{equation}
+where $q$ is the charge, or equivalently, the number of D-branes in the stack. To compute the charge from the background data, we consider a linking manifold\footnote{A linking manifold is the boundary of a manifold intersecting $WY_{p}$ tranversally in isolated points of its interior.} $L$ of $WY_{p}$ in $S$ with linking number $l$, so that we have:
+\[q = \frac{1}{l} \int_{L} G_{8-p} \; .
+\]
+We can always choose a linking sphere (so that $l = 1$) near non-singular points of $WY_{p}$: in fact, we choose near a non-singular point $p \in WY_{p}$ a reference frame such that $WY_{p}$ corresponds to the first $p+1$ coordinates, then we take a small sphere in the transverse cohordinates. From Dirac quantization condition (see section \ref{WessZumino}) we know that the charge is quantized, thus $G_{8-p}$ must be an integral form. In particular, since by \eqref{MaxwellDBrane} we see that $G_{8-p}$ is not closed, we should say that $G_{8-p}$ restricted to the complement of $WY_{p}$ represents an integral cohomology class.
+
+We now suppose that the brane is a particle in $\mathbb{R}^{1,3}$. In a fixed reference frame we call $M$ the space manifold $M = \mathbb{R}^{3} \times X$. We fix at an instant of time $t$ the D-brane volume $Y_{p,t} \subset \{t\} \times M$. We call $M_{t} := \{t\} \times M$. Then, the violated Bianchi identity becomes $d_{M_{t}}(G_{8-p}\vert_{M_{t}}) = q \cdot \delta(Y_{p,t})$ so that, \emph{if $Y_{p,t}$ is compact} (which is always the case when the brane is a particle in $\mathbb{R}^{1,3}$ if $X$ is compact), we obtain:
+\begin{equation}\label{BianchiId}
+	[\, d_{M_{t}}(G_{8-p}\vert_{M_{t}}) \,]_{\cpt} = \PD_{M_{t}}(q \cdot Y_{p,t}) \; .
+\end{equation}
+As pointed out before, it is important that the space-time $M$ is non-compact (see \cite{MW} and \cite{FS}), so that the Poincar\'e dual of the brane volume is a \emph{compactly supported} cohomology class, which can be trivial as a generic cohomology class. Thus, the identity \eqref{BianchiId} implies that, for homologically non-trivial branes, the support of $G_{8-p}\vert_{\{t\} \times M}$ is not compact. In particular, $\PD_{M}(q \cdot Y_{p})$ must live in the kernel of the natural map $\iota: H^{9-p}_{\cpt}(M) \rightarrow H^{9-p}(M)$. We could also write the first equation as $dG_{8-p} = \PD_{S}(q \cdot WY_{p})$, but, since $WY_{p}$ is in general non-compact\footnote{If the brane is stable it exists for all the time, from $-\infty$ to $+\infty$, thus the world-volume is non compact.} and it does not define a homology cycle, we postpone this discussion.
+
+We can compute the charge $q$ at any fixed instant: if we consider a linking surface $L_{t}$ of $Y_{p,t}$ in $M_{t}$ with linking number $l$, we have $q = \frac{1}{l} \int_{L_{t}} (G_{8-p}\vert_{M_{t}})$. The charge $q$ is conserved in time, actually all the homology class of the D-brane is conserved. In fact, let us consider two volumes $Y_{p,t_{1}}$ and $Y_{p,t_{2}}$. Then we can consider the piece of the world-volume linking them, which is $(WY_{p})\vert_{[t_{1}, t_{2}] \times M}$. If we consider the canonical identification $M_{t_{1}} \simeq M_{t_{2}} \simeq M$, we can consider both $Y_{t_{1}}$ and $Y_{t_{2}}$ as cycles in $M$. If we consider the projection $\pi: [t_{1}, t_{2}] \times M \rightarrow M$, then $\pi((WY_{p})\vert_{[t_{1}, t_{2}] \times M})$ is a singular chain in $M$ which makes $Y_{t_{1}}$ and $Y_{t_{2}}$ homologous. Thus they have the same Poincar\'e dual and they define the same charge.
+
+\paragraph{}As for classical electromagnetism, the solutions of \eqref{MaxwellDBrane} can be obtained from a fixed one adding the solution to the equations in the empty space:
+\begin{equation}\label{MaxwellDEmpty}
+	dG_{8-p} = 0 \qquad dG_{p+2} = 0 \; .
+\end{equation}
+We study a particular static solution, which we aspect to be similar to the one of classical electromagnetism. Let us consider a brane that is a particle in $\mathbb{R}^{1,3}$ and a reference frame in which it is fixed in the origin. Thus we have a cycle $Y_{p} \subset \{0\} \times X$. We consider the case in which there is a foliation of $(\mathbb{R}^{3} \times X) \setminus Y_{p}$ made by manifolds of points at a fixed distance from $Y_{p}$, as in classical electromagnetism where the origin foliates $\mathbb{R}^{3} \setminus \{0\}$ in spheres: for example, if we imagine a torus embedded in $\mathbb{R}^{3}$ in the standard way and we consider a vertical circle as a cycle, it foliates the torus in couples of circles parallel to it at a fixed distance (with the exception of the opposite one, in which case the two circles of the couple collapse to the same one). We now consider for a point $x \in (\mathbb{R}^{3} \times X) \setminus Y_{p}$ the manifold $Z_{x}$ of the foliation containing $x$, which has dimension 8 (independently on $p$), since to cover a neighborhood of it we need the coordinates on $Z_{x}$ and only one parameter more, the distance from $Y_{p}$. Then, in $T_{x}(Z_{x})$, we consider the subspace $V_{x}$ parallel to the D-brane, i.e., if $d(x, Y_{p}) = d(x,y)$, we consider the submanifold of points in $Z_{x}$ dinstant $r$ from $y$ and we consider its orthogonal. We call $z_{1}, \ldots, z_{p}$ an orthonormal system of generators of $V_{x}$. Then we define:
+\[G_{p+2} = dA, \quad A = -\frac{q}{9-p-2} \cdot \frac{1}{r^{9-p-2}} \, dz_{1} \wedge \ldots \wedge dz_{p} \wedge dt
+\]
+so that:
+\[\begin{array}{rcl}
+	G_{p+2} & = & dA \,=\, \frac{q}{r^{9-p-1}} \, dr \wedge dz_{1} \wedge \ldots \wedge dz_{p} \wedge dt\\
+	& = & \frac{q}{r^{9-p}} \, r dr \wedge dz_{1} \wedge \ldots \wedge dz_{p} \wedge dt \\
+	G_{8-p} & = & \frac{q}{r^{9-p}} \vol_{Z}
+\end{array}\]
+where $Z$ is a submanifold of points at fixed distance with respect to $Y_{p}$. In this way, as before, $dG_{8-p} = \delta(Y_{p})$. In this solution $G_{p+2}$ is exact, while $G_{8-p}$ is non-trivial only on the cycle given by a linking sphere of $Y_{p}$ with weigth $q$: all such linking spheres are homologous, since, if they have both the same radius, they are linked by a piece of the suitable leaf $Z$ of the foliation. In the next paragraph we give a more complete discussion of this.
+
+\paragraph{}For what concerns the solutions of \eqref{MaxwellDEmpty}, from a matrix representation analoguous to \eqref{FMatrix} we get usual Maxwell equations. In particular, we split the Ramond-Ramond fields in the following way:
+\begin{equation}\label{RRSplit}
+	G_{p} = G^{s}_{p} + dt \wedge G^{t}_{p-1}
+\end{equation}
+so that, calling $*_{9}$ the Hodge-$*$ in $M$, which is Euclidean:
+\begin{equation}\label{RRHodge}
+	*G_{p} = -*_{9}G^{t}_{p-1} + dt \wedge (-1)^{p}*_{9}G^{s}_{p} \; .
+\end{equation}
+In fact, all the terms of $G^{s}_{p}$ are of the form $f \cdot dx_{i_{1}} \wedge \ldots \wedge dx_{i_{p}}$, and their Hodge-$*$ is $\varepsilon^{i_{1}, \ldots, i_{p}, 0, j_{1}, \ldots, j_{9-p}} f \cdot dt \wedge dx_{j_{1}} \wedge \ldots \wedge dx_{j_{9-p}} = (-1)^{p}\varepsilon^{i_{1}, \ldots, i_{p}, j_{1}, \ldots, j_{9-p}} f \cdot dt \wedge dx_{j_{1}} \wedge \ldots \wedge dx_{j_{9-p}} = (-1)^{p}dt \wedge *_{9} f \cdot dx_{i_{1}} \wedge \ldots \wedge dx_{i_{p}}$. Similarly, all the terms of $dt \wedge G^{t}_{p-1}$ are of the form $f \cdot dt \wedge dx_{i_{1}} \wedge \ldots \wedge dx_{i_{p-1}}$ and their Hodge-$*$ is $-\varepsilon^{0,i_{1}, \ldots, i_{p-1},j_{1}, \ldots, j_{10-p}} f \cdot dt \wedge dx_{i_{1}} \wedge \ldots \wedge dx_{i_{p-1}} = -\varepsilon^{i_{1}, \ldots, i_{p-1},j_{1}, \ldots, j_{10-p}} f \cdot dt \wedge dx_{i_{1}} \wedge \ldots \wedge dx_{i_{p-1}} = -*_{9}f \cdot dt \wedge dx_{i_{1}} \wedge \ldots \wedge dx_{i_{p-1}}$, the minus sign being due to the fact that $dt$ is negative definite (for a review of Hodge-$*$ with Minkowskian signature see appendix \ref{HodgeMinkowski}). Then the solutions of $dG_{p} = 0$ and $d*G_{p} = 0$ becomes:
+\[\begin{array}{lllll}
+	dG_{p} = 0: & & \frac{\partial G^{s}_{p}}{\partial t} - d_{9}G^{t}_{p-1} = 0 & & d_{9}G^{s}_{p} = 0\\
+	d*G_{p} = 0: & & -*_{9}\frac{\partial G^{t}_{p-1}}{\partial t} - (-1)^{p} d_{9}*_{9}G^{s}_{p} = 0 & & d_{9}*_{9}G^{t}_{p-1} = 0
+\end{array}\]
+which correspond to Maxwell equations for $p = 2$ in dimension 3 if we identify $G^{s}_{p} = *_{3}\varphi(B)$ and $G^{t}_{p-1} = -\varphi(E)$ for $\varphi: T(\mathbb{R}^{3}) \rightarrow T^{*}(\mathbb{R}^{3})$ the isomorphism given by the metric.
+
+This is different from classical electromagnetism theory since in contrast with $\mathbb{R}^{1,3}$ which is contractible, the space-time $\mathbb{R}^{1,3} \times X$ can have non-trivial cycles in itself, even before putting the charge sources. Thus, the equations $dG_{8-p} = 0$ and $dG_{p+2} = 0$ do not imply that $G_{8-p}$ and $G_{p+2}$ are exact. We briefly analyze this difference. Since $\mathbb{R}^{1,3}$ is contractible, the natural immersion $i: X \rightarrow \mathbb{R}^{1,3} \times X$, defined by $i(x) = (0, x)$, induces an isomorphism in cohomology $i^{*}: H^{*}_{dR}(\mathbb{R}^{1,3} \times X) \overset{\simeq}\longrightarrow H^{*}_{dR}(X)$ sending a class $[\omega]$ in the class $[\omega_{0}]$ for $\omega_{0} := \omega\vert_{\{0\} \times X}$. Thus, for any closed $p$-form $\omega$, we have $\omega = \omega_{0} + d\rho$ with\footnote{We should write $\omega = \pi^{*}\omega_{0} + d\rho$ for $\pi: \mathbb{R}^{1,3} \times X \rightarrow X$ the projection, but for simplicity we idenfity a form on $X$ (as $\omega_{0}$) with the corresponding form on $\mathbb{R}^{1,3} \times X$ which does not depend on $\mathbb{R}^{3}$ (as $\pi^{*}\omega_{0}$).} $\omega_{0} \in \Lambda^{p}T^{*}X$ \emph{closed} and $\rho \in \Lambda^{p-1}T^{*}(\mathbb{R}^{1,3} \times X)$. Now, since $X$ is compact, we can apply Hodge decomposition theorem (see \cite{GH}) to $\omega_{0}$ so that, being it closed, we obtain $\omega_{0} = h_{0} + d\rho_{0}$ with $h_{0}$ \emph{harmonic} in $X$. We can suppose $d\rho_{0}$ already included in $d\rho$, so we finally get:
+\begin{equation}\label{Hodge}
+	\omega = h_{0} + d\rho
+\end{equation}
+with $h_{0} \in \Lambda^{p}T^{*}X$ \emph{harmonic} and $\rho \in \Lambda^{p-1}T^{*}(\mathbb{R}^{1,3} \times X)$. The form $h_{0}$ is uniquely determined by the cohomology class of $\omega$, thus, if we fix such a class, we remain with the freedom of $\rho$. In particular, we have that:
+\[G_{p} = (h_{0})_{p} + d\rho_{p} \qquad *G_{p} = *(h_{0})_{p} + *d\rho_{p}
+\]
+where $\rho_{p}$ is the analogue of the potential $A$. We remark that $*(h_{0})_{p}$ is exact, as $*h_{0} = (-1)^{p}dt \wedge dx_{1} \wedge dx_{2} \wedge dx_{3} \wedge *_{6}h_{0} = d\bigl( (-1)^{p} x_{1} \wedge dx_{2} \wedge dx_{3} \wedge *_{6}h_{0}\bigr)$, where in the last equality we used the fact that $*_{6}h_{0}$ is closed since $h_{0}$ is harmonic in $X$. Thus, the non-triviality of the space-time topology is encoded in $(h_{0})_{p}$ for the electric charge and in the possible non-triviality of $*d\rho_{p}$ for the magnetic one. We interpret this physically by noting that a non-trivial cycle can be thought of as a trivial one by removing a charge (so that the charge is encoded in the background). For example, in classical electromagnetism if we consider the background $\mathbb{R}^{1,3} \setminus w$ for $w$ the world-line of a charge, in that background Maxwell equations in empty space are satisfied, but the topology is non-trivial and $*F$ is not exact. The present situation is analogous.
+
+\paragraph{}Up to now we have assumed the existence of a suitable foliation of space-time in order to reproduce a situation analogous to the one of classical electromagnetism. In fact we can show that we can solve the Maxwell equations in general. We search a static solution $G_{p} = dt \wedge G^{t}_{p-1}$, so that, thanks to \eqref{RRHodge}, we have $*G_{p} = -*_{9}G^{t}_{p-1}$. We use smooth forms instead of currents for simplicity, then it will be immediate to reduce to Maxwell equations formulated with $\delta$-functions. Let us consider a form $G^{t}_{p-1} \in \Lambda^{p-1}(\mathbb{R}^{1,3} \times X)$, decomposed as in \eqref{Hodge}: we now want to study the compactly-supported cohomology class of $d*_{9}G^{t}_{p-1}$. Given a function $e: \mathbb{R} \rightarrow \mathbb{R}$ such that $\int_{-\infty}^{+\infty} e = 1$, for any manifold $A$ there is an isomorphism:
+\begin{equation}\label{IsoCptCohom}
+	\begin{split}
+		e_{*}: \;&H_{dR,\cpt}^{n-1}(A) \overset{\simeq}\longrightarrow H_{dR,\cpt}^{n}(\mathbb{R} \times A)\\
+		&[\,\eta\,] \longrightarrow [\,e(x)\,dx \wedge \eta\,]
+	\end{split}
+\end{equation}
+whose inverse is the pull-back $\pi^{*}$ of the projection $\pi: \mathbb{R} \times A \rightarrow A$ (see \cite{BT}).\footnote{For currents the isomorphism \eqref{IsoCptCohom} can be described by $[\delta(Y)] \rightarrow [\delta(\{0\} \times Y)]$.} Thus, fixing three functions $e_{1}, e_{2}, e_{3}$ with integral $1$ we obtain an isomorphism $H^{n-3}_{dR}(X) \overset{\simeq}\longrightarrow H_{dR,\cpt}^{n}(\mathbb{R}^{3} \times X)$ given by $[\,\eta\,] \longrightarrow [\,e_{1}(x)\,dx_{1} \wedge e_{2}(x)\,dx_{2} \wedge e_{3}(x)\,dx_{3} \wedge \eta\,]$. If we want to fix the cohomology class $[\,d*G^{t}_{p-1}\,]_{\cpt}$, we can choose $\alpha$ harmonic on $X$ corresponding (uniquely) to the fixed class under the latter isomorphism, and require:
+\[d*G^{t}_{p-1} = e_{1}(x)\,dx_{1} \wedge e_{2}(x)\,dx_{2} \wedge e_{3}(x)\,dx_{3} \wedge \alpha + d\xi_{cpt}
+\]
+for any compactly-supported form $\xi_{cpt}$. In order to show how to solve this equation, we remark that:
+\begin{itemize}
+	\item considering \eqref{Hodge}, we have that $d*_{9}h_{0} = 0$, since $*_{9}h_{0} = (-1)^{p}dx_{1} \wedge dx_{2} \wedge dx_{3} \wedge *_{6}h_{0}$ where $*_{6}$ is the Hodge-dual on $X$; hence, being $h_{0}$ harmonic in $X$, $d*_{9}h_{0} = 0$, so that we have to consider the cohomology class $[\,d*_{9}d\rho\,]$;
+	\item for $\alpha$ closed, $e(x)\,dx \wedge \alpha = d\bigl(\int_{0}^{x}e \cdot \alpha\bigr)$ as one can see from the Leibnitz rule or directly from the definition of exterior differential.
+\end{itemize}
+Thus we obtain:
+\[\begin{array}{l}
+	d*_{9}d\rho = e_{1}(x)\,dx_{1} \wedge e_{2}(x)\,dx_{2} \wedge e_{3}(x)\,dx_{3} \wedge \alpha + d\xi_{cpt}\\
+	d*_{9}d\rho = d\bigl(\int_{0}^{x_{1}}e_{1} \cdot e_{2}(x)\,dx_{2} \wedge e_{3}(x)\,dx_{3} \wedge \alpha\bigr) + d\xi_{cpt}\\
+	*_{9}d\rho = \int_{0}^{x_{1}}e_{1} \cdot e_{2}(x)\,dx_{2} \wedge e_{3}(x)\,dx_{3} \wedge \alpha + \xi_{cpt} + \eta_{closed}\\
+	d\rho = \int_{0}^{x_{1}}e_{1} \cdot *_{9}\bigl(e_{2}(x)\,dx_{2} \wedge e_{3}(x)\,dx_{3} \wedge \alpha\bigr) + *_{9}\xi_{cpt} + *_{9}\eta_{closed} \; .
+\end{array}\]
+Let us show that the first term of the r.h.s. is actually exact. Since $*_{9}\bigl(e_{2}(x)\,dx_{2} \wedge e_{3}(x)\,dx_{3} \wedge \alpha\bigr) = (-1)^{p-1}dx_{1} \wedge *_{6}\alpha$ we obtain:
+\[\begin{split}
+	\textstyle \int_{0}^{x_{1}}e_{1} \cdot *_{9}\bigl(e_{2}(x)\,dx_{2} \wedge e_{3}(x)\,dx_{3} \wedge \alpha\bigr) &= \textstyle (-1)^{p} (\int_{0}^{x_{1}}e_{1})dx_{1} \wedge *_{6}\alpha\\
+	&= \textstyle d\bigl( (-1)^{p} \int_{0}^{x_{1}} \int_{0}^{y_{1}} e_{1} \cdot *_{6}\alpha \bigr)
+\end{split}\]
+where the last equality is due to the fact that $*_{6}\alpha$ is closed since $\alpha$ has been chosen harmonic on $X$. Hence we obtain:
+\begin{equation}\label{Rho}
+	\textstyle \rho = (-1)^{p} \int_{0}^{x_{1}} \int_{0}^{y_{1}} e_{1} \cdot *_{6}\alpha + \psi + \lambda_{closed}
+\end{equation}
+where $d\psi = *_{9}\xi_{cpt} + *_{9}\eta_{closed}$. The form $\psi$, in particular for what concers $\eta_{closed}$, encodes the freedom of Maxwell equations in empty space.
+
+Asking $[d*_{9}G^{t}_{p-1}]_{cpt} = [e_{1}(x)\,dx_{1} \wedge e_{2}(x)\,dx_{2} \wedge e_{3}(x)\,dx_{3} \wedge \alpha]_{cpt}$, we found no obstructions on $\alpha$: this could seem strange, since the r.h.s. must represent a class which is exact in the ordinary cohomology (not compactly supported), being $d*_{9}\omega$ exact. In particular, $[d*_{9}\omega]_{\cpt}$ lies in the kernel of the natural map $\iota: H^{9-p}_{\cpt}(\mathbb{R}^{3} \times X) \rightarrow H^{9-p}(\mathbb{R}^{3} \times X)$. Actually there is no contradiction, since, for manifolds of the form $\mathbb{R} \times A$, the map $\iota$ is the zero map, i.e., every \emph{closed} compactly-supported form on $\mathbb{R} \times A$ is exact, although not necessarily compactly-supported exact. In fact, considering the isomorphism \eqref{IsoCptCohom}, we see that every class in $H^{p}_{\cpt}(\mathbb{R} \times A)$ is represented by $e(x)\,dx \wedge \eta$ for $\eta$ closed, and, as we have already shown, $e(x)\,dx \wedge \eta = d\bigl(\int_{0}^{x}e \cdot \eta\bigr)$. We can also see that $\iota = 0$ considering the following maps:
+\[H^{*-1}_{\cpt}(A) \overset{e_{*}}\longrightarrow H^{*}_{\cpt}(\mathbb{R} \times A) \overset{\iota}\longrightarrow H^{*}(\mathbb{R} \times A) \overset{i^{*}}\longrightarrow H^{*}(A) \;.
+\]
+The composition is the zero map, since, for a fixed form $\eta$, being $\iota$ the idendity on the representative, the composition is $i^{*}(e(x)\,dx \wedge \eta) = (e(x)\,dx \wedge \eta)\vert_{\{0\} \times A}$, but the restriction of $e(x)\,dx$ gives $0$. Since $e_{*}$ and $i^{*}$ are isomorphisms, the only possibility is that $\iota = 0$.
+
+This shows that, fixing the class of $Y_{p}$, we can always solve \eqref{BianchiId}. To obtain exactly \eqref{MaxwellDBrane} we use modify $\xi_{\cpt}$ with a current whose differential is the difference between $\delta(Y_{p})$ and the form $d*G^{t}_{p-1}$ obtained with the previous procedure.
+
+\subsubsection{Summary}
+
+Summarizing, for a Dp-brane with world volume $WY_{p}$ we have equations:
+\[dG_{8-p} = q \cdot \delta(WY_{p}) \qquad dG_{p+2} = 0
+\]
+from which we obtain the cohomological relation:
+\[[\, d_{M_{t}}(G_{8-p}\vert_{M_{t}}) \,]_{\cpt} = \PD_{M_{t}}(q \cdot Y_{p,t})
+\]
+and we compute the charge as:
+\[q = \frac{1}{l} \int_{L} G_{8-p}
+\]
+for $L$ a linking manifold of $WY_{p}$ in $S$. The solutions of this system are given by one particular solution, which under suitable hypoteses is similar to the static one for classical electromagnetism, and a generic solution of the equations in empty space. The particular solution can be obtained by an exact electric field strength and a magnetic one which is non-trivial only on the cycle obtained removing the charge, while the solutions in empty space can add topologically non-trivial terms in any cycle. We interpret these terms as charges hidden in the hole of the cycles which are not considered in our space-time region.
+
+The questions we would like to address in this picture concern the cohomogical equations. In particular:
+\begin{itemize}
+	\item we must assume that the brane volume is \emph{compact} at any instant of time, thus, e.g. for $S = \mathbb{R}^{1,3} \times X$, the brane must be a particle in the non-compact directions $\mathbb{R}^{1,3}$; in the other cases we cannot describe the D-brane charge as a homology cycle conserved in time;
+	\item the equations are not Lorentz-invariant, since the whole world-volume is non-compact and we cannot have a global formulation.
+\end{itemize}
+The second question arises also in classical electromagnetism, since the world-line of a particle is not compact, while the first is specific to D-brane theory. We now introduce suitable homology and cohomology theories in order to solve these problems.
+
+
+
 \section{Miscellany}
 	\begin{proposition}\label{nt_khom_prop}\cite{had:ntk,sudo:ntk}
 		%Proposition 5. 
@@ -10255,11 +10448,12 @@ of this work.
 
 \begin{thebibliography}{10}
 	
+
 	
 	
  	\bibitem{apt_mult}	Charles A. Akemann, Gert K. Pedersen, Jun Tomiyama. \textit{Multipliers of $C^*$-algebras}. Journal of Functional Analysis Volume 13, Issue 3, July 1973, Pages 277-301, 1973. 	
 	
-\bibitem{akerman_gelfand} C.A. Akemann,{\it A Gelfand representation theory for $C*$-algebras}. PACIFIC JOURNAL OF MATHEMATICS
+\bibitem{akerman_gelfand} C.A. Akemann, {\it A Gelfand representation theory for $C*$-algebras}. PACIFIC JOURNAL OF MATHEMATICS
 Vol. 39, No. 1, 1971.
 	
 	
@@ -10474,6 +10668,8 @@ Technical report. No 21. January 21, 1963. Prepared under grant DA AR0(D)31-124-
 
 
 \bibitem{rudin:pa} Rudin, Walter. \textit{ Principles of mathematical analysis}. (3rd. ed.), McGraw-Hill, ISBN 978-0-07-054235-8. 1976.
+
+\bibitem{charges_fields_borel} {\it Fabio Ferrari Ruffino}	Topics on the geometry of D-brane charges and Ramond-Ramond fields. 	JHEP 0911:012, 2009.
 
 	\bibitem{schwieger:nt_cov}
 Kay Schwieger, Stefan Wagner. \textit{Noncommutative Coverings of Quantum Tori}. 	Math. Scand. 26 (2020), 99Ð116. 2020.
