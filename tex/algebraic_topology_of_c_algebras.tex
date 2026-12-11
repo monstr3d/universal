@@ -2098,6 +2098,8 @@ where $\bt_J$ is the Bott map (cf. Definition \ref{bott_map_defn}). One has
 This theorem is proven for the homomorphism $\partial : K_0\left(A/ J \right)\to K_1\left( J\right)$. The completion of the proof is left to the reader.
 \end{proof}
 
+
+
 \subsection{Connes' Thom isomorphism and Pimsner-Voiculescu Exact Sequence}
 	\paragraph{} If $A$ is a $C^*$-algebra and $\a : \R \to \Aut\left( A\right)$ then   similarly to \eqref{sisf_ext_eqn} the  Theorem  \ref{c_t_theorem} yields  the natural Abelian group isomorphism
 	\be\label{c_t_eqn}
@@ -2150,6 +2152,53 @@ comes from  \eqref{p_v_eqn} then  Abelian group homomorphism $\iota_*$ and $1-\a
 	\ee
 where the ring homomorphism 	$K_*\left( A\right)	\to K_*\left( B \rtimes_\bt \R\right)$ (resp. $K_*\left( B \rtimes_\bt \R\right)\to K_*\left( A\right)$ has degree 1 (resp. 0). The Theorem \ref{connes_thom_thm} yields the ring ring homomorphism 	$K_*\left( A\right)	\to K_*\left( B \right)$ (resp. $K_*\left( B  \right)\to K_*\left( A\right)$ having  degree 0 (resp. 1). Taking into account $B \bydef A\rtimes_\a \Z$ and the Theorem \ref{six_term_thm} one completes the proof. 
 \end{proof}
+
+\subsection{Gelfand space and analytic K-homology}
+\paragraph{} If $A$ is a separable unital $C^*$-algebra and $\rho : A \to B\left(\H \right)$  is an  ample representation (cf. Definition \ref{ample_defn}) then there is the natural inclusion $A \hookto Q\left(\H \right)$ where $Q\left( \H\right) \bydef B\left(\H \right)/ \K\left(\H \right)$, such that the image of $A$ is a hereditary $C^*$-subalgebra of $Q\left( A\right)$ So there is the natural inclusion
+\be
+\mathfrak{Gelfand}\left(A\right) \hookto \mathfrak{Gelfand}\left(Q\left(\H \right)\right)
+\ee
+If $\mathfrak{D}_\rho\left( A\right)$ is the dual $C^*$-algebra and 
+$\mathfrak{E}_\rho\left( A\right)\bydef \mathfrak{D}_\rho\left( A\right)/\left( \mathfrak{D}_\rho\left( A\right)\cap \K\left( \H\right) \right)$ then  there is the natural inclusion.
+\be
+\mathfrak{Gelfand}\left(\mathfrak{E}_\rho\left( A\right)\right) \hookto \mathfrak{Gelfand}\left(Q\left(\H \right)\right)
+\ee
+From $\mathfrak{D}_\rho\left( A\right)\otimes \K\cong \mathfrak{D}_\rho\left( A\otimes \K\right)$
+
+
+\paragraph{TTT} Here I follow to \cite{anakhom}
+\begin{definition}\label{dual_defn!!}!!!\cite{anakhom}
+	%5.2/1
+	Let $A$ be a separable, unital $C^*$-algebra and let $\rho : A \to B\left(\H \right)$  
+	be a representation of $A$ on a separable Hilbert space. The {\it dual algebra} of $A$ (denoted by $\mathfrak{D}_\rho\left( A\right) )$ 
+	associated to the representation $\rho$ is the following $C^*$-subalgebra of $B\left(\H \right)$.
+	\be
+	\mathfrak{D}_\rho\left( A\right)\bydef \left\{ T \in B\left( H\right)| \left[T, a\right]\sim 0 \right\}
+	\ee
+	where $T_1 \sim T_2$ means that $T_1-T_2$ is compact operator.
+\end{definition}
+
+\begin{definition}\label{ample_defn!!!}!!!\cite{anakhom}
+	A representation $\rho : A \to B\left(\H \right)$  of a $C*$-algebra A is {\it ample} if 
+	it is non-degenerate and if no non-zero element in $A$ acts on $\H$ as a compact operator. A projection $P \in  \mathfrak{D}_\rho\left( A\right)$ is {\it ample} if the operator $P\rho\left( a\right)$  is never 
+	compact unless $a = 0$.
+\end{definition}
+
+\begin{definition}\label{kdual_defn!!!}\cite{anakhom}
+	%5.2.1 Definition 
+	Let $A$ be a separable and unital C*-algebra. We define the 
+	{\it  reduced analytic $K$-homology groups} of $A$ to be 
+	\be
+	\begin{split}
+		\tilde{K}^1\left( A\right) \bydef K_0\left(\mathfrak{D}_\rho\left( A\right) \right),\\ 
+		\tilde{K}^0\left( A\right) \bydef K_1\left(\mathfrak{D}_\rho\left( A\right) \right) 
+	\end{split}
+	\ee
+	where $\mathfrak{D}_\rho\left( A\right)$ denotes the dual algebra of some arbitrarily chosen ample  
+	representation $\rho : A \to B\left(\H \right)$ of $A$. 
+\end{definition}
+\paragraph{title}
+
 
 \section{Algebraic topology of the noncommutative torus}
 \paragraph*{}
@@ -6877,7 +6926,7 @@ U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left
 \begin{proof}
 	Let $K(]0, \infty [)$ denote the set of continuous functions on $]0, \infty [$ with 
 	compact support and define 
-	\be\label{pedersen_k0_eqn}
+	\be\label{pedersen_k0_un}
 	K\left( A \right)_0 \bydef \left\{f\left(x\right) \left|x \in A_+, \quad f \in K(]0, \infty [) \right.\right\}.
 	\ee
 	Let 
@@ -7999,10 +8048,13 @@ any idempotent is homotopic to a projection.
 \begin{remark}\label{projection_equivalencesem} In \cite{blackadar:ko,wegge_olsen}
 	it is proven that for any two projections the conditions (a) - (c) of the Definition \ref{projection_equivalences_defn} are equivalent  $\mathbb{M}_\infty\left(A \right)$.
 \end{remark}
-\begin{proposition}
+\begin{proposition}\label{mn_prop}
 %	Proposition 4.6.4. 
 If $p \sim q$, then there is a partial isometry $u$ with $u^*u= p, \quad uu^*=q$.
 \end{proposition}
+\begin{remark}\label{mn_rem}
+The equivalence from the Proposition \ref{mn_prop} is \textit{Murray von Neumann equivalence}.
+\end{remark}
 
 \begin{proposition}\label{projection_u_equivalence_prop}\cite{blackadar:ko}
 	%Proposition 4.6.5. 
@@ -8573,6 +8625,42 @@ Then $K_i\left(A \rtimes_\a \Z \right)\cong K_{1-i}\left( M_\a\right)$  for $i =
 %Theorem 10.10.5. 
 %Under the conditions of \ref{trace_k_thm}, suppose $A \bydef C(\sX)$ is commutative. Then $\rho \left( \tau \left( K_0\left( A\rtimes_\a \Z\right) \right) \right)$  is equal to the image of $U_1\left( A\right)$ in $\ker\left(1-\a_* \right)$ under $\underline{\Dl}^\a_\tau$. So to compute the range of $\tau$ on $K_0\left(A \rtimes_\a \Z \right) $, we need only compute $\tau \left(K_0\left(A \right)  \right)$  and $\underline{\Dl}_\tau\left(u \a \left(u^{-1} \right)  \right)$  for one $u$ in each component of $U_1(A)$ which is left fixed by $\a$, i. .e. for each element of $H^1\left( \sX; \Z\right)$ left fixed $\a^*$.
 %\end{theorem}
+
+\subsubsection{Analytic K-homology}
+
+\paragraph{} Here I follow to \cite{anakhom}
+\begin{definition}\label{dual_defn}\cite{anakhom}
+	%5.1.1
+Let $A$ be a separable, unital $C^*$-algebra and let $\rho : A \to B\left(\H \right)$  
+be a representation of $A$ on a separable Hilbert space. The {\it dual algebra} of $A$ (denoted by $\mathfrak{D}_\rho\left( A\right) )$ 
+associated to the representation $\rho$ is the following $C^*$-subalgebra of $B\left(\H \right)$.
+\be
+\mathfrak{D}_\rho\left( A\right)\bydef \left\{ T \in B\left( \H\right)| \left[T, a\right]\sim 0 \right\}
+\ee
+where $T_1 \sim T_2$ means that $T_1-T_2$ is compact operator.
+ \end{definition}
+ 
+\begin{definition}\label{ample_defn}\cite{anakhom}
+A representation $\rho : A \to B\left(\H \right)$  of a $C*$-algebra A is {\it ample} if 
+it is non-degenerate and if no non-zero element in $A$ acts on $\H$ as a compact operator. A projection $P \in  \mathfrak{D}_\rho\left( A\right)$ is {\it ample} if the operator $P\rho\left( a\right)$  is never 
+compact unless $a = 0$.
+\end{definition}
+
+\begin{definition}\label{kdual_defn}\cite{anakhom}
+%5.2.1 Definition 
+Let $A$ be a separable and unital C*-algebra. We define the 
+{\it  reduced analytic $K$-homology groups} of $A$ to be 
+\be
+\begin{split}
+\tilde{K}^1\left( A\right) \bydef K_0\left(\mathfrak{D}_\rho\left( A\right) \right),\\ 
+\tilde{K}^0\left( A\right) \bydef K_1\left(\mathfrak{D}_\rho\left( A\right) \right) 
+\end{split}
+\ee
+where $\mathfrak{D}_\rho\left( A\right)$ denotes the dual algebra of some arbitrarily chosen ample  
+representation $\rho : A \to B\left(\H \right)$ of $A$. 
+\end{definition}
+
+
 \subsection{Tensor products}\label{tensor_sec}
 
 \begin{empt}\label{cross_empt}\cite{murphy}
@@ -10575,7 +10663,8 @@ quantum theory}. arXiv:0712.4003 [quant-ph]. 2007.
 	 
 	 \bibitem{gelfand_spec} Chris Heunen, Nicolaas P. Landsman, Bas Spitters, Sander Wolters, {\it The Gelfand spectrum of a noncommutative $C^*$-algebra: a topos-theoretic approach.}  arXiv:1010.2050 [math-ph], 2024.
 	 
-		 
+\bibitem{anakhom}	Nigel Higson, John Roe.	{\it Analytic K-Homology}. Oxford University Press. 2000. 
+
 	 
 	\bibitem{hilsum_scandalis:stab}Hilsum, Michel; Skandalis, Georges. \textit{Stabilit\'{e} des {$C\sp{\ast} $}-alg\`ebres de feuilletages}. Annales de l'Institut Fourier, Volume 33 (1983) no. 3, p. 201-208, 1983.  
 	\bibitem{johnstone:stone_spaces} Peter Johnstone. \textit{Stone Spaces} Cambridge Studies in Advanced Mathematics 3, Cambridge University Press (1982, 1986).
