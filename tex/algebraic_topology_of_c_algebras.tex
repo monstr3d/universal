@@ -1516,7 +1516,7 @@ The maps $\eta \mapsto \xi$ and $\xi \mapsto \eta$ are mutually inverse, i.e $\p
 	\end{proof}
 !!! DISCUSSION !!!	
 		
-	\section{Gelfand space and $K$-theory}
+	\section{Gelfand space, $K$-theory and $K$-homology}
 		\subsection{Basic constructions}
 	\paragraph{}
 	Any element of $A\otimes \K$ corresponds to a matrix
@@ -2163,41 +2163,45 @@ $\mathfrak{E}_\rho\left( A\right)\bydef \mathfrak{D}_\rho\left( A\right)/\left( 
 \be
 \mathfrak{Gelfand}\left(\mathfrak{E}_\rho\left( A\right)\right) \hookto \mathfrak{Gelfand}\left(Q\left(\H \right)\right)
 \ee
-From $\mathfrak{D}_\rho\left( A\right)\otimes \K\cong \mathfrak{D}_\rho\left( A\otimes \K\right)$
+From $\mathfrak{D}_\rho\left( A\right)\otimes \K\cong \mathfrak{D}_\rho\left( A\otimes \K\right)$ and the Theorem \ref{k_equ_thm} one can deduce that 
+\be
+ \quad K_*\left( \mathfrak{E}_\rho\left( A\right)\right) \cong K^p\left(\mathfrak{Gelfand}\left(\mathfrak{E}_\rho\left( A\right)\right) \right) 
+\ee
+and taking into account the equation \eqref{k_hom_eqn} we can prove that
+\be
+K^*\left(A \right) \cong K^*\left(\mathfrak{Gelfand}\left(\mathfrak{E}_\rho\left( A\right)\right) \right)\cong K_*\left(\mathfrak{Gelfand}(A) \right).
+\ee
+If both $A$ and $B$ are separable stable $C^*$-algebras 
+Using functoriality for any nondegenerate $*$-homomorphism (cf. Definition \ref{non_deg_hom_defn}) $A \to B$ one can prove that there is the natural commutative diagram
+\be\label{k_homx_dqm_eqn}
+\begin{tikzcd}
+	K^*\left(A \right) \arrow[r, equal] &  K_*\left(\mathfrak{Gelfand}(A) \right)\\
+	K^*\left(B \right) \arrow[u] \arrow[r, equal] & K_*\left(\mathfrak{Gelfand}(B) \right) \arrow[u]
+\end{tikzcd}
+\ee
+If $\sX$ is a separable locally compact Hausdorff space then the equation \eqref{cap_ca_eqn} yields the cap product 
+\be
+\frown : K_p \left(\sX\right) \otimes K^q\left(\sX \right)\to  K_{q-p}(\sX).
+\ee
+If both $\sX$ and $\sY$ is are separable locally compact Hausdorff spaces then for any continuous map $f: \sX \to \sY$ and $p, q \in \left\{0, 1\right\}$  similarly to the diagram \eqref{bm_dia_eqn} one can construct the following one
+
+\be\label{kch_dia_eqn}
+\begin{tikzcd}
+ K_p \left(\sX\right) \otimes K^q\left(\sX \right) \arrow[r, "\frown" ] & K_{q-p}(\sX) \arrow[dd, "f^*" ]\\
+	K_p \left(\sX\right) \otimes K^q\left(\sY \right)\arrow[u, "1\otimes f^*"]\arrow[d, "f^*\otimes 1"]	&\\
+K_p \left(\sY\right) \otimes K^q\left(\sY \right) \arrow[r, "\frown" ] & K_{q-p}(\sY)
+\end{tikzcd}
+\ee
+If both $A$ and $B$ is are separable $C^*$-algebras then  for any nondegenerate (cf. Definition \ref{non_deg_hom_defn})  $*$-homomorphism  $f:A \to B$ then the  diagrams \eqref{k_top_p_eqn} \eqref{k_homx_dqm_eqn} and \eqref{kch_dia_eqn} yield the following one
+\be\label{kcha_dia_eqn}
+\begin{tikzcd}
+	K^p \left(A\right) \otimes K_q\left(A \right) \arrow[r, "\frown" ] & K^{q-p}(A) \\
+	K_p \left(A\right) \otimes K^q\left(B \right)\arrow[u, "f^* \otimes 1"]\arrow[d, "1 \otimes f^*"]	&\\
+	K_p \left(B\right) \otimes K^q\left(B \right) \arrow[r, "\frown" ] & K^{q-p}(B)\arrow[uu, "f^*" ]
+\end{tikzcd}
+\ee
 
 
-\paragraph{TTT} Here I follow to \cite{anakhom}
-\begin{definition}\label{dual_defn!!}!!!\cite{anakhom}
-	%5.2/1
-	Let $A$ be a separable, unital $C^*$-algebra and let $\rho : A \to B\left(\H \right)$  
-	be a representation of $A$ on a separable Hilbert space. The {\it dual algebra} of $A$ (denoted by $\mathfrak{D}_\rho\left( A\right) )$ 
-	associated to the representation $\rho$ is the following $C^*$-subalgebra of $B\left(\H \right)$.
-	\be
-	\mathfrak{D}_\rho\left( A\right)\bydef \left\{ T \in B\left( H\right)| \left[T, a\right]\sim 0 \right\}
-	\ee
-	where $T_1 \sim T_2$ means that $T_1-T_2$ is compact operator.
-\end{definition}
-
-\begin{definition}\label{ample_defn!!!}!!!\cite{anakhom}
-	A representation $\rho : A \to B\left(\H \right)$  of a $C*$-algebra A is {\it ample} if 
-	it is non-degenerate and if no non-zero element in $A$ acts on $\H$ as a compact operator. A projection $P \in  \mathfrak{D}_\rho\left( A\right)$ is {\it ample} if the operator $P\rho\left( a\right)$  is never 
-	compact unless $a = 0$.
-\end{definition}
-
-\begin{definition}\label{kdual_defn!!!}\cite{anakhom}
-	%5.2.1 Definition 
-	Let $A$ be a separable and unital C*-algebra. We define the 
-	{\it  reduced analytic $K$-homology groups} of $A$ to be 
-	\be
-	\begin{split}
-		\tilde{K}^1\left( A\right) \bydef K_0\left(\mathfrak{D}_\rho\left( A\right) \right),\\ 
-		\tilde{K}^0\left( A\right) \bydef K_1\left(\mathfrak{D}_\rho\left( A\right) \right) 
-	\end{split}
-	\ee
-	where $\mathfrak{D}_\rho\left( A\right)$ denotes the dual algebra of some arbitrarily chosen ample  
-	representation $\rho : A \to B\left(\H \right)$ of $A$. 
-\end{definition}
-\paragraph{title}
 
 
 \section{Algebraic topology of the noncommutative torus}
@@ -6885,23 +6889,18 @@ to show that
 \subsection{Borel Moore homology}
 
 \subsubsection{The cap product}
-\bean
+There is the commutative diagram 
+\be\label{bm_dia_eqn}
 \begin{tikzcd}
-	H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{f^{-1}\Psi } \left(\sY ; f^*\mathscr B \right) \arrow[r, "\frown" ] & H^{\left(\Phi \cap\Psi \right)\left( c\right)  }_{n-p}\left(\sX ; f^*\left(\mathscr A\otimes \mathscr B \right)  \right) \arrow[dd, "f^*" ]\\
+	H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{f^{-1}\Psi } \left(\sX; f^*\mathscr B \right) \arrow[r, "\frown" ] & H^{\left(\Phi \cap\Psi \right)\left( c\right)  }_{n-p}\left(\sX ; f^*\left(\mathscr A\otimes \mathscr B \right)  \right) \arrow[dd, "f^*" ]\\
 H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right)\arrow[u, "1\otimes f^*"]\arrow[d, "f^*\otimes 1"]	&\\
 	H_n^{\Phi}\left( \sY ; \mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right) \arrow[r, "\frown" ] & H^{\Phi \cap\Psi  }_{n-p}\left(\sY ; \mathscr A\otimes \mathscr B   \right)
 \end{tikzcd}
-\eean
+\ee
 %PAGE 337 
 
 
-\bean
-\begin{tikzcd}
-U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A  \right) \right) \right)_0 \otimes\left[C_0\left( \mathfrak{Gelfand}\left(A  \right) \right),Q^s\right] \arrow[r, "\frown" ]  & \Z \\
-	H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right)\arrow[u, "1\otimes f^*"]\arrow[d, "f^*\otimes 1"]	&\\
-	H_n^{\Phi}\left( \sY ; \mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right) \arrow[r, "\frown" ] & \Z 
-\end{tikzcd}
-\eean
+
 \section{$C^*$-algebras}
 
 \subsection{Basic definitions}
@@ -8650,7 +8649,7 @@ compact unless $a = 0$.
 %5.2.1 Definition 
 Let $A$ be a separable and unital C*-algebra. We define the 
 {\it  reduced analytic $K$-homology groups} of $A$ to be 
-\be
+\be\label{k_hom_eqn}
 \begin{split}
 \tilde{K}^1\left( A\right) \bydef K_0\left(\mathfrak{D}_\rho\left( A\right) \right),\\ 
 \tilde{K}^0\left( A\right) \bydef K_1\left(\mathfrak{D}_\rho\left( A\right) \right) 
@@ -8660,7 +8659,23 @@ where $\mathfrak{D}_\rho\left( A\right)$ denotes the dual algebra of some arbitr
 representation $\rho : A \to B\left(\H \right)$ of $A$. 
 \end{definition}
 
-
+\begin{exercise}\label{cap_product_exer}\cite{anakhom}
+%9.8.9 
+Let $A$ and $B$ be unital $C^*$-algebras. Show that the formula $\left(a, T \right) \mapsto \pi \left(\rho\left(a \otimes 1 \right)  T\right)$   defines a $*$-homomorphism 
+\be
+A \otimes \mathfrak{D}_\rho\left( A\otimes B\right)\to \mathfrak{D}_\sigma\left( B\right)/ \K\left( \H\right) 
+\ee 
+where $\sigma\left( b\right) \bydef \rho \left(1 \otimes b \right)$  Use this to define a 'slant product' 
+\be
+\backslash : K_p\left( A \right) \otimes K^q\left( A \otimes B\right) \to K^{q-p}\left(B \right) 
+\ee
+and, if $A$ is commutative, a 'cap product' 
+\be\label{cap_ca_eqn}
+\frown : K_p \left( A\right) \otimes K^q\left(A \right)\to  K^{q-p}(A).
+\ee
+Investigate the compatibility of these various products with the Kasparov  
+product. 
+\end{exercise}
 \subsection{Tensor products}\label{tensor_sec}
 
 \begin{empt}\label{cross_empt}\cite{murphy}
