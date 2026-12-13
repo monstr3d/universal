@@ -1488,6 +1488,55 @@ a_1 \otimes f_1 + ... + a_1 \otimes f_1\mapsto \left( x \mapsto a_1f_1(x) + ... 
 	\begin{remark}
 	The definition \ref{dixmier_douady_defn} is motivated by the discussed in the Section \ref{ctr_dd_sec} construction.
 	\end{remark}
+	
+	\subsection{Gelfand space as \'espace etal\'e of sheaf}
+	
+	Let  $A$  be a  $C^*$-{algebra} and let $\phi : \mathfrak{Gelfand}\left( A\right)\onto \sX$ be an open surjective continuous map onto locally compact Hausdorff space $\sX$. For any  open subset $\sU \subset \sX$ there is an open subset $\phi^{-1}\left( \sU\right)$. There is a basis $\left\{\sU_\la\right\}_{\la \in \La}$ of topology of $\sX$  such that for any $\la\in \La$ there is the closed left ideal $L_\la \subset A$ such that
+	\bean
+	\la\in \La \quad \Rightarrow\quad \phi^{-1}\left( \sU_\la\right)= \mathfrak{Gelfand}\left( A\right)_{L_\la}
+	\eean 
+	Let 
+	\be\label{ctr_comm_eqn}
+	\mathfrak{Comm}\left( A\right)  \text{ is a set of all commutative } C^*\text{-subalgebras of } A.
+	\ee
+	For any $\la \in \La$ one there is a set 	
+	\be\label{presh_eqn}
+	\begin{split}
+		\mathscr P_{\sX\text{-}A}\left(\sU_\la \right) \left\{ C \in	\mathfrak{Comm}\left( A\right) \left|~ C \subset ~L_\la\right. \right\};\\
+		\forall \la', \la'' \in \La	\quad L_{\la''} \subset L_{\la''}\quad\Rightarrow \quad \rho_{\sU_{\la'}\sU_{\la''}} : \mathscr P_{\sX\text{-}A}\left(\sU_{\la'} \right)\onto \mathscr P_{\sX\text{-}A}\left(\sU_{\la''} \right),\\
+		C \mapsto  ~ C\cap \phi^{-1}\left(L_{\la''} \right) 
+	\end{split}
+	\ee
+	Similarly to the Definition \ref{sheaf_stalk_defn}For any $x \in \sX$ one can  define the \textit{stalk} or the \textit{germ} $\mathscr F_x$ 
+	\textit{of} $\mathscr F$ \textit{at} $x$ to be the direct limit of groups $\mathscr F\left(\sU_\la \right)$ for all open sets $\sU_\la$ containing $x$, via restriction maps $\rho$. The set stalks we denote by $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)$. Similarly to the equation \eqref{pf_eqn} there is the natural surjective map 
+	\be\label{pfa_eqn}
+	p_{\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)}: \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)\onto \sX
+	\ee
+	and similarly to the Exercise \ref{sheaf_etale_exer} there is the unique topology on $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)$ such that the map \eqref{pfa_eqn} is a local homeomorphism.
+	\begin{definition}
+		Set $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)$ supplied with the described above topology is the {\it \'espace etal\'e} of the map $\phi : \mathfrak{Gelfand}\left( A\right)\onto \sX$.
+	\end{definition}
+	
+	\begin{theorem}\label{tox_gelfand_thm}
+		If $A$ is a  $C^*$-{algebra}  $\phi : \mathfrak{Gelfand}\left( A\right)\onto \sX$ be an open surjective continuous map onto locally compact Hausdorff space $\sX$ then there is the natural bijective set theoretic map $\phi_{\mathscr P}:\mathfrak{Gelfand}\left( A\right) \cong \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)$  with the following commutative diagram
+		\bean
+		\begin{tikzcd}
+			\mathfrak{Gelfand}\left( A\right)		 \arrow[rr, "\phi_{\mathscr P}"]\arrow[rd, "\hat \phi"]  & ~ & \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right) \arrow[ld, "p_{\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)}" ]\\
+			& \sX &
+		\end{tikzcd}
+		\eean
+		where the map $\phi_{\mathscr P}$ should not be continuous.
+	\end{theorem}	
+	\begin{proof}
+		Follows from the Corollary \ref{comm_bsais_cor}
+	\end{proof}
+	\begin{remark}\label{etale_g_rem}
+		
+		Denote by $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Etale}}$ the set $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)$ supplied with the smallest topology such that the map $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Etale}}\to \sX$ is continuous. If $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Gelfand}}$ is the topological space such that the bijective map $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Gelfand}}\cong \mathfrak{Gelfand}\left( A\right)$ is  homeomorphism then since the map $\mathfrak{Gelfand}\left( A\right)\to \sX$ is continuous the topology of $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Gelfand}}$ is finer than $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Etale}}$ one. 
+	\end{remark}
+	
+	
+	\	
 	\subsection{Bohr topos and physical meaning of Gelfand space}
 	\paragraph{}
 	Here we prove that Gelfand space comes from the Bohr topos by refinement of the topology, i.e. the Bohr topos is a subcategory of the category of sheaves on the Gelfand space.
@@ -1515,8 +1564,7 @@ a_1 \otimes f_1 + ... + a_1 \otimes f_1\mapsto \left( x \mapsto a_1f_1(x) + ... 
 The maps $\eta \mapsto \xi$ and $\xi \mapsto \eta$ are mutually inverse, i.e $\psi$ is a bijection. The equation  \eqref{nbas_eqn} means that the basis of neighborhoods which comes from $\mathfrak{Gelfand}\left( A\right)$ is equivalent to $\mathfrak{Ultrafilters}\left( \mathfrak{Comm}\left( A\right)\right)$. So from (c) of the Theorem \ref{top_continuous_thm}	it turns out that $\psi$ is a homeomorphism.
 	\end{proof}
 !!! DISCUSSION !!!	
-		
-	\section{Gelfand space, $K$-theory and $K$-homology}
+\section{Gelfand space, $K$-theory and $K$-homology}
 		\subsection{Basic constructions}
 	\paragraph{}
 	Any element of $A\otimes \K$ corresponds to a matrix
@@ -2156,7 +2204,7 @@ where the ring homomorphism 	$K_*\left( A\right)	\to K_*\left( B \rtimes_\bt \R\
 \subsection{Gelfand space and analytic K-homology}
 \paragraph{} If $A$ is a separable unital $C^*$-algebra and $\rho : A \to B\left(\H \right)$  is an  ample representation (cf. Definition \ref{ample_defn}) then there is the natural inclusion $A \hookto Q\left(\H \right)$ where $Q\left( \H\right) \bydef B\left(\H \right)/ \K\left(\H \right)$, such that the image of $A$ is a hereditary $C^*$-subalgebra of $Q\left( A\right)$ So there is the natural inclusion
 \be
-\mathfrak{Gelfand}\left(A\right) \hookto \mathfrak{Gelfand}\left(Q\left(\H \right)\right)
+\mathfrak{Gelfand}\left(A\right) \hookto \mathfrak{Gelfand}\left(Q\left(\H \right)\right).
 \ee
 If $\mathfrak{D}_\rho\left( A\right)$ is the dual $C^*$-algebra and 
 $\mathfrak{E}_\rho\left( A\right)\bydef \mathfrak{D}_\rho\left( A\right)/\left( \mathfrak{D}_\rho\left( A\right)\cap \K\left( \H\right) \right)$ then  there is the natural inclusion.
@@ -2198,9 +2246,11 @@ If both $A$ and $B$ is are separable $C^*$-algebras then  for any nondegenerate 
 	K^p \left(A\right) \otimes K_q\left(A \right) \arrow[r, "\frown" ] & K^{q-p}(A) \\
 	K_p \left(A\right) \otimes K^q\left(B \right)\arrow[u, "f^* \otimes 1"]\arrow[d, "1 \otimes f^*"]	&\\
 	K_p \left(B\right) \otimes K^q\left(B \right) \arrow[r, "\frown" ] & K^{q-p}(B)\arrow[uu, "f^*" ]
-\end{tikzcd}
+\end{tikzcd}.
 \ee
-
+\begin{remark}
+The explained here method of calculation of $K$-homology is an analog of the Alexander duality theorem (cf. Theorem \ref{al_dual_therem}). In both cases we consider an inclusion to ambient spaces $(\mathfrak{Gelfand}\left( Q\left( \H\right)\right)$ and $\R^n$. Then homology groups become cohomology groups of complements.
+\end{remark}
 
 
 
@@ -4165,129 +4215,6 @@ Any    is a $\G$-regular   covering  $q: \widetilde \G^0\to  \G^0$  (cf. Definit
 
 
 \section{Gelfand spaces of continuous trace $C^*$-algebras}
-\subsection{Basic construction}
-\paragraph{}
-
-Let   $A$  be a {continuous-trace} $C^*$-{algebra} with the spectrum $\sX$, and let
-\be\label{ctr_comm_eqn}
-\mathfrak{Comm}\left( A\right)  \text{ is a set of all commutative } C^*\text{-subalgebras of } A.
-\ee
-Then there is a presheaf  $\mathscr P_{\sX\text{-}A}$ (cf. Definition \ref{presheaf_defn}) of sets such that for any open $\sU \subset \sX$  one has
-\be\label{presh_eqn}
-\begin{split}
-	\mathscr P_{\sX\text{-}A}\left(\sU \right) \left\{ C \in	\mathfrak{Comm}\left( A\right) \left|~ C \subset ~_\sU A_\sU \text{ cf. \eqref{blowing_hereditary_u_eqn})}\right. \right\};\\
-	\rho_{\sU\sV} : \mathscr P_{\sX\text{-}A}\left(\sU \right)\to \mathscr P_{\sX\text{-}A}\left(\sV \right),\\
-	C \mapsto C \cap ~_\sV A _\sV.
-\end{split}
-\ee
-and let $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)$ be the \'espace etal\'e of the presheaf $\mathscr P_{\sX\text{-}A}$ (cf. Exercise \ref{sheaf_etale_exer}) with the natural local homeomorphism $p_{\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)} : \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right) \onto \sX$.
-For any hereditary $C^*$-subalgebra $B \subset A$ we define
-\be\label{u_b_eqn} 
-\mathscr U_B \bydef \left\{\left.C_x \in \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)\right|\exists C \in \mathfrak{Comm}\left( A\right)\quad C \subset B \right\}\subset \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)
-\ee
-where $C_x$ is a stalk of $C$ (cf. Definition \ref{sheaf_stalk_defn}). For any open subset $\mathscr U\subset \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)$ and any $\eta \in \mathscr U$ we say that $C \in \mathfrak{Comm}\left( A\right)$ is an $\mathscr U$-{\it representative of} $\eta$ if one has
-\bea
-\exists x \in \sX \quad \eta = C_x,\\
-\forall y \in \sX \quad \rep_y\left(C \right) \neq \{0\}\quad \Rightarrow \quad C_y \in \mathscr U.
-\eea
-Any $\eta \in \mathscr U$ has an an $\mathscr U$-{ representative of} $\eta$ since the set an $\mathscr U$ is open. We define a hereditary $C^*$-subalgebra $B_{\mathscr U } \subset A$ which contains the union
-\be
-\bigcup \left\{C \in \mathfrak{Comm}\left( A\right)\left|\exists  \eta \in  \mathscr U\quad C \quad \text{ is an} \mathscr U \text{-representative of }\quad \eta \right.\right\}
-\ee
-\begin{lemma}
-	One has.
-	\begin{enumerate}
-		\item [(i)] For any hereditary $C^*$-subalgebra $B \subset A$  the given by \eqref{u_b_eqn}  set $\mathscr U_B$ is open.
-		\item [(ii)] The maps
-		\bea \label{u_t_b_eqn}
-		\mathscr U \mapsto B_{\mathscr U},\\\label{b_t_u_eqn}
-		B \mapsto \mathscr U_B
-		\eea	
-		yield the  1-1 correspondence between open subsets of $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A}\right) $ and hereditary $C^*$-subalgebras $B \subset A$ 
-	\end{enumerate}
-\end{lemma}
-\begin{proof}
-	(i)
-	If $C \in \mathfrak{Comm}\left( A\right)$ and $C \subset B$ then from the Exercise \ref{sheaf_etale_exer}) it turns out that the union 
-	$$
-	\bigcup_{\substack{x \in\sX\\ \rep_x\left(C \right)\neq 0 }}C_x \subset \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A}\right)
-	$$
-	is open. So $\mathscr U_B$ is a union of open subsets.
-	
-	(ii) If both  $\mathscr U', \mathscr U'' \subset \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A}\right)$ are open subsets with $\eta \in \mathscr U'\setminus \mathscr U''\neq \emptyset$ then one has
-	\bean
-	C \subset B_{\mathscr U'},\\
-	C \not\subset B_{\mathscr U''}	
-	\eean 
-	where $C$ is an $	\mathscr U'$-representative of $\eta$. If follows that
-	$$
-	\mathscr U' = \mathscr U'' \quad \Rightarrow \quad B_{\mathscr U'}= B_{\mathscr U''}.
-	$$
-	From the Proposition \ref{continuous_trace_c_a_proposition} it turns out that $B'$ is a $C^*$-algebra of type $I_0$ i.e. It is generated by its Abelian elements. So if $B'\setminus B'' \neq \{0\}$ then there is an Abelian element $a$ in $B'\setminus B''$. The generated by $a$ $C^*$-algebra $C$  is commutative, i.e. $C \in \mathfrak{Comm}\left( A\right)$.  From 
-	\bean
-	C \subset B',\\
-	C \not\subset B''.
-	\eean 
-	one has $x \in \sX$ such that
-	\bean
-	C_x \in \mathscr U_{B'},\\
-	C_x \notin \mathscr U_{B''}.
-	\eean 
-	It turns out that
-	$$
-	B' = B'' \quad \Rightarrow \quad \mathscr U_{B'} = \mathscr U_{B''}.
-	$$
-\end{proof}
-
-\begin{lemma}\label{ctr_gelfand_exist_lem}
-	If $A$ is a {continuous-trace} $C^*$-{algebra}  with the spectrum $\sX$. For any element $\xi \in 	\mathfrak{Gelfand}\left( A\right)$ there is a commutative hereditary $C^*$-subalgebra $C$ such that $C \in \xi$ (cf. Notation \eqref{hered_ideal_eqn}).
-\end{lemma}
-\begin{proof}
-	Let   $x\bydef \hat \phi \left( \xi\right)  \in \sX$ 	where $\hat \phi$ is a specialization of the continuous map \eqref{to_spec_eqn}. According to the Definition \ref{gelfand_space_defn} there is  positive n element $a \in K\left( A\right)_+$ of the Pedersen's ideal such that  $aAa \in \xi$ (cf. notation \eqref{hered_ideal_eqn}). If $\rep_y : A \to B\left( \sH_y\right)$ is  the corresponding to $y \in \sX$  irreducible representation of $A$ (cf. \ref{irred_defn}) then from the equation  \eqref{peder_k_eqn} it follows that there is $N \in \N$ such that $\forall y \in \sX \quad \rep_y \left(aAa \right) \subset  \mathbb{M}_N\left(\C\right)$. Let $\left\{\sU\right\}$ be a basis of neighborhoods of $x$. Denote by  $S \subset \N$ the subset be such that for any $l\in S$ there are $B \in \xi$ and $\sU \in \left\{\sU\right\}$ with
-	\bean
-	B \subset aAa,\\
-	\forall y \in \sU \quad \rep_y\left(B\right) \subset \mathbb{M}_l\left(\C\right)
-	\eean 
-	From the our construction it follows that $N \in S$. Suppose that   $d \bydef \min_{l \in S}l > 1$, and let $\sU\in  \left\{\sU\right\}$, $~B \in \xi$ be such that
-	\bean
-	B \subset aAa,\\
-	\forall y \in \sU  \quad \rep_y\left(B \right)\subset \mathbb{M}_d\left(\C\right),\\
-	\exists y \in \sU  \quad \rep_y\left(B \right)\cong \mathbb{M}_d\left(\C\right)
-	\eean 
-	From the Proposition \ref{less_n_pi_prop} it follows that
-	the set
-	$$
-	\sV \bydef \left\{y \in \sU \left|\rep_y\left(B\right) \cong  \mathbb{M}_d\left(\C\right) \right.\right\}\subset \sU
-	$$
-	is open. Moreover there is $\sU' \in \left\{\sU\right\}$ such that there is the the natural inclusion 
-	$$
-	C_0\left(\sU' \cap \sV \right) \otimes \mathbb{M}_d\left(\C\right)\subset B
-	$$
-	For any inclusion $\mathbb{M}_{d-1}\left(\C\right)\subset \mathbb{M}_{d}\left(\C\right)$ there is a  $C^*$-subalgebra $B' \subset  B$ which is the image of $C_0\left(\sU' \cap \sV \right) \otimes \mathbb{M}_{d-1}\left(\C\right)$ where the following composition of inclusions
-	$$
-	C_0\left(\sU' \cap \sV \right) \otimes \mathbb{M}_{d-1}\left(\C\right)\subset C_0\left(\sU' \cap \sV \right) \otimes \mathbb{M}_d\left(\C\right)\subset   B
-	$$
-	is implied.
-	If   
-	$$
-	B'' \bydef \left\{b \in B \left| \forall y \in \sU' \cap \sV  \quad \rep_y\left(b \right) \in \rep_x\left(B' \right) \right.\right\}
-	$$ 
-	then 
-	\bean
-	\forall y \in \sU' \quad  \rep_y\left(B' \right)\subsetneqq \mathbb{M}_d\left(\C\right),\\
-	\forall B \in \xi \quad B \cap B'' \neq \{0\}.
-	\eean
-	If a filter $\xi'$ is generated by the set
-	$$
-	\left\{B \cap B'' | B \in \xi \right\}
-	$$
-	then $\xi \subsetneqq \xi'$. It is impossible since $\xi$ is an ultrafilter. From this contradiction it follows that $d= 1$. So there is $B'' \in \xi$ and $\sU'' \in \left\{\sU\right\}$ 
-	such that 
-	$$
-	\forall x \in \sU' \quad \rep_x\left(B'' \right) \cong \C
-	$$
-	and $C''' \bydef B'' \cap ~_{\sU''} A_{\sU''}\subset A$ is a commutative $C^*$-algebra such that $C''' \in \xi$.
-\end{proof}
 
 \begin{theorem}\label{ctr_gelfand_thm}
 	If $A$ is a {continuous-trace} $C^*$-{algebra}  with the spectrum $\sX$ then there is the natural bijective set theoretic map $\phi_{\mathscr P}:\mathfrak{Gelfand}\left( A\right) \cong \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)$  with the following commutative diagram
@@ -4300,23 +4227,8 @@ Any $\eta \in \mathscr U$ has an an $\mathscr U$-{ representative of} $\eta$ sin
 	where $\hat \phi$ is a specialization of the continuous map given by the equation \ref{to_spec_eqn}.
 \end{theorem}	
 \begin{proof}
-	Let $\xi \in \mathfrak{Gelfand}\left( A\right)$ and let   $x\bydef \hat \phi \left( \xi\right)  \in \sX$. From the Lemma \ref{ctr_gelfand_exist_lem} it turns out that there is a commutative $C^*$-algebra $C$ such that $C \in \xi$. Consider a set of hereditary $C^*$-subalgebras
-	\be\label{ctr_xx_eqn}
-	\xi' \bydef \left\{B \subset A \left| C_x \in\mathscr U_B\right.\right\}
-	\ee
-	where $\mathscr U_B \subset \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)$ is given by \eqref{u_b_eqn}. If $B',B''\in \xi'$ then there are commutative $C'\subset B'$ and $C'' \subset B''$ such that $C'_x = C''_x = C_x$. From $C'\cap C'' \neq \{0\}$ it follows that $B'\cap B'' \neq \{0\}$, i.e. $\xi'$ is a filter. If there is a filter $\xi''$ with $\xi'\subsetneqq \xi''$ then there is $B''' \in \xi'' \setminus \xi'$, i.e. $C_x \notin \mathscr U_{B'''}$. So there is a commutative $C^*$-algebra $C'''$ with $C'''_x = C_x$ and $C'''\cap B''' = \{0\}$. However it is impossible since $C''' \in \xi' \subset \xi''$. So is no a filter $\xi''$ with $\xi'\subsetneqq \xi''$, i.e. $\xi'$ is an ultrafilter. From \eqref{ctr_xx_eqn} it turns out that $\xi'$ is the unique ultrafilter having following properties:
-	\bean
-	\hat \phi\left(\xi' \right) = \hat \phi\left(\xi \right),\\
-	C \in \xi'
-	\eean 
-	It follows $\xi = \xi'$ since $\xi$ satisfies to the above properties. From the equation \eqref{ctr_xx_eqn} it follows that both $\xi$ and $\xi'$ uniquely depend on $C_x$. The bijective map $\phi_{\mathscr P}$ is given by $\xi \mapsto C_x$.
+	!!!!!
 \end{proof}
-\begin{remark}\label{etale_g_rem}
-	
-	Denote by $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Etale}}$ the set $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)$ supplied with the smallest topology such that the map $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Etale}}\to \sX$ is continuous. If $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Gelfand}}$ is the topological space such that the bijective map $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Gelfand}}\cong \mathfrak{Gelfand}\left( A\right)$ is  homeomorphism then since the map $\mathfrak{Gelfand}\left( A\right)\to \sX$ is continuous the topology of $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Gelfand}}$ is finer than $\mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Etale}}$ one. 
-\end{remark}
-
-
 \subsection{Generalized Dixmier–Douady obstruction}\label{ctr_dd_sec}
 \paragraph{}
 The Proposition \ref{ctr_d_prop} yields an obstruction which gives a  difference between $C^*$-algebras. Here we explain the interoperability og Proposition \ref{ctr_d_prop} and the generalized Dixmier–Douady obstruction (cf. Definition \ref{dixmier_douady_defn}).
@@ -6206,6 +6118,18 @@ may be interpreted as a bilinear map
   \ee
   
 \end{empt}
+\subsubsection{Miscellany}
+
+\begin{theorem}\label{al_dual_therem}\cite{spanier:at}
+%16 
+(Alexander duality theorem). 
+If $A$ is a compact subset of $\R^n$, then for all $q$ and $R$ modules $G$ 
+$$
+\tilde{H}_q\left( \R^n \setminus A; G\right) \cong \overline H^{n-q-1}\left( A ;G\right) 
+$$
+\end{theorem}
+	
+
 \section{Lattices and filters}\label{lattices_sec}
 			\begin{definition}\label{upper_defn}\cite{johnstone:stone_spaces}
 		Let $\A$ be a partially ordered set, $S$ a subset of $\A$. We say an element $a \in A$
@@ -6376,7 +6300,7 @@ may be interpreted as a bilinear map
 			\'espace etal\'e} of a presheaf of $\mathscr F$ as 
 		follows. As a set it is the union $\mathrm{Sp\acute{e}}\left(\mathscr F \right)= \bigcup_{x\in\sX} \mathscr F_x$ of sets of germs (cf. Definition \ref{sheaf_stalk_defn}). We define a projection map 
 		\be\label{pf_eqn}
-		p_{\mathrm{Sp\acute{e}}\left(\mathscr F \right)}: \mathrm{Sp\acute{e}}\left(\mathscr F \right)\to \sX
+		p_{\mathrm{Sp\acute{e}}\left(\mathscr F \right)}: \mathrm{Sp\acute{e}}\left(\mathscr F \right)\onto \sX
 		\ee
 		by sending $s_x\in \mathscr F_x$ to $x$. Consider the initial with respect to the map $	p_{\mathrm{Sp\acute{e}}\left(\mathscr F \right)}$ topology (cf. Definition \ref{top_init_defn} and denote by $\mathrm{Sp\acute{e}}\left(\mathscr F \right)_{\mathfrak{Etale}}$ the corresponding topological space.
 	\end{exercise}
