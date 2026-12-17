@@ -705,12 +705,29 @@
 
 \begin{abstract}
 	\noindent
-\paragraph{}	Any $C^*$-algebra can be regarded as a generalization of locally compact, Hausdorff  topological space $\mathcal X$. From the commutative  Gelfand-Na\u{\i}mark theorem it follows that the spectrum of any commutative $C^*$-algebra is a locally  compact, Hausdorff  space which have the exact information about the $C^*$-algebra.  Here we consider a Gelfand spaces of $C^*$-algebras which can be regarded as a generalization of the spectrum. In case of commutative $C^*$-algebras the Gelfand space coincides with the spectrum. Generally Gelfand spaces are not Hausdorff and provide more detailed information of noncommutative  $C^*$-algebras. Usage of Gelfand spaces of $C^*$-algebra enables us to define some $C^*$-algebraic analogs of several notions of the classical algebraic topology, e.g. fundamental group, cohomology,  multiplicative structure of $K$-theory and Adams operations. Application of the  Gelfand spaces yields a generalization of Dixmier-Douady theory. Also Gelfand space provides interoperability between topological invariants and quantum logic.
+\paragraph{}
+Roughly speaking, quantization is  a conversion from a spatial geometry and topology to a (noncommutative) algebra. Niels Bohr promoted the inversed conversion from algebra to geometry. The  development of his idea led to the {\it Bohr topos} which represents the mathematical  logic of the quantum theory.
+This article  is devoted to the further development of this concept. Refinement  the topology of the Bohr topos yields a locally compact Hausdorff space $\sX$. The space $\sX$ is termed the {\it Gelfand space} as it provides a generalization of the commutative Gelfand-Na\u{\i}mark theorem, i.e. the Gelfand space of the commutative $C^*$-algebra $C_0\left( \sX\right)$ is the space $\sX$. For any $C^*$-algebra the Gelfand space yields analogs of all  well known in algebraic topology invariants. For example one has analogs of internal $K$-theoretic cup and cap products. It is proven that $K$-theory and $K$-homology of $C^*$-algebra can be regarded as $K$-theory and $K$-homology. Several related to $C^*$-algebras can be interpreted as geometric ones. For example noncommutative $D$-branes of $M$-theory can be regarded as commutative ones.
+
+
 \end{abstract}
 
 \tableofcontents
+\section{Introduction}
+\paragraph{} The present day pure mathematics is widely used for theoretical physics. For example the  KK-theory was initially  developed for the solving of math problems, e.g.  Baum–Connes and Novikov Conjectures. Then $KK$-theory provided a classification  $D$-branes of the $M$-theory.
+
+
+There is the inverted process where originally physical theories are used for pure mathematics. Instantons describe non-perturbative quantum tunneling and topological transitions. Later instantons had been used for the construction of the fake $\R^4$.
+
+Present day physics used both the spatial geometry and noncommutative one.  The spatial geometry is simpler an provides a lot of invariants. The noncommutative geometry is close to physics since it reflects the Heisenberg uncertainty principle
+
+Physics are used conversions from spatial geometry to  noncommutative one, and this approach has advantages. For example the Bohr topos yields the self-contained logic of quantum theory.
+
+Here we refine the topology of the  Bohr topos. This operation enables us to solve purely mathematical problem of looking for new invariants od $C^*$-algebras. Then we consider possible application of this invariants to the  classification of  $D$-branes of the $M$-theory.
+
 
 \section{Spaces of ultrafilters}
+
 \paragraph{} Here we define topological spaces related to meet-semilattice (cf. Definition \ref{lattice_defn}).
 \begin{definition}\label{nu_lattice_defn}
 A {\it nonunital meet-semilattice}  $\mathscr L$  is partially ordered which supports for any finite set the  greatest lower bound and the existence of maximal element does not required. (cf. Definition \ref{lattice_defn}).
@@ -1104,9 +1121,9 @@ $$
 then $L'= L_p$ is $p$-ideal (cf. Definition \ref{ideal_proj_defn}), so the map $L \mapsto p_L$ is surjective.
 \end{proof}
 \begin{notation}\label{normal_not}
-	If $A$ is an  $C^*$-algebra then we denote by  $\mathfrak{Normal}\left( A\right)$ the set of normal elements (cf. Definition \ref{normal_defn})
+	If $A$ is an  $C^*$-algebra then we denote by  $\mathfrak{Normal}\left( A\right)$ the set of normal elements (cf. Definition \ref{normal_defn}).
 \end{notation}
-\begin{theorem}\label{normali_one_one_c_thm}
+\begin{theorem}\label{normal_one_one_c_thm})
 	If $A$ is a $C^*$-algebra then  is the natural  continuous with respect to $C^*$-norm topology, bijective  map $\mathfrak{Normal}_A: \mathfrak{Normal}\left( A\right)\to C_0\left(\mathfrak{Gelfand}\left( A\right) \right)$ (cf. Notation \ref{normal_not}) such that
 	\be\label{normali_one_one_comm_eqn}
 \begin{split}
@@ -1126,6 +1143,7 @@ where $A_c \subset A$ is the left ideal of compactly supported elements (cf. Def
 	 \end{theorem}
 	 
 \begin{proof}
+	
 	Let $B\bydef A^\sim$ (cf. Definition \ref{unital_notation_eqn})
 	If $B\to B\left(\H \right)$ is the universal representation (cf. Definition \ref{universal_repr_defn}) then 
 	from  the Lemma \ref{ideal_proj_lem} it follows that there is the spectral measure $\left( \mathfrak{Geldand}\left( B\right), \H\right)$ (cf. Definition \ref{sp_mea}). Any $f \in C\left(\mathfrak{Geldand}\left( B\right) \right)_+$ yields an positive element of $a \in B\left(\H \right)_+$ (cf. Theorem \ref{spectral_thm}). From  the Lemma \ref{ideal_proj_lem} it turns out that $a$ is continuous. From the Lemma \ref{gelfand_u_compact_lem} it follow that the space $\mathfrak{Geldand}\left( B\right)$ is compact. So the spectral projections of $b$
@@ -1212,13 +1230,73 @@ where $A_c \subset A$ is the left ideal of compactly supported elements (cf. Def
 (cf. notation  \eqref{gelfand_space_eqn})	where  $C_\la$ is a $C^*$-subalgebra of generated by $a$ commutative $C^*$-subalgebra of $A$. 
 \end{corollary}
 \begin{proof}
-	If $\xi \in \mathfrak{Gelfand}\left( A\right)$ then there is $f \in C_0\left( \mathfrak{Gelfand}\left( A\right)\right)$ such that $f\left(\xi  \right)\neq 0$. The Theorem \ref{normali_one_one_c_thm} yields the unique normal element $a \in A$. Let $\left\{L_\la \right\}_{\la\in \La}$ be  a net of closed left ideals which generates an ultrafilter $\xi$. If    $C$ is generated by $a$ commutative $C^*$-subalgebra of $A$ and $C_\la \bydef C \cap L_\la$ then from 
+	If $\xi \in \mathfrak{Gelfand}\left( A\right)$ then there is $f \in C_0\left( \mathfrak{Gelfand}\left( A\right)\right)$ such that $f\left(\xi  \right)\neq 0$. The Theorem \ref{normal_one_one_c_thm}) yields the unique normal element $a \in A$. Let $\left\{L_\la \right\}_{\la\in \La}$ be  a net of closed left ideals which generates an ultrafilter $\xi$. If    $C$ is generated by $a$ commutative $C^*$-subalgebra of $A$ and $C_\la \bydef C \cap L_\la$ then from 
 	\bean
 	\forall \la \in \La \quad AC_\la \subset L_\la
 	\eean 
-	it turns out that  the net  $\left\{C \cap L_\la \right\}_{\la\in \La}\subset \mathfrak{Comm}\left( A\right)$ generates the ultrafilter $\xi$
+	it turns out that  the net  $\left\{C \cap L_\la \right\}_{\la\in \La}\subset \mathfrak{Comm}\left( A\right)$ generates the ultrafilter $\xi$.
 	
 \end{proof}
+\begin{corollary}\label{matrix_cor}
+	If $A$ is a $C^*$-algebra and 
+\bean
+a =\begin{pmatrix}
+	a_{1, 1} & \cdots & a_{1,n}\\
+	\vdots & \ddots & \vdots \\
+		a_{n, 1} & \cdots & a_{n,n}\\
+	\end{pmatrix}\in  \mathfrak{Normal}\left( \mathbb{M}_n\left( A\right) \right)
+\eean	
+if a normal element (cf. Definition \ref{normal_defn}) then
+\bean
+\mathfrak{Normal}\left( a\right) = 
+\begin{pmatrix}
+	\mathfrak{Normal}\left(a_{1, 1}\right)  & \cdots & \mathfrak{Normal}\left(a_{1,n}\right) \\
+	\vdots & \ddots & \vdots \\
+	\mathfrak{Normal}\left(a_{n, 1}\right)  & \cdots & \mathfrak{Normal}\left(a_{n,n}\right) \\
+\end{pmatrix}
+\eean 
+where both maps 
+\bean
+\mathfrak{Normal}: 	\mathfrak{Normal}\left( A\right) \cong C_0\left( \mathfrak{Gelfand}\left( A\right)\right),\\
+\mathfrak{Normal}: 	\mathfrak{Normal}\left(  \mathbb{M}_n\left( A\right) \right) \cong \mathbb{M}_n\left( C_0\left( \mathfrak{Gelfand}\left( A\right)\right)\right). 
+\eean
+are given by the Theorem \ref{normal_one_one_c_thm}.
+\end{corollary}
+\begin{proof}
+The equation $aa^* = a^*a$ is equivalent to the following systems
+\be\label{normal_mat_eqn} 
+l, m \in \{1, \cdots n\} \quad \Rightarrow \quad \sum_{k=1}^n a^*_{l,k}a_{j,m}= \sum_{k=1}^n a_{j,l}a^*_{j,m}.
+\ee
+From \eqref{normal_mat_eqn} it follows that 
+\be\label{normal_mats_eqn} 
+l, m \in \{1, \cdots n\} \quad \Rightarrow \quad a_{l,m}a^*_{l,m}= a^*_{l,m}a_{l,m},
+\ee
+so one has
+$$
+l, m \in \{1, \cdots n\}\quad \Rightarrow \quad a_{l, m} \in \mathfrak{Normal}\left( A \right).
+$$
+\end{proof}
+\begin{corollary}\label{matrix_pu_cor}
+	If elements $p \in A^\sim$ and $u \in A^\sim$ are a projection and an unitary then both $\mathfrak{Normal}\left( p\right)$ and $\mathfrak{Normal}\left( u\right)$ are a projection and an unitary respectively.
+\end{corollary}
+\begin{proof}
+The spectrum of $p$ equals to $\left\{0, 1\right\}\in \C$ so spectrum of $\mathfrak{Normal}\left( p\right)$ equals to $\left\{0, 1\right\}\in \C$. It turns out that $\mathfrak{Normal}\left( p\right)$ is a projection.
+
+If $\sU\in \C$ is open subset with $\left\{z \in \C | \left| z\right|=1\right\}\subset \C$. then there is a continuous map
+\bean
+f : \sU \to \C,\\
+z \mapsto \frac{1}{z}.
+\eean 
+If $u' = f\left(u \right)$ then $u' = u^*$ and $uu'= u'u= 1_{A^\sim}$
+If $u'' = f\left(u' \right)$ then from one has
+\bean
+\mathfrak{Normal}\left( u''\right)= \mathfrak{Normal}\left( u^*\right)=\mathfrak{Normal}\left( u\right)^*,\\
+\mathfrak{Normal}\left( u\right) \mathfrak{Normal}\left( u\right)^* = \mathfrak{Normal}\left( u\right)^* \mathfrak{Normal}\left( u\right)= 1_{C_b\left(\mathfrak{Gelfand}\left( A^\sim\right) \right) }.
+\eean   
+
+
+\end{proof}
+
 
 \subsection{The map to the spectrum}
 
@@ -1351,7 +1429,7 @@ $\left\{\mathfrak{Lattice}\left( \varphi \right)\left( L_\la\right) \right\}_{\l
 			M(B) & \arrow[l, hook] 	\mathfrak{Normal}\left(B \right) \arrow[r, equal]&  C_0\left( 	\mathfrak{Gelfand}\left(B \right)\right) 
 		\end{tikzcd}
 		\ee
-		where the map $\psi$ comes from the given by the Theorem \ref{good_thm} continuous map $\mathfrak{Gelfand}\left(\phi \right):\mathfrak{Gelfand}\left(B \right)\to \mathfrak{Gelfand}\left(A \right)$ and the notation of the Theorem \ref{normali_one_one_c_thm} is used.
+		where the map $\psi$ comes from the given by the Theorem \ref{good_thm} continuous map $\mathfrak{Gelfand}\left(\phi \right):\mathfrak{Gelfand}\left(B \right)\to \mathfrak{Gelfand}\left(A \right)$ and the notation of the Theorem \ref{normal_one_one_c_thm}) is used.
 	\end{theorem}
 	\begin{proof}
 		The existence of the restriction $\phi|_{	\mathfrak{Normal}\left(A \right)}$ follows from the equation 
@@ -1659,7 +1737,7 @@ From \eqref{m_stable_eqn} it follows that any projection in $M_\infty\left( A^+\
 		\end{split}
 		\ee 
 		where $q \in A$.
-		From  the Theorem \ref{normali_one_one_c_thm} it follows that  any projection  $p \in A^+$ uniquely depends of a projection $\mathfrak{Normal}_{A_+}\left( p\right) \in C\left( \mathfrak{Gelfand}\left( A^+ \right)\right)$. Using this circumstance one has the natural isomorphisms
+		From  the Theorem \ref{normal_one_one_c_thm}) it follows that  any projection  $p \in A^+$ uniquely depends of a projection $\mathfrak{Normal}_{A_+}\left( p\right) \in C\left( \mathfrak{Gelfand}\left( A^+ \right)\right)$. Using this circumstance one has the natural isomorphisms
 		\be\label{k_000_eqn}
 		K_0\left(A^+ \right) \cong K_0\left( C\left( \mathfrak{Gelfand}\left( A^+ \right)\right)\right) \cong  K^0\left( \mathfrak{Gelfand}\left( A^+ \right)\right).
 		\ee
@@ -1730,7 +1808,7 @@ K_1\left(A \right) \cong K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)\con
 u = 1_{A^+}	+ u' \in U_1\left(  A  \right),\\
 u' \in A
 \eean
-If  $\mathfrak{Normal}_A$  is given by the Theorem \ref{normali_one_one_c_thm} then the  element 
+If  $\mathfrak{Normal}_A$  is given by the Theorem \ref{normal_one_one_c_thm}) then the  element 
 $$
 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u' \right)\in U_1\left(C_0\left( \mathfrak{Gelfand}\left(A \right) \right)\right)  
 $$
@@ -4245,16 +4323,16 @@ The Proposition \ref{ctr_d_prop} yields an obstruction which gives a  difference
 Let $A\bydef CT\left(\sX, \dl\left(A \right)  \right)$ be a stable separable algebra $A$ of continuous trace over a second-countable locally compact Hausdorff space $\sX$ with  Dixmier–Douady class $\dl\left(A \right) \in \check{H}^3\left(\sX, \Z \right)$ (cf. Proposition \ref{ctr_bundle_prop}).  
 From the Proposition \ref{ctr_bundle_prop}
 it follows that  there is a locally
-trivial bundle $\pi_{\dl\left(A \right)}: \F^{\dl\left(A \right)}\to \sX$ with a fibre $\K(\H)$ and a structure group $\Aut \left( \K(\H)\right)$ such that $CT\left(\sX, {\dl\left(A \right)} \right)$ is $C_0\left( \sX\right)$-isomorphic to the space of sections $\Ga_0\left(\sX, \F^{\dl\left(A \right)} \right)$. The space $\F^{\dl\left(A \right)}$ as a set equals to a union 
+trivial bundle $\pi_{\dl\left(A \right)}: \A^{\dl\left(A \right)}\to \sX$ with a fibre $\K(\H)$ and a structure group $\Aut \left( \K(\H)\right)$ such that $CT\left(\sX, {\dl\left(A \right)} \right)$ is $C_0\left( \sX\right)$-isomorphic to the space of sections $\Ga_0\left(\sX, \A^{\dl\left(A \right)} \right)$. The space $\A^{\dl\left(A \right)}$ as a set equals to a union 
 $$
-\F^{\dl\left(A \right)} = \bigcup_{x\in\sX}\K\left(\H_x \right) 
+\A^{\dl\left(A \right)} = \bigsqcup_{x\in\sX}\K\left(\H_x \right) 
 $$
-where $\H_x$ is a space of an irreducible representation $\pi_x: A \to B\left(\H_x\right)$ which corresponds to $x \in \sX$. There is a sheaf $\mathscr F^{\dl\left(A \right)}$ of stalks of local sections of $\F^{\dl\left(A \right)}$.
+where $\H_x$ is a space of an irreducible representation $\pi_x: A \to B\left(\H_x\right)$ which corresponds to $x \in \sX$. There is a sheaf $\mathscr F^{\dl\left(A \right)}$ of stalks of local sections of $\A^{\dl\left(A \right)}$.
 If
 $$
-\E^{\dl\left(A \right)}  \bydef \bigcup_{x\in\sX} \left\{ce \in \K\left(\H_x \right)| c \in \C \quad  e\quad\text{is a rank-one projector}\right\}\subset \F^{\dl\left(A \right)}
+\E^{\dl\left(A \right)}  \bydef \bigcup_{x\in\sX} \left\{ce \in \K\left(\H_x \right)|~ c \in \C \quad  e\quad\text{is a rank-one projector}\right\}\subset \A^{\dl\left(A \right)}
 $$
-and a topology of $\E^{\dl\left(A \right)}$ is induced by the natural inclusion $\E^{\dl\left(A \right)}\subset \F^{\dl\left(A \right)}$ then one has a locally trivial subbundle $\pi_{\dl\left(A \right)}|_{\E^{\dl\left(A \right)}} \E^{\dl\left(A \right)}\to  \sX$, 
+and a topology of $\E^{\dl\left(A \right)}$ is induced by the natural inclusion $\E^{\dl\left(A \right)}\subset \A^{\dl\left(A \right)}$ then one has a locally trivial subbundle $\pi_{\dl\left(A \right)}|_{\E^{\dl\left(A \right)}} :\E^{\dl\left(A \right)}\onto  \sX$, 
 with the structure group $\Aut \left( \K(\H)\right)$.  Any rank one projector $e\in  \K\left(\H_x \right)$ uniquely defines an element of a projective space $P\left(\H_x \right)$ such that 
 $$
 P\left(\H_x \right)\bydef \C P^\om \bydef \begin{cases}
@@ -4262,11 +4340,11 @@ P\left(\H_x \right)\bydef \C P^\om \bydef \begin{cases}
 	\C P^\infty & \dim \H_x = \infty
 \end{cases}
 $$
-Using this circumstance one can construct the bundle $\G^{\dl\left(A \right)}\to \sX$ with fibre $\C P^\om$, and the natural surjective map
+Using this circumstance one can construct the bundle  
 \be\label{pdl_a_eqn}
-p_{\dl\left( A\right) } : \E^{\dl\left(A \right)}\setminus \E^{\dl\left(A \right)}_0 \to \G^{\dl\left(A \right)}
+p_{\dl\left( A\right) } : \G^{\dl\left(A \right)}\onto \sX
 \ee
-where $\E^{\dl\left(A \right)}_0$ is a set of zero vectors.
+ with fibre $\C P^\om$,
 One can prove that ${\dl\left(A \right)}$ is the obstruction to the global section of $p_A:\G^{\dl\left(A \right)}\onto \sX$. Let $x \in \sX$, and let  $s_x \in \left(	\mathscr P_{\sX\text{-}A} \right)_x$ be a stalk of the given by the equation \eqref{presh_eqn} presheaf.
 If $s_x$ is represented by commutative subalgebra $C\subset CT\left(\sX, {\dl\left(A \right)} \right)$ then $C$ yields a point of $\C P^\om$.  So there is the natural surjective map 
 \be\label{p_x_a_eqn}
@@ -4327,13 +4405,13 @@ The image of $\dl\left( B\right)$ in both $\check{H}^3\left( \G^{\dl\left(B \rig
 \end{tikzcd}.
 \ee
 If the Dixmier-Douady class equals to zero then the section $s$ exists and from \eqref{ctr_dia_eqn} it follows that for any group the natural map
-$$
+\be\label{ctr_triv_eqn}
 H^*\left(\hat \phi, G \right): H^*\left(\sX, G \right) \hookto H^*\left(\mathfrak{Gelfand}\left( A\right), G \right) 
-$$
+\ee
 is injective.
 \end{remark}
 \begin{empt}
-The tensor product $\E^{-\dl\left(A \right)}\otimes \E^{\dl\left(A \right)}$ is a trivial linear bundle $\E^{-\dl\left(A \right)+\dl\left(A \right)}\cong \E^0$. So the surjective map $p: \E^{-\dl\left(A \right)}\otimes \E^{\dl\left(A \right)}\to \sX$ has a section $s : \sX \to \E^{-\dl\left(A \right)}\otimes \E^{\dl\left(A \right)}$ such that $s\left(x \right)\neq 0$ for any $x \in \sX$. From the Proposition \ref{ctr_bundle_prop} it turns out that for any $x \in \sX$ there is and open subset set such that  $\Ga_0\left(\sU, \F^{\dl\left(A \right)} \right)\cong \sU \otimes \K$, $\Ga_0\left(\sU, \E^{\dl\left(A \right)} \right)\cong \Ga_0\left(\sU, \E^{-\dl\left(A \right)} \right)\cong \sU \otimes \K_1$ where $\K_1 \subset \K$ is $\C$-linear span of of the cone of  rank-one projections. The restriction $s|_\sU$ can be uniquely  underrepresented as tensor product $s_1 \otimes s_2$ where $s_2|_\sU\cong \sU\times e$ and $e \in \K$ is fixed rank one projector. For any $x \in \sU$ the elements $s^x_1\in \E^{-\dl\left(A \right)}$ and the  stalk $s^x_2\in  \left(\mathscr P_{\sX\text{-}A} \right)_x$. The $*$ operation on  $CT\left(\sX, {\dl\left(A \right)}\right) $ yields the natural homeomorphisms 
+The tensor product $\E^{-\dl\left(A \right)}\otimes \E^{\dl\left(A \right)}$ is a trivial linear bundle $\E^{-\dl\left(A \right)+\dl\left(A \right)}\cong \E^0$. So the surjective map $p: \E^{-\dl\left(A \right)}\otimes \E^{\dl\left(A \right)}\to \sX$ has a section $s : \sX \to \E^{-\dl\left(A \right)}\otimes \E^{\dl\left(A \right)}$ such that $s\left(x \right)\neq 0$ for any $x \in \sX$. From the Proposition \ref{ctr_bundle_prop} it turns out that for any $x \in \sX$ there is and open subset set such that  $\Ga_0\left(\sU, \A^{\dl\left(A \right)} \right)\cong \sU \otimes \K$, $\Ga_0\left(\sU, \E^{\dl\left(A \right)} \right)\cong \Ga_0\left(\sU, \E^{-\dl\left(A \right)} \right)\cong \sU \otimes \K_1$ where $\K_1 \subset \K$ is $\C$-linear span of of the cone of  rank-one projections. The restriction $s|_\sU$ can be uniquely  underrepresented as tensor product $s_1 \otimes s_2$ where $s_2|_\sU\cong \sU\times e$ and $e \in \K$ is fixed rank one projector. For any $x \in \sU$ the elements $s^x_1\in \E^{-\dl\left(A \right)}$ and the  stalk $s^x_2\in  \left(\mathscr P_{\sX\text{-}A} \right)_x$. The $*$ operation on  $CT\left(\sX, {\dl\left(A \right)}\right) $ yields the natural homeomorphisms 
 \bean
 *: \E^{-\dl\left(A \right)}\cong \E^{\dl\left(A \right)},\\
 *: \G^{-\dl\left(A \right)}\cong \G^{\dl\left(A \right)}
@@ -4358,9 +4436,8 @@ where $u \in \Aut\left( \K\right)$ and one has
 \be\label{ctr_l_inv_eqn}
 p_{\sX-A}\circ s_{\sX-A}= \Id_{\G^{\dl\left(A \right)}}
 \ee
-If $G$ is a group then $H^*\left( p_{\sX_A};  G\right)\left(  H^* \left(\G^{\dl\left(A \right)} ; G\right)\right)  $ is a direct summand of \\ $H^*\left( \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Gelfand}}; G\right)$.
+If $G$ is a group then from \eqref{ctr_l_inv_eqn} it follows that $H^*\left( p_{\sX_A};  G\right)\left(  H^* \left(\G^{\dl\left(A \right)} ; G\right)\right)  $ is a direct summand of  $H^*\left( \mathrm{Sp\acute{e}}\left(\mathscr P_{\sX\text{-}A} \right)_{\mathfrak{Gelfand}}; G\right)\cong H^*\left(\mathfrak{Gelfand}\left( A\right) ; G\right)$.
 \end{empt}
-
 \begin{appendices}
 	
 	
