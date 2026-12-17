@@ -6941,13 +6941,44 @@ to show that
 \end{example}
 
 \subsection{Borel Moore homology}
+The Borel Moore homology are explained in  \ref{bredon:sheaf}. They are defined over Hausdorff locally compact spaces. We consider sheaves of $L$ modules  where $L$ is a ring.
+\subsubsection{Basic definitions}%PAGE 292
+\paragraph{}
+Consider the canonical injective resolution $\mathscr J^* \left(\sX; L\right)$ (cf. Appendix \ref{canonicalesolution_empt})   of constant sheaf $L$ and
+%note that J'(X;L)IU = ,4'(U;L) for U C X open. 
+For a sheaf $\mathscr A$ on $\sX$,
+we define
+\be
+\begin{split}
+\mathscr C\left(\sX; \mathscr A \right) \bydef \mathscr D_*\left(\mathscr J^*\left( \sX ; L\right)  \right) \otimes \mathscr A,\\
+C^\Phi_*\left( \sX;\mathscr A  \right) \bydef \Ga_\Phi \left(\mathscr C_* \left(  \sX;\mathscr A  \right)\right),\\
+H^\Phi_p\left( \sX;\mathscr A  \right) \bydef H_p\left(C^\Phi_*\left( \sX;\mathscr A  \right) \right). 
+\end{split}
+\ee
+
+
+If $f : \sX \to \sY$ is a continuous map and $\mathscr A$ is a sheaf then there is the natural homomorphism.
+\be
+f_*: H^{\Psi({c})}_n\left(\sX; f^*\mathscr A \right) \to H^{\Psi}_n\left(\sY; \mathscr A \right)
+\ee
+\begin{theorem}!!!!
+6.1. Theorem. Let f : X --+ Y be a proper surjective map between locally
+compact spaces, and suppose that each f -1(y), y E Y, is connected and has
+H'(f-1(y);L)=Ofor0<p<n. Then
+f.: Hp-'4(X;f'B) Hp(Y;1 )
+is an isomorphism for p < n and an epimorphism for p = n, for all sheaves
+X on Y and all families (D of supports on Y. If L is a field, then f. is an
+isomorphism for p < n + 1 and an epimorphism for p = n + 1.
+\end{theorem}
 
 \subsubsection{The cap product}
+\paragraph{}
 There is the commutative diagram 
+
 \be\label{bm_dia_eqn}
 \begin{tikzcd}
-	H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{f^{-1}\Psi } \left(\sX; f^*\mathscr B \right) \arrow[r, "\frown" ] & H^{\left(\Phi \cap\Psi \right)\left( c\right)  }_{n-p}\left(\sX ; f^*\left(\mathscr A\otimes \mathscr B \right)  \right) \arrow[dd, "f^*" ]\\
-H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right)\arrow[u, "1\otimes f^*"]\arrow[d, "f^*\otimes 1"]	&\\
+	H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{f^{-1}\Psi } \left(\sX; f^*\mathscr B \right) \arrow[r, "\frown" ] & H^{\left(\Phi \cap\Psi \right)\left( c\right)  }_{n-p}\left(\sX ; f^*\left(\mathscr A\otimes \mathscr B \right)  \right) \arrow[dd, "f_*" ]\\
+H_n^{\Phi(c)}\left( \sX ; f^*\mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right)\arrow[u, "1\otimes f^*"]\arrow[d, "f_*\otimes 1"]	&\\
 	H_n^{\Phi}\left( \sY ; \mathscr A\right)\otimes H^p_{\Psi } \left(\sY ; \mathscr B \right) \arrow[r, "\frown" ] & H^{\Phi \cap\Psi  }_{n-p}\left(\sY ; \mathscr A\otimes \mathscr B   \right)
 \end{tikzcd}
 \ee
