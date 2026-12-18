@@ -707,7 +707,7 @@
 	\noindent
 \paragraph{}
 Roughly speaking, quantization is  a conversion from a spatial geometry and topology to a (noncommutative) algebra. Niels Bohr promoted the inversed conversion from algebra to geometry. The  development of his idea led to the {\it Bohr topos} which represents the mathematical  logic of the quantum theory.
-This article  is devoted to the further development of this concept. Refinement  the topology of the Bohr topos yields a locally compact Hausdorff space $\sX$. The space $\sX$ is termed the {\it Gelfand space} as it provides a generalization of the commutative Gelfand-Na\u{\i}mark theorem, i.e. the Gelfand space of the commutative $C^*$-algebra $C_0\left( \sX\right)$ is the space $\sX$. For any $C^*$-algebra the Gelfand space yields analogs of all  well known in algebraic topology invariants. For example one has analogs of internal $K$-theoretic cup and cap products. It is proven that $K$-theory and $K$-homology of $C^*$-algebra can be regarded as $K$-theory and $K$-homology. Several related to $C^*$-algebras can be interpreted as geometric ones. For example noncommutative $D$-branes of $M$-theory can be regarded as commutative ones.
+This article  is devoted to the further development of this concept. Refinement  the topology of the Bohr topos yields a locally compact Hausdorff space $\sX$. The space $\sX$ is termed the {\it Gelfand space} as it provides a generalization of the commutative Gelfand-Na\u{\i}mark theorem, i.e. the Gelfand space of the commutative $C^*$-algebra $C_0\left( \sX\right)$ is the space $\sX$. For any $C^*$-algebra the Gelfand space yields analogs of all  well known in algebraic topology invariants. For example one has analogs of internal $K$-theoretic cup and cap products, Adams operations, sheaf cohomology and Borel-Moore homology. It is proven that $K$-theory and $K$-homology of $C^*$-algebra can be regarded as $K$-theory and $K$-homology of Gelfand space. Several related to $C^*$-algebras can be interpreted as geometric ones. For example noncommutative $D$-branes of $M$-theory can be regarded as commutative ones.
 
 
 \end{abstract}
@@ -1238,32 +1238,38 @@ where $A_c \subset A$ is the left ideal of compactly supported elements (cf. Def
 	
 \end{proof}
 \begin{corollary}\label{matrix_cor}
-	If $A$ is a $C^*$-algebra and 
-\bean
-a =\begin{pmatrix}
+	If $A$ is a $C^*$-algebra  then there is the natural bijective continuous  map 
+\be\label{m_norm_eqn}
+\begin{split}
+\mathfrak{Normal}_{\mathbb{M}_n\left( A\right)}  : \mathfrak{Normal}\left( \mathbb{M}_n\left(A \right)\right) \to  \mathbb{M}_n\left( C_0\left( \mathfrak{Gelfand}\left( A\right)\right)\right),\\
+\begin{pmatrix}
 	a_{1, 1} & \cdots & a_{1,n}\\
 	\vdots & \ddots & \vdots \\
-		a_{n, 1} & \cdots & a_{n,n}\\
-	\end{pmatrix}\in  \mathfrak{Normal}\left( \mathbb{M}_n\left( A\right) \right)
-\eean	
-if a normal element (cf. Definition \ref{normal_defn}) then
-\bean
-\mathfrak{Normal}\left( a\right) = 
+	a_{n, 1} & \cdots & a_{n,n}\\
+\end{pmatrix}\mapsto 
 \begin{pmatrix}
 	\mathfrak{Normal}\left(a_{1, 1}\right)  & \cdots & \mathfrak{Normal}\left(a_{1,n}\right) \\
 	\vdots & \ddots & \vdots \\
 	\mathfrak{Normal}\left(a_{n, 1}\right)  & \cdots & \mathfrak{Normal}\left(a_{n,n}\right) \\
-\end{pmatrix}
-\eean 
-where both maps 
-\bean
-\mathfrak{Normal}: 	\mathfrak{Normal}\left( A\right) \cong C_0\left( \mathfrak{Gelfand}\left( A\right)\right),\\
-\mathfrak{Normal}: 	\mathfrak{Normal}\left(  \mathbb{M}_n\left( A\right) \right) \cong \mathbb{M}_n\left( C_0\left( \mathfrak{Gelfand}\left( A\right)\right)\right). 
-\eean
-are given by the Theorem \ref{normal_one_one_c_thm}.
+\end{pmatrix} 
+\end{split}
+\ee
+where the map
+\bea\label{a_nor_eqn}
+\mathfrak{Normal}_A: 	\mathfrak{Normal}\left( A\right) \cong C_0\left( \mathfrak{Gelfand}\left( A\right)\right)
+\eea
+is given by the Theorem \ref{normal_one_one_c_thm}.
 \end{corollary}
 \begin{proof}
-The equation $aa^* = a^*a$ is equivalent to the following systems
+	For any
+	\bean 
+	a = \begin{pmatrix}
+		a_{1, 1} & \cdots & a_{1,n}\\
+		\vdots & \ddots & \vdots \\
+		a_{n, 1} & \cdots & a_{n,n}\\
+	\end{pmatrix}\in \mathbb{M}_n\left( A\right)
+\eean
+the equation $aa^* = a^*a$ is equivalent to the following systems
 \be\label{normal_mat_eqn} 
 l, m \in \{1, \cdots n\} \quad \Rightarrow \quad \sum_{k=1}^n a^*_{l,k}a_{j,m}= \sum_{k=1}^n a_{j,l}a^*_{j,m}.
 \ee
@@ -1650,7 +1656,6 @@ where the notation \eqref{gelfand_space_eqn} is used.	Let
 	
 The maps $\eta \mapsto \xi$ and $\xi \mapsto \eta$ are mutually inverse, i.e $\psi$ is a bijection. The equation  \eqref{nbas_eqn} means that the basis of neighborhoods which comes from $\mathfrak{Gelfand}\left( A\right)$ is equivalent to $\mathfrak{Ultrafilters}\left( \mathfrak{Comm}\left( A\right)\right)$. So from (c) of the Theorem \ref{top_continuous_thm}	it turns out that $\psi$ is a homeomorphism.
 	\end{proof}
-!!! DISCUSSION !!!	
 \section{Gelfand space, $K$-theory and $K$-homology}
 		\subsection{Basic constructions}
 	\paragraph{}
@@ -1694,12 +1699,12 @@ The maps $\eta \mapsto \xi$ and $\xi \mapsto \eta$ are mutually inverse, i.e $\p
 		\ee
 		
 	\end{definition}
-\begin{empt}\label{k_0_constr_empt}
-	
-If   $A$ is  a stable $C^*$-algebra (cf. Definition \ref{stable_ca_defn}) then for any $n \in \N$ there is $*$-isomorphism 
-\be\label{m_stable_eqn}
-A \cong \mathbb{M}_n \left( A\right) 
-\ee
+	\begin{empt}
+If $M_\infty\left( A^\sim\right)$ is given by the Definition \ref{m_inf_defn}  then any projection $s \in M_\infty\left( A^+\right)$ can be represented  by the following way
+$$
+s = k 1_{\mathbb{M}_n \left( A\right)} + q
+$$
+where $k \in \C$ and $q \in \mathbb{M}_n \left( A\right)$.	
 If $M_\infty\left( A^+\right)$ is given by the Definition \ref{m_inf_defn}  then any projection $s \in M_\infty\left( A^+\right)$ can be represented  by the following way
 $$
 s = k 1_{\mathbb{M}_n \left( A\right)} + q
@@ -1707,42 +1712,194 @@ $$
 where $k \in \C$ and $q \in \mathbb{M}_n \left( A\right)$.
 From 
 \bean
-s^2 = \left( k 1_{\mathbb{M}_n \left( A\right)^+} + q\right)^2= k^2 1_{\mathbb{M}_n\left(A \right)^+}  + 2k q + q^2  
+s^2 = \left( k 1_{\mathbb{M}_n \left( A\right)^+} + q\right)^2= k^2 1_{\mathbb{M}_n\left(A^\sim \right)}  + 2k q + q^2  
 \eean 
-it follows that  $s^2 = s$ if and only if one of following two options hold
+it follows that  $s^2 = s$ and $s^*=s$ if and only if one of following two options hold
 \be\label{s1_m_eqn}
-	\begin{split}
-		s = 1_{\mathbb{M}_n \left( A\right)^+}- q,\\
-		q^2 = q 
-	\end{split}
-	\ee 
-\be\label{s2_m_eqn}
-	\begin{split}
-		s = q,\\
-		q^2 = q 
-	\end{split}
-	\ee 
-where $q \in \mathbb{M}_n \left( A\right)$.
+\begin{split}
+	s = 1_{\mathbb{M}_n \left( A\right)^+}- q,\\
+	q^*= q,\\
+	q^2 = q,\\
+	k = 0.
+\end{split}
+\ee 
+where $q \in \mathbb{M}_n \left( A^\sim\right)$. From the Corollaries \ref{matrix_cor} and \ref{matrix_pu_cor} ir follows that there is $\mathfrak{Normal}\left(q \right)\in  \mathbb{M}_n \left(C\left( \mathfrak{Gelfand}\left(A^\sim \right) \right) \right)$. The element $\mathfrak{Normal}\left(q \right)$ yields an element of $M_\infty\left(C\left( \mathfrak{Gelfand}\left(A^\sim \right) \right) \right)$. Using the explained in \ref{top_k_sec} and \ref{ca_k_sec} theories one can prove that an element of $K_0\left( A\right)$ yields an element of $K^0\left(\mathfrak{Gelfand}\left(A \right) \right)$.  
+\end{empt}
+\begin{theorem}\label{k_gelfand_thm}
+For any $C^*$-algebra there is the natural isomorphism of Abelian groups
+\be
+K_*\left(A \right)\cong K^*\left(\mathfrak{Gelfand}\left(A \right) \right).
+\ee 
+\end{theorem}
+\begin{proof}
+	From the equation \eqref{stab_un_eqn} it follows that any element in $K_1\left(A \right)$ is represented by $u\in  U_n\left( A\right) / U_n\left( A\right)_0$. If $v \in  \in \mathbb{M}_n \left( A\right)$ is such that $1_{\mathbb{M}_n \left( A\right)^\sim} + v $ is a representative of $u$ and $\mathfrak{Normal}_{\mathbb{M}_n \left( A\right)}$  is given by the \eqref{m_norm_eqn} then from the Corollary \ref{matrix_pu_cor} it follows that 
+		\bean
+1_{\mathbb{M}_n \left( C_0\left( \mathfrak{Gelfand}\left(A \right)\right)\right)^\sim }+\mathfrak{Normal}_{\mathbb{M}_n \left( A\right)}\left( v\right) 	\in U_n \left(C\left( \mathfrak{Gelfand}\left(A \right)\right)  \right) 	
+\eean
+The element $1_{\mathbb{M}_n \left( C_0\left( \mathfrak{Gelfand}\left(A \right)\right)\right)^\sim }+\mathfrak{Normal}_{ \mathbb{M}_n \left( A\right)}\left( v\right)$ represents an element of 
+		$$
+		K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right) \right)\right) \cong K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)
+		$$
+			Suppose that there is a homotopy $u_t : \left[0,1\right]\to  U_n\left(  A  \right)$ with $u_0 = u$. The homotopy can be represented by unitary $U_t \in U_n\left(A\otimes C\left( \left[0,1\right]\right)\right) $. From the Lemma \ref{product_lem}  it follows that  
+		$$
+		\mathfrak{Gelfand}\left(A \otimes C\left( \left[0,1\right]\right)\right)\cong\mathfrak{Gelfand}\left(A \right)\times \left[0,1\right].
+		$$
+		and taking into account the Corollary \ref{matrix_cor} one has the bijective continuous map
+	\bean
+\mathfrak{Normal}_{\mathbb{M}_n \left( A\right)\otimes C\left( \left[0,1\right]\right)}: \mathbb{M}_n \left( A\right)\otimes C\left( \left[0,1\right]\right)\cong \mathbb{M}_n \left( \mathfrak{Gelfand}\left( A\right) \times\left[0,1\right]\right)
+	\eean
+	If $v_t:  	\left[0,1\right]\to  \mathbb{M}_n\left(  A  \right)\otimes  C\left( \left[0,1\right]\right)$ is  such that $u_t = 1_{\mathbb{M}_n\left(  A  \right)^\sim \otimes  C\left( \left[0,1\right]\right) } + v_t$, then 
+	\bean
+1_{\mathbb{M}_n \left(C_0\left( \right) \right)^\sim}+ \mathfrak{Normal}_{\mathbb{M}_n \left( A\right)\otimes C\left( \left[0,1\right]\right)}\left( v_t\right) 
+	\eean 
+	is a homotopy between $u_0$ and $u_1$. So there is the natural bijective map
+	$$
+U_n\left( A\right) / U_n\left( A\right)_0\cong  U_n\left( C_0\left( \mathfrak{Gelfand}\left( A\right)\right) 	\right)/U_n\left( C_0\left( \mathfrak{Gelfand}\left( A\right)\right) 	\right)_0
+$$
+which yield a bijective map
+\be
+	K_1\left(A \right) \cong	K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right) \right)\right) \cong K^1\left(\mathfrak{Gelfand}\left(  A\right) \right).
+\ee
+Let us prove that the above map is a homomorphism of groups. For any two elements of 	$K_1\left(A \right)$ there is $n \in \N$ such that the elements are represented by $u'\bydef 1_{\mathbb{M}_n \left( A\right)^\sim} + v'\in U_n\left( A\right)$  and $u''\bydef 1_{\mathbb{M}_n \left( A\right)^\sim} + v''\in U_n\left( A\right)$ respectively. The elements
+\bean
+\overline{u}'\bydef 	1_{\mathbb{M}_{2n} \left( A\right)^\sim}+
+ \begin{pmatrix}
+	v'& 0_{\mathbb{M}_{n} \left( A\right)}\\
+		0_{\mathbb{M}_{n} \left( A\right)}& 0_{\mathbb{M}_{n} \left( A\right)} 
+\end{pmatrix}\in U_{2n}\left( A\right),\\
+\overline{u}''\bydef 	1_{\mathbb{M}_{2n} \left( A\right)^\sim}+
+\begin{pmatrix}
+	0_{\mathbb{M}_{n}\left( A\right)} & 0_{\mathbb{M}_{n} \left( A\right)}\\
+	0_{\mathbb{M}_{n} \left( A\right)}& v''
+\end{pmatrix}\in U_{2n}\left( A\right)
+\eean
+are such that $\left[u'\right]= \left[\overline u'\right]$ and $\left[u''\right]= \left[\overline u''\right]$ in $K_1\left( A\right)$ The sum  $\left[u'\right]+ \left[u''\right]\in K_1\left(A \right)$ corresponds to the product
+\be\label{matsum_eqn}
+\overline{u}'\overline{u}'' = 1_{\mathbb{M}_{2n} \left( A\right)^\sim}+
+\begin{pmatrix}
+	v'& 0_{\mathbb{M}_{n} \left( A\right)}\\
+	0_{\mathbb{M}_{n} \left( A\right)}& v''
+\end{pmatrix}\in U_{2n}\left( A\right)
+\ee 
+Similarly if both $x',x''\in K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right)\right)\right) $ are represented by
+\bean
+1_{\mathbb{M}_{2n} \left( C_0\left( \mathfrak{Gelfand}\left(  A\right)\right) \right)^\sim}+
+\begin{pmatrix}
+\mathfrak{Normal}_{\mathbb{M}_n\left( A\right)}\left(v' \right)  & 0\\
+	0& 0 
+\end{pmatrix}\in U_{2n}\left( C_0\left( \mathfrak{Gelfand}\left(  A\right)\right) \right),\\
+1_{\mathbb{M}_{2n} \left( C_0\left( \mathfrak{Gelfand}\left(  A\right)\right) \right)^\sim}+
+\begin{pmatrix}
+	0& 0\\ 0&
+	\mathfrak{Normal}_{\mathbb{M}_n\left( A\right)}\left(v'' \right)  
+\end{pmatrix}\in U_{2n}\left( C_0\left( \mathfrak{Gelfand}\left(  A\right)\right) \right)
+\eean
+then the sum $x' + x'' \in K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right)\right)\right)$ corresponds to product of the above elements 
+\be\label{amatsum_eqn}
+1_{\mathbb{M}_{2n} \left( C_0\left( \mathfrak{Gelfand}\left(  A\right)\right) \right)^\sim}+
+\begin{pmatrix}
+	\mathfrak{Normal}_{\mathbb{M}_n\left( A\right)}\left(v' \right)  & 0\\
+	0& \mathfrak{Normal}_{\mathbb{M}_n\left( A\right)}\left(v'' \right)
+\end{pmatrix}
+\ee 
+From the equations  \eqref{matsum_eqn} and \eqref{amatsum_eqn} id follows that the map $	K_1\left(A \right) \cong	K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right) \right)\right)$ is a group homomorphism.!!!
+
+
+		
+		\bea	\label{stab_k1_eqn!}
+		K_1\left(A \right) \cong U_1\left(  A \otimes \K \right) / U_1\left( A \otimes \K \right)_0. 
+		\eea
+		Suppose that there is a homotopy $u_t : \left[0,1\right]\to  U_n\left(  A  \right)$ with $u_0 = u$. The homotopy can be represented by unitary $U_t \in U_1\left(A\otimes C\left( \left[0,1\right]\right)\right) $. From the Lemma \ref{product_lem}  it follows that  
+		$$
+		\mathfrak{Gelfand}\left(A \otimes C\left( \left[0,1\right]\right)\right)\cong\mathfrak{Gelfand}\left(A \right)\times \left[0,1\right].
+		$$
+		It follows that the homotopy $u_0 \sim u_1$ is equivalent to the homotopy $U_0 \sim U_1$. In result one has the natural  bijective map
+		\be\label{uu_k1_eqn}
+		\begin{split}
+			K_1\left( A\right)=  U_1\left( A  \right) / U_1\left( A  \right)_0\cong  \\ \cong U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right)_0.
+		\end{split}
+		\ee
+		Let both $\left[u_1\right], \left[u_2\right]\in K_1\left( A\right)$ are  represented by $u_1, u_2 \in U_1\left(  A  \right)$ such that   $u_1 =  1_{A^+} + u'_1$ and $u_2 =  1_{A^+} + u'_2$. From the $*$-isomorphism $A \cong \mathbb{M}_2\left(A\right) \cong A \otimes \mathbb{M}_2\left(\C \right)$ one can suppose that
+		\bean
+		u'_1 = \begin{pmatrix}
+			u'_1 & 0\\
+			0 & 0
+		\end{pmatrix},\\
+		u'_2 = \begin{pmatrix}
+			0 & 0\\
+			0 & u'_2
+		\end{pmatrix}
+		\eean
+		
+		If $L_1, L_2 \subset A \otimes \mathbb{M}_2\left(\C \right)$ are closed left ideals given by 
+		\bean
+		L_1 \bydef \left( A \otimes \mathbb{M}_2\left(\C \right)\right) \begin{pmatrix}
+			1_{A^+} & 0\\
+			0 & 0
+		\end{pmatrix},\\
+		L_2 \bydef \left( A \otimes \mathbb{M}_2\left(\C \right)\right) \begin{pmatrix}
+			0 & 0\\
+			0 & 1_{A^+}
+		\end{pmatrix}
+		\eean  
+		then from 
+		\bean
+		A \otimes \mathbb{M}_2\left(\C \right)= L_1 + L_2,\\
+		L_1 \cap L_2 = \{0\}
+		\eean 
+		it follows that
+		\bean
+		\mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)= \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_1}\bigsqcup \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_2}, \\
+		\supp \mathfrak{Normal}_A\left(u'_1 \right)  \in \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_1},\\
+		\supp \mathfrak{Normal}_A\left(u'_2 \right) \in \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_2}, \\
+		\supp \mathfrak{Normal}_A\left(u'_1 \right)\cap \supp \mathfrak{Normal}_A\left(u'_2 \right)= \emptyset,\\ \mathfrak{Normal}_A\left(u'_1 \right) \mathfrak{Normal}_A\left(u'_2 \right)= \mathfrak{Normal}_A\left(u'_2 \right)\mathfrak{Normal}_A\left(u'_1 \right)
+		\eean 
+		where the Notation \ref{gelfand_space_eqn} is used.
+		From 
+		\bean
+		\left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_1 \right)\right) \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_2 \right)\right) = \\=
+		\left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_2 \right)\right) \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_1\right)\right)
+		\eean 
+		it turns out that the given by \eqref{uu_k1_eqn} map 	
+		\be\label{unuc_eqn}
+		\begin{split}
+			U_1\left( A  \right)/U_1\left( A  \right)_0\cong   U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right)_0.
+		\end{split}
+		\ee
+		is a group isomorphism. It follows that there is the natural isomorphisms 
+		$$
+		K_1\left(A \right) \cong K_1\left(C_0\left( \mathfrak{Gelfand}\left(A \right)\right)  \right)\cong K^1\left(\mathfrak{Gelfand}\left(A \right) \right) 
+		$$
+		of Abelian groups.
+		Using the equation \eqref{royden_eqn} one has thr following isomorphism
+		\bean
+		K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)\cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right). 
+		\eean 
+		
+	\end{proof}
+
+\begin{empt}!!!!
+
 From \eqref{m_stable_eqn} it follows that any projection in $M_\infty\left( A^+\right)$ can be represented by one of both 
 \be\label{s1_eqn}
-	\begin{split}
-		s = 1_{A^+}- q,\\
-		q^2 = q 
-	\end{split}
-	\ee 
-	\be\label{s2_eqn}
-		\begin{split}
-			s = q,\\
-			q^2 = q 
-		\end{split}
-		\ee 
-		where $q \in A$.
-		From  the Theorem \ref{normal_one_one_c_thm}) it follows that  any projection  $p \in A^+$ uniquely depends of a projection $\mathfrak{Normal}_{A_+}\left( p\right) \in C\left( \mathfrak{Gelfand}\left( A^+ \right)\right)$. Using this circumstance one has the natural isomorphisms
-		\be\label{k_000_eqn}
-		K_0\left(A^+ \right) \cong K_0\left( C\left( \mathfrak{Gelfand}\left( A^+ \right)\right)\right) \cong  K^0\left( \mathfrak{Gelfand}\left( A^+ \right)\right).
-		\ee
+\begin{split}
+	s = 1_{A^+}- q,\\
+	q^2 = q 
+\end{split}
+\ee 
+\be\label{s2_eqn}
+\begin{split}
+	s = q,\\
+	q^2 = q 
+\end{split}
+\ee 
+where $q \in A$.
+From  the Theorem \ref{normal_one_one_c_thm}) it follows that  any projection  $p \in A^+$ uniquely depends of a projection $\mathfrak{Normal}_{A_+}\left( p\right) \in C\left( \mathfrak{Gelfand}\left( A^+ \right)\right)$. Using this circumstance one has the natural isomorphisms
+\be\label{k_000_eqn}
+K_0\left(A^+ \right) \cong K_0\left( C\left( \mathfrak{Gelfand}\left( A^+ \right)\right)\right) \cong  K^0\left( \mathfrak{Gelfand}\left( A^+ \right)\right).
+\ee
 According to the  Shilov idempotent Theorem (cf. Appendix \ref{commutative_k_empt})  any projection in $\mathfrak{Gelfand}\left( A^+ \right)$ corresponds to an element 
- of the group of the sheaf cohomology 
+of the group of the sheaf cohomology 
 \be\label{h0_eqn}
 H^0\left(\mathfrak{Gelfand}\left( A^+ \right); \Z \right)\cong  C\left(\mathfrak{Gelfand}\left( A^+\right)  ; \Z \right).
 \ee
@@ -1755,7 +1912,7 @@ where the $\sim$ means the equivalence of $A^+$-modules.
 Usage of the equations \eqref{long_pair_eqn} and \eqref{setmunus_h_eqn} one can construct the following exact sequence
 \be
 \begin{split}
-\{0\} \hookto H^0_c\left(\mathfrak{Gelfand}\left( A^+ \right)\setminus \{\xi_+\} ; \Z\right) \hookto  H^0\left(\mathfrak{Gelfand}\left( A^+ \right) ; \Z\right)\onto\\\onto  H^0\left(\{\xi_+\} ; \Z\right)\onto \{0\}
+	\{0\} \hookto H^0_c\left(\mathfrak{Gelfand}\left( A^+ \right)\setminus \{\xi_+\} ; \Z\right) \hookto  H^0\left(\mathfrak{Gelfand}\left( A^+ \right) ; \Z\right)\onto\\\onto  H^0\left(\{\xi_+\} ; \Z\right)\onto \{0\}
 \end{split}
 \ee
 cf. proof ot the Theorem \ref{gelfand_u_compact_thm}. From the Theorem \ref{gelfand_u_compact_thm} it follows that $\mathfrak{Gelfand}\left( A^+ \right)\setminus \{\xi_+\} \cong \mathfrak{Gelfand}\left( A\right)$. From  $ H^0\left(\{\xi_+\} ; \Z\right)\cong \Z$ the equation \eqref{k_00_h_eqn} and the diagram \ref{ba_eqn}
@@ -1766,6 +1923,14 @@ one has the following commutative diagram
 	\{{0}\}\arrow[r]& H_c^0\left(\mathfrak{Gelfand}\left( A \right); \Z \right)/\sim \arrow[r] &  H^0\left(\mathfrak{Gelfand}\left( A^+ \right); \Z \right)/\sim \arrow[r] & \Z \arrow[r]& \{{0}\}
 \end{tikzcd}
 \eean
+
+\end{empt}
+\begin{empt}\label{k_0_constr_empt}
+	
+If   $A$ is  a stable $C^*$-algebra (cf. Definition \ref{stable_ca_defn}) then for any $n \in \N$ there is $*$-isomorphism 
+\be\label{m_stable_eqn}
+A \cong \mathbb{M}_n \left( A\right) 
+\ee
 The above diagram and the 5 lemma yields the following isomorphism 
 \be\label{k0h0_eqn}
 K_0\left( A\right)\cong  H_c^0\left(\mathfrak{Gelfand}\left( A \right); \Z \right)
@@ -1802,93 +1967,6 @@ K_1\left(A \right) \cong K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)\con
 \ee
 
 \end{lemma}
-\begin{proof}
-	From the equation \eqref{stab_k1_eqn} ir turns out that any element of $K_1\left( A\right)$ can be represented by   
-\bean
-u = 1_{A^+}	+ u' \in U_1\left(  A  \right),\\
-u' \in A
-\eean
-If  $\mathfrak{Normal}_A$  is given by the Theorem \ref{normal_one_one_c_thm}) then the  element 
-$$
-1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u' \right)\in U_1\left(C_0\left( \mathfrak{Gelfand}\left(A \right) \right)\right)  
-$$
-is unitary and represents an element of 
-$$
-K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right) \right)\right) \cong K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)
-$$
-The support of $\mathfrak{Normal}_A\left(u' \right)$ is compact since it is a close subset of compact set $\mathfrak{Gelfand}\left(  A^+\right)$. 
-		
-		\bea	\label{stab_k1_eqn!}
-		K_1\left(A \right) \cong U_1\left(  A \otimes \K \right) / U_1\left( A \otimes \K \right)_0 
-		\eea
-		Suppose that there is a homotopy $u_t : \left[0,1\right]\to  U_1\left(  A  \right)$ with $u_0 = u$. The homotopy can be represented by unitary $U_t \in U_1\left(A\otimes C\left( \left[0,1\right]\right)\right) $. From the Lemma \ref{product_lem}  it follows that  
-		$$
-		\mathfrak{Gelfand}\left(A \otimes C\left( \left[0,1\right]\right)\right)\cong\mathfrak{Gelfand}\left(A \right)\times \left[0,1\right].
-		$$
-		It follows that the homotopy $u_0 \sim u_1$ is equivalent to the homotopy $U_0 \sim U_1$. In result one has the natural  bijective map
-	\be\label{uu_k1_eqn}
-	\begin{split}
-	K_1\left( A\right)=  U_1\left( A  \right) / U_1\left( A  \right)_0\cong  \\ \cong U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right)_0.
-\end{split}
-	\ee
-Let both $\left[u_1\right], \left[u_2\right]\in K_1\left( A\right)$ are  represented by $u_1, u_2 \in U_1\left(  A  \right)$ such that   $u_1 =  1_{A^+} + u'_1$ and $u_2 =  1_{A^+} + u'_2$. From the $*$-isomorphism $A \cong \mathbb{M}_2\left(A\right) \cong A \otimes \mathbb{M}_2\left(\C \right)$ one can suppose that
-\bean
-u'_1 = \begin{pmatrix}
-	u'_1 & 0\\
-	0 & 0
-\end{pmatrix},\\
-u'_2 = \begin{pmatrix}
-	0 & 0\\
-	0 & u'_2
-\end{pmatrix}
-\eean
-
-If $L_1, L_2 \subset A \otimes \mathbb{M}_2\left(\C \right)$ are closed left ideals given by 
-\bean
-L_1 \bydef \left( A \otimes \mathbb{M}_2\left(\C \right)\right) \begin{pmatrix}
-1_{A^+} & 0\\
-0 & 0
-\end{pmatrix},\\
-L_2 \bydef \left( A \otimes \mathbb{M}_2\left(\C \right)\right) \begin{pmatrix}
-	0 & 0\\
-	0 & 1_{A^+}
-\end{pmatrix}
-\eean  
-then from 
-\bean
-A \otimes \mathbb{M}_2\left(\C \right)= L_1 + L_2,\\
-L_1 \cap L_2 = \{0\}
-\eean 
-it follows that
-\bean
-\mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)= \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_1}\bigsqcup \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_2}, \\
-\supp \mathfrak{Normal}_A\left(u'_1 \right)  \in \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_1},\\
-\supp \mathfrak{Normal}_A\left(u'_2 \right) \in \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_2}, \\
-\supp \mathfrak{Normal}_A\left(u'_1 \right)\cap \supp \mathfrak{Normal}_A\left(u'_2 \right)= \emptyset,\\ \mathfrak{Normal}_A\left(u'_1 \right) \mathfrak{Normal}_A\left(u'_2 \right)= \mathfrak{Normal}_A\left(u'_2 \right)\mathfrak{Normal}_A\left(u'_1 \right)
-\eean 
-where the Notation \ref{gelfand_space_eqn} is used.
-From 
-\bean
-\left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_1 \right)\right) \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_2 \right)\right) = \\=
-\left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_2 \right)\right) \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_1\right)\right)
-\eean 
-it turns out that the given by \eqref{uu_k1_eqn} map 	
-\be\label{unuc_eqn}
-\begin{split}
- U_1\left( A  \right)/U_1\left( A  \right)_0\cong   U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right)_0.
-\end{split}
-\ee
-is a group isomorphism. It follows that there is the natural isomorphisms 
-$$
-K_1\left(A \right) \cong K_1\left(C_0\left( \mathfrak{Gelfand}\left(A \right)\right)  \right)\cong K^1\left(\mathfrak{Gelfand}\left(A \right) \right) 
-$$
-of Abelian groups.
-Using the equation \eqref{royden_eqn} one has thr following isomorphism
-\bean
- K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)\cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right). 
-\eean 
-
-\end{proof}
 According to \cite{bredon:sheaf} one has
 \be\label{kunnet_sheafrr_eqn}
 \begin{split}
@@ -6941,9 +7019,27 @@ to show that
 \end{example}
 
 \subsection{Borel Moore homology}
-The Borel Moore homology are explained in  \ref{bredon:sheaf}. They are defined over Hausdorff locally compact spaces. We consider sheaves of $L$ modules  where $L$ is a ring.
+The Borel Moore homology are explained in  \ref{bredon:sheaf}. They are defined over Hausdorff, locally compact spaces. We consider sheaves of $L$ modules  where $L$ is a principal ideal domain.
 \subsubsection{Basic definitions}%PAGE 292
-\paragraph{}
+\paragraph*{} Here I follow to \cite{bredon:sheaf}
+\begin{definition}\label{coheaf_defn}\cite{bredon:sheaf}
+%	1.1. Definition.
+ A {\it precosheaf} on Hausdorff, locally compact space $\sX$ is a covariant functor from the
+	category of open subsets of $\sX$ to that of $L$-modules. A precosheaf $\mathfrak{A}$ is
+	{\it cosheaf} if the sequence
+	\begin{equation}\label{coeq cosh}
+	\coprod_{j,k \in I} \mathfrak{A}(\sU_j \times_\sX \sU_j) \rightrightarrows \coprod_{i \in I} \mathfrak{A}(\sU_i) \to \mathfrak{A}(\sX)
+\end{equation}
+	is exact for all collections $\left\{\sU_j\right\}_{j \in I}$ of open sets with $\bigcup_{j\in I} \sU_j = \sX$,
+\end{definition}
+Let $M$ be an $L$-module $M$ has the canonical injective resolution $\{0\}\hookto M \hookto M^0 \onto M^1\onto \{0\}$
+A {\it differential cosheaf} $\mathfrak{A}_*$, is a graded cosheaf together with a differential
+$d: \mathfrak{A}_p\to \mathfrak{A}_{p -1}$ of degree $-1$ with $d^2 = 0$
+The {\it dual} of the differential cosheaf $\mathfrak{A}_*$, with respect to the $L$-module
+M is defined to be the differential sheaf
+$$
+\mathscr D\left( \mathfrak{A}_*; M \right) \bydef \mathscr Hom\left(\mathfrak{A}_*, M^* \right). 
+$$
 Consider the canonical injective resolution $\mathscr J^* \left(\sX; L\right)$ (cf. Appendix \ref{canonicalesolution_empt})   of constant sheaf $L$ and
 %note that J'(X;L)IU = ,4'(U;L) for U C X open. 
 For a sheaf $\mathscr A$ on $\sX$,
@@ -8309,7 +8405,7 @@ K_1\left(A \right) \bydef \mathrm{GL}_\infty(A)/\mathrm{GL}_\infty(A)_0 = \lim_{
 	\ee
 	If $A$ is a $C^*$-algebra then
 	\bea\label{stab_un_eqn}
-	K_1\left(A \right)	\cong \lim_{n \to \infty} U_n\left( A\right) / U_n\left( A\right)_0. \\
+	K_1\left(A \right)	\cong \lim_{n \to \infty} U_n\left( A\right) / U_n\left( A\right)_0, \\
 	\label{stab_k1_eqn}
 	K_1\left(A \right) \cong U_1\left(  A \otimes \K \right) / U_1\left( A \otimes \K \right)_0 
 	\eea
