@@ -1887,6 +1887,20 @@ so one has $K_1\left(C_0\left(A\otimes C_0\left(\R \right)  \right)\right)\cong 
 	\mathbb{M}_n\left( A\right) \cong A.
 	\ee
 	So any projector $p_{\mathbb{M}_n\left( A\right)} \in \mathbb{M}_n\left( A\right)^+$ corresponds to a projector $p_A \in A^+$. If $p\bydef \mathfrak{Normal}_A: \mathfrak{Normal}\left( p_A\right)\in C\left( \mathfrak{Gelfand}\left( A\right)^+ \right)$ where  $\mathfrak{Normal}_A$ is given by the Theorem \ref{normal_one_one_c_thm} then $p$ corresponds to a complex line bundle. 
+	From the Theorem \ref{thom_thm} Proposition \ref{rank_one_chi_k} it follows that there is the natural isomorphism'
+	\be\label{h_h2_eqn}
+	\begin{split}
+	K_0\left(A^+ \right) \cong H^2\left( \mathfrak{Gelfand}\left(A^+ \right) \right),\\
+\left[\mathscr{L}\right]\mapsto \chi^H\left( \mathscr{L}\right) 
+	\end{split}
+	\ee
+where $\chi^H$ is the cohomological Euler class (cf. Definition \ref{euler_defn}). Using the equation \eqref{unity_k0_eqn} one can define the natural isomorphism
+	\be\label{h_h2_c_eqn}
+\begin{split}
+	K_0\left(A \right) \cong H^2_c\left( \mathfrak{Gelfand}\left(A \right) \right).
+\end{split}
+\ee
+
 	\end{empt}
 \begin{empt}!!!!
 
@@ -1972,11 +1986,102 @@ In result one has the following theorem
 
 \begin{lemma}\label{k_1_coh_lem}
 For any stable $C^*$-algebra $A$ there is the natural isomorphism of Abelian groups.
-\be\label{k_1_coh_eqn}
-K_1\left(A \right) \cong K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)\cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right). 
-\ee
+\bea
+\label{k_0_coh_eqn}
+K_0\left(A \right) \cong \cong  H^2_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right),\\ 
+\label{k_1_coh_eqn}
+K_1\left(A \right) \cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right). 
+\eea
 
 \end{lemma}
+\begin{proof}
+The equation \eqref{k_0_coh_eqn} is a consequence of \eqref{k0h0_eqn} one.
+	From the equation \eqref{stab_k1_eqn} ir turns out that any element of $K_1\left( A\right)$ can be represented by   
+	\bean
+	u = 1_{A^+}	+ u' \in U_1\left(  A  \right),\\
+	u' \in A
+	\eean
+	If  $\mathfrak{Normal}_A$  is given by the Theorem \ref{normali_one_one_c_thm} then the  element 
+	$$
+	1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u' \right)\in U_1\left(C_0\left( \mathfrak{Gelfand}\left(A \right) \right)\right)  
+	$$
+	is unitary and represents an element of 
+	$$
+	K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right) \right)\right) \cong K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)
+	$$
+	The support of $\mathfrak{Normal}_A\left(u' \right)$ is compact since it is a close subset of compact set $\mathfrak{Gelfand}\left(  A^+\right)$. 
+	
+	\bea	\label{stab_k1_eqn!}
+	K_1\left(A \right) \cong U_1\left(  A \otimes \K \right) / U_1\left( A \otimes \K \right)_0 
+	\eea
+	Suppose that there is a homotopy $u_t : \left[0,1\right]\to  U_1\left(  A  \right)$ with $u_0 = u$. The homotopy can be represented by unitary $U_t \in U_1\left(A\otimes C\left( \left[0,1\right]\right)\right) $. From the Lemma \ref{product_lem}  it follows that  
+	$$
+	\mathfrak{Gelfand}\left(A \otimes C\left( \left[0,1\right]\right)\right)\cong\mathfrak{Gelfand}\left(A \right)\times \left[0,1\right].
+	$$
+	It follows that the homotopy $u_0 \sim u_1$ is equivalent to the homotopy $U_0 \sim U_1$. In result one has the natural  bijective map
+	\be\label{uu_k1_eqn}
+	\begin{split}
+		K_1\left( A\right)=  U_1\left( A  \right) / U_1\left( A  \right)_0\cong  \\ \cong U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right)_0.
+	\end{split}
+	\ee
+	Let both $\left[u_1\right], \left[u_2\right]\in K_1\left( A\right)$ are  represented by $u_1, u_2 \in U_1\left(  A  \right)$ such that   $u_1 =  1_{A^+} + u'_1$ and $u_2 =  1_{A^+} + u'_2$. From the $*$-isomorphism $A \cong \mathbb{M}_2\left(A\right) \cong A \otimes \mathbb{M}_2\left(\C \right)$ one can suppose that
+	\bean
+	u'_1 = \begin{pmatrix}
+		u'_1 & 0\\
+		0 & 0
+	\end{pmatrix},\\
+	u'_2 = \begin{pmatrix}
+		0 & 0\\
+		0 & u'_2
+	\end{pmatrix}
+	\eean
+	
+	If $L_1, L_2 \subset A \otimes \mathbb{M}_2\left(\C \right)$ are closed left ideals given by 
+	\bean
+	L_1 \bydef \left( A \otimes \mathbb{M}_2\left(\C \right)\right) \begin{pmatrix}
+		1_{A^+} & 0\\
+		0 & 0
+	\end{pmatrix},\\
+	L_2 \bydef \left( A \otimes \mathbb{M}_2\left(\C \right)\right) \begin{pmatrix}
+		0 & 0\\
+		0 & 1_{A^+}
+	\end{pmatrix}
+	\eean  
+	then from 
+	\bean
+	A \otimes \mathbb{M}_2\left(\C \right)= L_1 + L_2,\\
+	L_1 \cap L_2 = \{0\}
+	\eean 
+	it follows that
+	\bean
+	\mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)= \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_1}\bigsqcup \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_2}, \\
+	\supp \mathfrak{Normal}_A\left(u'_1 \right)  \in \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_1},\\
+	\supp \mathfrak{Normal}_A\left(u'_2 \right) \in \mathfrak{Gelfand}\left(A \otimes \mathbb{M}_2\left(\C \right)\right)_{L_2}, \\
+	\supp \mathfrak{Normal}_A\left(u'_1 \right)\cap \supp \mathfrak{Normal}_A\left(u'_2 \right)= \emptyset,\\ \mathfrak{Normal}_A\left(u'_1 \right) \mathfrak{Normal}_A\left(u'_2 \right)= \mathfrak{Normal}_A\left(u'_2 \right)\mathfrak{Normal}_A\left(u'_1 \right)
+	\eean 
+	where the Notation \ref{gelfand_space_eqn} is used.
+	From 
+	\bean
+	\left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_1 \right)\right) \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_2 \right)\right) = \\=
+	\left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_2 \right)\right) \left( 1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u'_1\right)\right)
+	\eean 
+	it turns out that the given by \eqref{uu_k1_eqn} map 	
+	\be\label{unuc_eqn}
+	\begin{split}
+		U_1\left( A  \right)/U_1\left( A  \right)_0\cong   U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right) / U_1\left( C_0\left( \mathfrak{Gelfand}\left(A \right) \right) \right)_0.
+	\end{split}
+	\ee
+	is a group isomorphism. It follows that there is the natural isomorphisms 
+	$$
+	K_1\left(A \right) \cong K_1\left(C_0\left( \mathfrak{Gelfand}\left(A \right)\right)  \right)\cong K^1\left(\mathfrak{Gelfand}\left(A \right) \right) 
+	$$
+	of Abelian groups.
+	Using the equation \eqref{royden_eqn} one has thr following isomorphism
+	\bean
+	K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)\cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right). 
+	\eean 
+	
+\end{proof}
 According to \cite{bredon:sheaf} one has
 \be\label{kunnet_sheafrr_eqn}
 \begin{split}
@@ -6280,18 +6385,27 @@ There are  explained in \cite{hatcher:kt, karoubi:k} functors $K_0$ and $K_1$ fr
 		\bean
 		c^K_k\left(\sV_1 \oplus \sV_2 \right) = \sum_{i + j = k} c^K_i\left( \sV_1\right) c^K_j\left( \sV_2\right) 
 		\eean
-		\item[(iii)] If the rank of $\sV$ is one, then $c^K_1\left(\sV \right)= \chi\left(\sV \right) \bydef  1 -\left[\sV\right]$, and $c^K_i\left( \sV\right)  = 0$ for $i > 1$.
+		\item[(iii)] If the rank of $\sV$ is one, then $c^K_1\left(\sV \right)= \chi^K\left(\sV \right) \bydef  1 -\left[\sV\right]$, and $c^K_i\left( \sV\right)  = 0$ for $i > 1$.
 	\end{enumerate}
 	Moreover, the characteristic classes $c^K_j\left( \sV\right)$  are uniquely determined by these axioms. 
 \end{proposition}
 
-
-\begin{proposition}\cite{karoubi:k}
-%3.10. Proposition. 
-Let $L_1$ and $L_2$ be line bundles. Then $\chi\left(L_1 \otimes L_2 \right) = \chi\left( L_1\right) + \chi\left( L_2\right)$,  
-$\chi(L_1)$ is nilpotent, and $\chi\left(L^*_1 \otimes L_2 \right) = -\chi\left( L_1\right) +  + \chi\left( L_2\right)$.
-\end{proposition}
-
+\begin{theorem}\label{thom_thm}\cite{karoubi:k}
+%3.3. Theorem 
+(Thom). Let us assume that the base $\sX$ is compact. Then there exists a
+unique cohomology class $U_V\in H^n\left( V\right) $, such that the restriction of $U_V$ to each group
+$H^n\left(V_x \right)$  is the generator $\om_x$. Moreover, the cup-product with $U_V$ defines an isomorphism
+\be
+\varphi_V : H^i\left( \sX\right) \to H^{i+n}\left(V \right) 
+\ee
+($U_V$ is called the Thom class in cohomology and $\varphi_V$ the Thom isomorphism ).
+\end{theorem}
+\begin{definition}\label{euler_defn}\cite{karoubi:k}
+%3.4. Definition. 
+The restriction $\chi^H\left(V \right)$  of the Thom class $U_V$ to $H^n\left(V \right)\cong H^n\left( V\right)$, is
+called the {\it Euler class} of the oriented vector bundle $V$ (more precisely, it is the
+{\it cohomological Euler class}.
+\end{definition}
 \begin{theorem}\label{chern_class_thm}\cite{karoubi:k}
 %Theorem 3.2. 
 There is a unique sequence of functions $c^H_1, c^H_2,...$ assigning to each
@@ -6301,9 +6415,9 @@ type of $\sV$ , such that
 	\item [(i)] $c^H_j\left( f^*\left(
 	\sV  \right)\right)   = H^{2j}\left(\bullet, \Z \right)\left( f\right)  \left(
 c^H_j\left( 	\sV \right)  \right)$ where $f^*$ is the inverse image (cf. Definition \ref{vb_inv_img_funct_defn}).
-\item[(ii)] $c\left( \sV_1 \oplus \sV_2\right) = c\left(\sV_1 \right) \smile  c\left(\sV_1 \right)$ for $c \bydef 1 + c^H_1 + c^H_2 + ... \in  H^*\left(\sX, \Z \right)$.
+\item[(ii)] $c^H\left( \sV_1 \oplus \sV_2\right) = c^H\left(\sV_1 \right) \smile  c\left(\sV_1 \right)$ for $c^H \bydef 1 + c^H_1 + c^H_2 + ... \in  H^*\left(\sX, \Z \right)$.
 \item[(iii)] $c^H_j(\sV) = 0$ if $j > \dim \sV$.
-\item[(iv)]If the rank of $\sV$ is one, then $c^H_1\left(\sV \right)= \chi\left(\sV \right)$, and $c^K_i\left( \sV\right)  = 0$ for $i > 1$..
+\item[(iv)]If the rank of $\sV$ is one, then $c^H_1\left(\sV \right)= \chi^H\left(\sV \right)$, and $c^H_i\left( \sV\right)  = 0$ for $i > 1$..
 \end{enumerate}
 \end{theorem}
 \begin{definition}\label{chern_class_defn}
@@ -6317,6 +6431,14 @@ The given by the  Proposition \ref{chern_class_prop} (resp. Theorem \ref{chern_c
   \eean
   Similarly there is "total 	Chern class" $c^K\left(V \right) \in K\left( \sX\right)$  of $V$ in $K$-theory.
 	\end{remark}
+	
+	\begin{proposition}\cite{karoubi:k}\label{rank_one_chi_k}
+		%3.10. Proposition. 
+		Let $L_1$ and $L_2$ be line bundles. Then $\chi^H\left(L_1 \otimes L_2 \right) = \chi^H\left( L_1\right) + \chi^H\left( L_2\right)$,  
+		$\chi^H(L_1)$ is nilpotent, and $\chi^H\left(L^*_1 \otimes L_2 \right) = -\chi^H\left( L_1\right) +   \chi^H\left( L_2\right)$.
+	\end{proposition}
+	
+	
 	\begin{empt}
 We let $Q_k$, for $k>1$, denote the "Newton polynomials": they express the 
 $\sum_{j=1}^k u^k_j$ symmetric functions as unique polynomials of the elementary symmetric 
