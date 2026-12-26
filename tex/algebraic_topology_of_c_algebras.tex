@@ -902,7 +902,7 @@ From the hypothesis of this corollary it follows that $\mathfrak{Ultrafilters}\l
 	\item compact Hausdorff  spaces and continuous maps.
 \end{itemize} 
 Here we would like construct a category such that objects of it are all $C^*$-algebras and a functor to the category of locally compact Hausdorff topological  spaces  and partial continuous maps.
-\subsection{Preliminaries}
+\subsection{Basic construction}
 \paragraph{}
 	Let $A$ be a $C^*$-algebra. Denote by $A^{\sim}$ the unital $*$-algebra given by
 	\be\label{unital_notation_eqn}
@@ -936,7 +936,7 @@ where $\sX^+$ is the natural  one point compactification of $\sX$.
 \end{empt}
 
 
-\subsection{Basic construction}
+
 \paragraph{} Any topological space $\sX$ yields the natural  meet-semilattice of open subsets (cf. Definition \ref{lattice_defn} and Appendix \ref{fbt_sec}). 
 It is known that there are ultrafilters on locally compact space which are not convergent (cf. Proposition \ref{top_ultra_prop}). However from the Proposition \ref{top_ultra_prop} it follows that if an ultrafilter contains an open set with compact closure then it is convergent. If $A$ is a $C^*$-algebra then then there is a lattice of closed left ideals. If $L', L'' \subset A$ are closed ideals then the intersection $L'\cap L''$ is also a close ideal. So there is a meet A {nonunital meet-semilattice}  $\mathscr L$ (cf. Definition \ref{nu_lattice_defn}) of closed left ideals such that
 \be
@@ -1538,17 +1538,17 @@ a_1 \otimes f_1 + ... + a_1 \otimes f_1\mapsto \left( x \mapsto a_1f_1(x) + ... 
 \end{empt}
 		
 	
-	\begin{lemma}\label{product_lem}
-		For any $C^*$-algebra $A$ and any locally compact Hausdorff space $\sX$ there is the natural homeomorphism
+	\begin{lemma}\label{product_thm} 
+		For any unital $C^*$-algebra $A$ and any  compact Hausdorff space $\sX$ there is the natural homeomorphism
 		\be\label{suspension_g_eqn}
 		\begin{split}
-			\mathfrak{Gelfand}\left(C_0\left(\sX \right)\otimes  A \cong C_0\left(\sX, A \right) \right) \cong \sX \times \mathfrak{Gelfand}\left(A \right)
+			\mathfrak{Gelfand}\left(C\left(\sX \right)\otimes  A \cong C\left(\sX, A \right) \right) \cong \sX \times \mathfrak{Gelfand}\left(A \right)
 		\end{split}
 		\ee
-		where the isomorphism $C_0\left(\sX \right)\otimes  A \cong C_0\left(\sX, A \right)$ is given by the equation \eqref{a_x_iso_eqn}.
+		where the isomorphism $C\left(\sX \right)\otimes  A \cong C\left(\sX, A \right)$ is given by the equation \eqref{a_x_iso_eqn}.
 	\end{lemma}
 	
-	\begin{proof}
+	\begin{proof} !!! CORRECT !!!
 		If both  $A^\sim$ and $\sX^\sim$ are given by the equations \eqref{unital_notation_eqn} and \eqref{compact_notation_eqn} then both  $A^\sim$ and $C\left( \sX^\sim\right)$ are unital $C^*$-algebras.
 	Let $A$ be a $C^*$-algebra.  It follows that both natural injective $*$-homomorphisms 
 		\bean
@@ -1727,8 +1727,6 @@ where the notation \eqref{gelfand_space_eqn} is used.	Let
 	
 The maps $\eta \mapsto \xi$ and $\xi \mapsto \eta$ are mutually inverse, i.e $\psi$ is a bijection. The equation  \eqref{nbas_eqn} means that the basis of neighborhoods which comes from $\mathfrak{Gelfand}\left( A\right)$ is equivalent to $\mathfrak{Ultrafilters}\left( \mathfrak{Comm}\left( A\right)\right)$. So from (c) of the Theorem \ref{top_continuous_thm}	it turns out that $\psi$ is a homeomorphism.
 	\end{proof}
-\section{Inner automorphisms and invariants}
-\paragraph{}	!!!!
 	
 \section{Gelfand space, $K$-theory, $K$-homology and $KK$-theory}
 		\subsection{Basic constructions}
@@ -1815,7 +1813,7 @@ The element $1_{\mathbb{M}_n \left( C_0\left( \mathfrak{Gelfand}\left(A \right)\
 		$$
 		K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right) \right)\right) \cong K^1\left(\mathfrak{Gelfand}\left(  A\right) \right)
 		$$
-			Suppose that there is a homotopy $u_t : \left[0,1\right]\to  U_n\left(  A  \right)$ with $u_0 = u$. The homotopy can be represented by unitary $U_t \in U_n\left(A\otimes C\left( \left[0,1\right]\right)\right) $. From the Lemma \ref{product_lem}  it follows that  
+			Suppose that there is a homotopy $u_t : \left[0,1\right]\to  U_n\left(  A  \right)$ with $u_0 = u$. The homotopy can be represented by unitary $U_t \in U_n\left(A\otimes C\left( \left[0,1\right]\right)\right) $. From the Lemma \ref{product_thm}  !!! THEOREM  !!!  !!! COMPACT !!!  it follows that  
 		$$
 		\mathfrak{Gelfand}\left(A \otimes C\left( \left[0,1\right]\right)\right)\cong\mathfrak{Gelfand}\left(A \right)\times \left[0,1\right].
 		$$
@@ -1877,12 +1875,12 @@ then the sum $x' + x'' \in K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right)
 	0& \mathfrak{Normal}_{\mathbb{M}_n\left( A\right)}\left(v'' \right)
 \end{pmatrix}
 \ee 
-From the equations  \eqref{matsum_eqn} and \eqref{amatsum_eqn} id follows that the map $	K_1\left(A \right) \cong	K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right) \right)\right)$ is a group homomorphism. From the Bott Theorem \ref{bott_map_thm} it turns out that $K_0\left(A \right) \cong	K_1\left(C_0\left(SA\right)\right)  \cong K_1\left(C_0\left(A\otimes C_0\left(\R \right)  \right)\right)$.  Otherwise we know that $K_1\left(C_0\left(A\otimes C_0\left(\R \right)  \right)\right)= K^1\left(\mathfrak{Gelfand}\left(C_0\left(A\otimes C_0\left(\R \right)  \right)\right)\right)$. From the Lemma \ref{product_lem} it follows that $$\mathfrak{Gelfand}\left(C_0\left(A\otimes C_0\left(\R \right)\right)\right)   \cong \mathfrak{Gelfand}\left(C_0\left(A\right)\right)\otimes \R,$$
+From the equations  \eqref{matsum_eqn} and \eqref{amatsum_eqn} id follows that the map $	K_1\left(A \right) \cong	K_1\left(C_0\left( \mathfrak{Gelfand}\left(  A\right) \right)\right)$ is a group homomorphism. From the Bott Theorem \ref{bott_map_thm} it turns out that $K_0\left(A \right) \cong	K_1\left(C_0\left(SA\right)\right)  \cong K_1\left(C_0\left(A\otimes C_0\left(\R \right)  \right)\right)$.  Otherwise we know that $K_1\left(C_0\left(A\otimes C_0\left(\R \right)  \right)\right)= K^1\left(\mathfrak{Gelfand}\left(C_0\left(A\otimes C_0\left(\R \right)  \right)\right)\right)$. From the Lemma \ref{product_thm}  !!! THEOREM  !!!  !!! COMPACT !!! it follows that $$\mathfrak{Gelfand}\left(C_0\left(A\otimes C_0\left(\R \right)\right)\right)   \cong \mathfrak{Gelfand}\left(C_0\left(A\right)\right)\otimes \R,$$
 so one has $K_1\left(C_0\left(A\otimes C_0\left(\R \right)  \right)\right)\cong K^!\left( \mathfrak{Gelfand}\left(C_0\left(A\right)\right)\otimes\R \right)$.
 
 
 	\end{proof}
-	\begin{empt}
+	\begin{empt}???
 	If $A$ is a stable $C^*$-algebra (cf. Definition \ref{stable_ca_defn}) then for any $n \in \N$ one has
 	\be
 	\mathbb{M}_n\left( A\right) \cong A.
@@ -1984,25 +1982,48 @@ In result one has the following theorem
 		
 	\end{enumerate}
 \end{theorem}
+\begin{empt}
+	From the Theorem \ref{ga_proj_thm} it follows that that the group  $U\left(A\otimes \K \right)$  acts on  the set $C_c\left(\mathfrak{Gelfand}\left( A\right); \Z \right)\cong H^0_c\left(\mathfrak{Gelfand}\left( A \right); \Z \right)$, i.e.
+	\be\label{g_act_eqn}
+	\begin{split}
+			U\left(A^+ \right) \times H^0_c\left(\mathfrak{Gelfand}\left( A \right); \Z \right) \to H^0_c\left(\mathfrak{Gelfand}\left( A \right); \Z \right).
+	\end{split}
+	\ee
+	Taking into account the Proposition \ref{projection_u_equivalence_prop} one can replace the equation \eqref{k_00_eqn} with following one
+	\be\label{k_0_eqn}
+	K_0\left( A\right) \cong K_0\left( C\left( \mathfrak{Gelfand}\left(A \right)\right) \right)\cong  H^0_c\left(\mathfrak{Gelfand}\left( A \right); \Z \right)/	U\left(A^+ \right).
+	\ee
+	The equation \eqref{k_0_eqn} is a motivation of the following definition.
+\end{empt}
+\begin{definition}\label{int_inv_defn}
+Let $F : \mathfrak{Top}\to  \mathfrak{Sets}$ be a functor from the category of topological spaces two the category of sets. A functor $\mathfrak{Gelfand}_F : {C}^*_{\text{nd}}\to \mathfrak{Sets}$ from the {nondegenerate category} to the category of sets is {\it $F$-internal functor} if for any $C^*$-algebra one has
+	\be\label{int_inv_eqn}
+	\mathfrak{Gelfand}_F\left(A \right)= \left(F \circ  \mathfrak{Gelfand}\left(A \right) \right)  / U\left( A^+\right) 
+	\ee
+\end{definition}
+\begin{example} For any stable $C^*$-algebra $A$ one has
+
+$$\mathfrak{Gelfand}_{H^0_c\left(\cdot, \Z \right) }\left( A\right) = K_0\left( A\right)$$. 
+\end{example}
+
+
+
 
 \begin{lemma}\label{k_1_coh_lem}
-For any stable $C^*$-algebra $A$ there is the natural isomorphism of Abelian groups.
+For any  $C^*$-algebra $A$ there is the natural isomorphism of Abelian groups.
 \bea
-\label{k_0_coh_eqn}
-K_0\left(A \right) \cong \cong  H^2_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right),\\ 
 \label{k_1_coh_eqn}
-K_1\left(A \right) \cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\right); \Z \right). 
+K_1\left(A \right) \cong  H^1_c\left( \mathfrak{Gelfand}\left(  A\otimes \K\right); \Z \right). 
 \eea
 
 \end{lemma}
 \begin{proof}
-The equation \eqref{k_0_coh_eqn} is a consequence of \eqref{k0h0_eqn} one.
 	From the equation \eqref{stab_k1_eqn} ir turns out that any element of $K_1\left( A\right)$ can be represented by   
 	\bean
 	u = 1_{A^+}	+ u' \in U_1\left(  A  \right),\\
 	u' \in A
 	\eean
-	If  $\mathfrak{Normal}_A$  is given by the Theorem \ref{normali_one_one_c_thm} then the  element 
+	If  $\mathfrak{Normal}_A$  is given by the Theorem \ref{normal_one_one_c_thm} then the  element 
 	$$
 	1_{C\left( \mathfrak{Gelfand}\left(A^+ \right)\right)}+ \mathfrak{Normal}_A\left(u' \right)\in U_1\left(C_0\left( \mathfrak{Gelfand}\left(A \right) \right)\right)  
 	$$
@@ -2015,7 +2036,7 @@ The equation \eqref{k_0_coh_eqn} is a consequence of \eqref{k0h0_eqn} one.
 	\bea	\label{stab_k1_eqn!}
 	K_1\left(A \right) \cong U_1\left(  A \otimes \K \right) / U_1\left( A \otimes \K \right)_0 
 	\eea
-	Suppose that there is a homotopy $u_t : \left[0,1\right]\to  U_1\left(  A  \right)$ with $u_0 = u$. The homotopy can be represented by unitary $U_t \in U_1\left(A\otimes C\left( \left[0,1\right]\right)\right) $. From the Lemma \ref{product_lem}  it follows that  
+	Suppose that there is a homotopy $u_t : \left[0,1\right]\to  U_1\left(  A  \right)$ with $u_0 = u$. The homotopy can be represented by unitary $U_t \in U_1\left(A\otimes C\left( \left[0,1\right]\right)\right) $. From the Lemma \ref{product_thm}  !!! THEOREM  !!!  !!! COMPACT !!!  it follows that  
 	$$
 	\mathfrak{Gelfand}\left(A \otimes C\left( \left[0,1\right]\right)\right)\cong\mathfrak{Gelfand}\left(A \right)\times \left[0,1\right].
 	$$
@@ -2083,6 +2104,18 @@ The equation \eqref{k_0_coh_eqn} is a consequence of \eqref{k0h0_eqn} one.
 	\eean 
 	
 \end{proof}
+
+
+\begin{rem}\label{inv_h1em}!!!!
+The group  $U\left(\left(A\otimes \K \right) ^+ \right)$ acts on $A\otimes \K$ by internal isomorphisms. So one has the natural action.
+$$
+U\left(\left(A\otimes \K \right) ^+ \right)\times \mathfrak{Gelfand}\left(A\otimes \K \right)\to\mathfrak{Gelfand}\left(A\otimes \K \right).$$ This action yields the trivial action
+$$
+U\left(\left(A\otimes \K \right) ^+ \right)\times H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right); \Z \right)\to H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right); \Z \right).$$ 
+	
+\end{rem}
+
+
 According to \cite{bredon:sheaf} one has
 \be\label{kunnet_sheafrr_eqn}
 \begin{split}
@@ -2147,7 +2180,7 @@ If $A$ is an unital $C^*$-algebra then from the equation \eqref{k_1_coh_eqn} it 
 	\bean
 	K_{1}\left(A \right) \cong H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right); \Z \right). 
 	\eean
-	From the Theorems \ref{suspension_thm} and \ref{bott_map_thm}, the Lemma \ref{product_lem} and the isomorphism \ref{kunnet_sheafrrh_eqn} it follows that 
+	From the Theorems \ref{suspension_thm} and \ref{bott_map_thm}, the Lemma \ref{product_thm}  !!! THEOREM  !!!  !!! COMPACT !!! and the isomorphism \ref{kunnet_sheafrrh_eqn} it follows that 
 	\bean
 	\forall k \in \N \quad K_{1}\left(A \right) \cong K_{1}\left(S^{2k} A \right) \cong K_{1}\left(A \otimes C_0\left( \R^{2k} \right) \right) \cong H^1_c\left(\mathfrak{Gelfand}\left(A \otimes \K\right)\times \R^{2k}; \Z \right). 
 	\eean
@@ -2534,7 +2567,7 @@ The explained here method of calculation of $K$-homology is an analog of the Ale
 \end{remark}
 
 \subsection{$KK$-theory}!!!
-
+\paragraph{}
 
 
 \section{Algebraic topology of the noncommutative torus}
@@ -2738,7 +2771,7 @@ and  following conditions hold.
 	\ee
 	
 \end{definition}
-Suppose that the noncommutative torus $C\left(\T^n_\th \right)$ is {good !!!}. From the Lemma  \ref{product_lem} it follows that 
+Suppose that the noncommutative torus $C\left(\T^n_\th \right)$ is {good !!!}. From the Lemma  \ref{product_thm}  !!! THEOREM  !!!  !!! COMPACT !!! it follows that 
 \be 
 \begin{split}
 	\mathfrak{Gelfand}\left(C_0\left(S^1 \right)\otimes  C\left(\T^n_\th \right)\right)   \cong S^1 \times \mathfrak{Gelfand}\left(C\left(\T^n_\th \right) \right)
@@ -2962,6 +2995,18 @@ where  $\mathfrak{K}$ is the  Cantor group on $N$ letters  (cf. Definition \ref{
 	\eean 
 	
 \end{proof}
+
+
+\begin{remark} One has
+	\bean
+\mathfrak{Gelfand}_{H^0_c\left(\cdot, \Z \right) }\left( A\right) = K_0\left( O_N\right)\cong \Z_{N-1},\\
+H^0_c\left(\mathfrak{Gelfand}\left( O_N\right) , \Z \right)= C_c\left( \right) 
+	\eean 
+	(cf. Definition \ref{int_inv_defn}) where  $\mathfrak{K}$ is the  Cantor group on $N$ letters  (cf. Definition \ref{cuntz_gl_defn})
+	
+\end{remark}
+
+!!! $H^2$
 
 
 \section{Hausdorff  blowing-up}\label{blowing_sec}
@@ -8686,11 +8731,39 @@ equivalence was introduced by Rieffel.
 	Any commutative $C^*$-algebra is nuclear.
 \end{remark}
 
+\subsection{Grading of $C^*$-algebras}
+\paragraph{}
+If $A$ is any (ungraded) $C^*$-algebra, there is a grading on $M_2(A)$ with $M_2(A)^{(0)}$ the diagonal matrices and $M_2(A)^{(1)}$ the matrices with zero diagonal. This is an even grading with grading operator $\mathrm{diag}\left(1,-1 \right)$, called the \textit{standard even grading} on $M_2\left(A \right)$ . By identifying $A\otimes \K$ with $\mathbb{M}_2\left( A\otimes \K\right)$ , we obtain the \textit{standard even grading} of $A\otimes \K$ (this grading is actually only determined up to conjugation by an inner automorphism homotopic to the identity).\\
+(b) There is a \textit{standard odd grading} on $A\oplus A$ for any (ungraded) $A: (A \oplus A)^{(0)} =\left\{\left(a, a \right)| a \in A \right\}$ and  $(A \oplus A)^{(1)} =\left\{\left(a, -a \right)| a \in A \right\}$ If $A = \C$, we denote $\C^2$ with the standard odd grading by $\C_1$. ($\C_1$ is a complex Clifford algebra) Note that $\C_1$ is isomorphic to the group $\C_1$-algebra of $\Z_2$; the grading is given by the dual action of $\hat \Z_2\cong \Z_2$.
+(c) A grading on a $C^*$-algebra $A$ induces a canonical grading on $M(A)$ in the obvious way. Thus, for any ungraded $A$, there is a standard even grading on $M\left( A\otimes \K\right)$ ) (determined up to inner automorphism homotopic to the identity).
+\subsection{Fredholm index}
 
-	\subsection{$K$-theory, $K$-homology and $KK$-theory  of $C^*$-algebras}\label{ca_k_sec}
+\begin{definition}\label{fred_a_defn}\cite{matro:hcm}
+	Let $A$ be a $C^*$-algebra. A bounded $A$ linear operator $F: \ell^2\left(A \right)\to \ell^2\left(A \right)$ is called $A$-\textit{Fredholm} if
+	\begin{enumerate}
+		\item [(a)] It is adjointable.
+		\item[(b)] There exists a decomposition of the domain $\ell^2\left(A \right) = \M_1 \oplus \mathcal N_1$ and the range $\ell^2\left(A \right) = \M_2 \oplus \mathcal N_2$ (where $\M_1,~\M_2,~\mathcal N_1, ~\mathcal N_2$ are closed $A$-modules and $\mathcal N_1, ~\mathcal N_2$ have a finite number of generators), such that $F$ has the matrix form $F = \begin{pmatrix}
+			F_1& 0\\
+			0 & F_2
+		\end{pmatrix}$ with respect to these decompositions and $F_1: \M_1 \cong \M_2$ is an isomorphism. 
+	\end{enumerate} 
+\end{definition}
+\begin{rem}\cite{matro:hcm}
+	If the conditions of the Definition \ref{fred_a_defn}  hold, then both $\mathcal N_1$ and $\mathcal N_2$ are projective $A$-modules and $\left[ \mathcal N_1\right] - \left[\mathcal  N_2\right] \in K\left(A \right) $ is well defined.
+\end{rem}
+\begin{definition}\label{fred_index_defn}\cite{matro:hcm}
+	If the conditions of the Definition \ref{fred_a_defn} we define the \textit{index} of $F$ by
+	$$
+	\mathrm{Index}~F \bydef \left[ \mathcal N_1\right]-  \left[ \mathcal  N_2\right] \in K\left(A \right).
+	$$
+\end{definition}
+
+
+\subsection{$K$-theory, $K$-homology and $KK$-theory  of $C^*$-algebras}\label{ca_k_sec}
 
 
 \paragraph*{} The notions of $KK$-theory  $K$-theory and $K$-homology are explained in \cite{blackadar:ko,wegge_olsen}.
+\subsubsection{Basic facts}
 
 \begin{definition}\label{projection_equivalences_defn}\cite{blackadar:ko}
 	%Definition 4.2.1. 
@@ -9311,17 +9384,44 @@ Then $K_i\left(A \rtimes_\a \Z \right)\cong K_{1-i}\left( M_\a\right)$  for $i =
 Let $A$ be a separable, unital $C^*$-algebra and let $\rho : A \to B\left(\H \right)$  
 be a representation of $A$ on a separable Hilbert space. The {\it dual algebra} of $A$ (denoted by $\mathfrak{D}_\rho\left( A\right) )$ 
 associated to the representation $\rho$ is the following $C^*$-subalgebra of $B\left(\H \right)$.
-\be
+\be\label{dual_eqn}
 \mathfrak{D}_\rho\left( A\right)\bydef \left\{ T \in B\left( \H\right)| \left[T, a\right]\sim 0 \right\}
 \ee
 where $T_1 \sim T_2$ means that $T_1-T_2$ is compact operator.
  \end{definition}
  
 \begin{definition}\label{ample_defn}\cite{anakhom}
-A representation $\rho : A \to B\left(\H \right)$  of a $C*$-algebra A is {\it ample} if 
+A representation $\rho : A \to B\left(\H \right)$  of a $C^*$-algebra A is {\it ample} if 
 it is non-degenerate and if no non-zero element in $A$ acts on $\H$ as a compact operator. A projection $P \in  \mathfrak{D}_\rho\left( A\right)$ is {\it ample} if the operator $P\rho\left( a\right)$  is never 
 compact unless $a = 0$.
 \end{definition}
+\begin{empt}!!! UP!!!
+Let $A$ be a separable, unital $C^*$-algebra and let $\rho : A \to B\left(\H \right)$  
+be an ample faithful representation of $A$ on a separable Hilbert space. So there is a natural injective $*$-homomorphism 
+$$
+A \hookto Q\left( \sH\right) 
+$$
+
+
+From \ref{} it follows that $\rho$ can be extended up to representation 
+\be
+\rho: M\left( A\right)  \to B\left(\H  \right). 
+\ee
+
+There the are natural ample representation 
+\bean
+\rho_\K : A \otimes \K \to B\left(\H \otimes \ell^2\left( \N\right) \right),\\
+\rho_{M\left( A \otimes \K\right)} : M\left( A \otimes \K\right)  \to B\left(\H \otimes \ell^2\left( \N\right) \right). 
+\eean 
+If $T\in M\left( A \otimes \K\right)$ then $T a, ~a T\in A \otimes \K$
+\bean
+\left( T + b\right) a - a \left(T + c \right) 
+\eean 
+\bean
+\mathfrak{D}_{\rho_\K}\left( A\otimes \K\right)\bydef \left\{ T \in B\left( \H \otimes \ell^2\left( \N\right)\right)| \left[T, a\right]\sim 0 \right\}
+\eean
+
+\end{empt}
 
 \begin{definition}\label{kdual_defn}\cite{anakhom}
 %5.2.1 Definition 
@@ -9367,6 +9467,18 @@ Investigate the compatibility of these various products with the Kasparov
 product. 
 \end{exercise}
 \subsubsection{$KK$-theory}
+	\begin{definition}\label{N_defn}\cite{blackadar:ko}
+	%	Definition 22.3.4.
+	Let $N$ be the smallest class of separable nuclear $C^*$-algebras
+	with the following properties:
+	\begin{enumerate}
+		\item [(N1)] $N$ contains $\C$.
+		\item [(N2)] $N$ is closed under countable inductive limits.
+		\item [(N3)]If $0 \to A \to D \to B \to 0$ is an exact sequence, and two of the terms are
+		in $N$, then so is the third.
+		\item [(N4)] $N$ is closed under $KK$-equivalence.
+	\end{enumerate}
+\end{definition}
 
 \begin{theorem}\label{ext_kk_thm}\cite{kasparov_ext}
 	%Theorem 1. 50
@@ -9391,7 +9503,524 @@ one may take $\hat C^\sim$ to be a finite (3-dimensional) cell complex. Any two
 algebras in $N$. with the same (abstract) $K$-groups are $KK$-equivalent.
 \end{corollary}
 
+\begin{theorem}\cite{blackadar:ko}
+	%Theorem 23.1.2 
+	%(Kunneth Theorem (KT)). 7]
+	Let $A$ and $B$ be separable $C^*$-algebras, with $A \in N$ (cf. Definition \ref{N_defn}), and suppose $K_*\left( A\right) $ or $K_*\left( B\right)$
+	is finitely generated. Then there is a short exact sequence
+	\be\label{uct_kk_eqn}
+	0 \to K^*\left(A \right) \otimes K_*\left(B \right)\xrightarrow{\bt} KK^*\left(A, B \right) \xrightarrow{\rho} \mathrm{Tor}^{\Z}\left( K^*\left( A\right) , K_*\left(B \right) \right) \to 0
+	\ee
+	The map $\bt$ has degree 0 and $\rho$ has degree 1. The sequence is natural in each
+	variable, and splits unnaturally. So if $K_*\left(A \right)$  or  $K_*\left(B \right)$ is torsion-free, $\bt$ is an
+	isomorphism.
+\end{theorem}
+\begin{theorem}\cite{blackadar:ko}
+	%Theorem 23.1.1 (Universal Coefficient Theorem (UCT)). [Rosenbergand Schochet 1987]
+	Let $A$ and $B$ be separable $C^*$-algebras, with $A \in N$ (cf. Definition \ref{N_defn}), and suppose $K_*\left( A\right) $ or $K_*\left( B\right)$
+	is finitely generated. Then there is a short exact sequence
+	\be
+	0\to \Ext^1_\Z\left(K_*\left(A \right) , K_*\left(B \right) \right) \xrightarrow{\dl} KK^*\left( A, B\right) \xrightarrow{\ga} \Hom\left( K_*\left( A\right), K_*\left(B \right)   \right) 
+	\ee
+	The map $\ga$  has degree 0 and $\rho$ has degree 1. The sequence is natural in each
+	variable, and splits unnaturally. So if $K_*\left( A\right)$  is free or  $K_*\left( A\right)$ is divisible, then $\ga$ is an isomorphism.
+\end{theorem}
 
+
+\paragraph*{} The notions of $K$-theory, $K$-homology and $KK$-theory are explained in \cite{blackadar:ko,wegge_olsen}.
+
+
+\begin{corollary}\label{kk_stable_cor}\cite{blackadar:ko}
+	%	Corollary 17.8.8. 
+	For any $C^*$-algebras $A$ and $B$, and for any $m$ and $n$, there are natural
+	isomorphisms
+	\bean
+	KK\left(A, B \right) \cong 	KK\left(A\otimes \mathbb{M}_n\left(\C \right) , B \otimes \mathbb{M}_m\left(\C \right)\right)	\cong KK\left(A, B\otimes\K \right)\cong \\\cong	KK\left(A, B\otimes\K \right)\cong 	KK\left(A\otimes\K, B \otimes\K\right).
+	\eean
+	
+\end{corollary}
+
+\begin{corollary}\label{bott_kk_cor}\cite{blackadar:ko}
+	%Corollary 19.2.2 
+	(Bott Periodicity). For any $A$ and $B$, we have
+	$$
+	KK^1\left(A, B \right) \cong KK\left( A, SB\right) \cong KK\left(SA, B \right) 
+	$$
+	and $KK\left( A, B\right)\cong KK^1\left(A, SB \right) \cong KK^1\left( SA, B\right)\cong KK\left( S^2A, B\right) \cong KK\left(SA, SB \right)$   . The isomorphisms are induced by intersection product with a fixed
+	element, and are therefore natural in $A$ and $B$.
+\end{corollary}
+\begin{corollary}\label{bott_kk_e_cor}\cite{blackadar:ko}
+	%Corollary 19.2.3 
+	For any $A$, $A$ and $S^2A$ are $KK$-equivalent. In particular ,
+	$\C$ and $C_0\left(\R^2 \right)$  are $KK$-equivalent.
+\end{corollary}
+
+
+\subsection{Long Exact Sequence of K-Theory}
+\paragraph*{}
+If $A$ is a $C^*$-algebra and $J \subset A$ is a closed two-sided ideal then there there a $*$-homomorphisms $\iota: J \hookto A$, $~\pi: A \to A / J$ and a long exact sequence
+\be\label{long_exact_seq_eqn}
+K_1\left(J \right) \xrightarrow{\iota_*}K_1\left(A \right) \xrightarrow{\pi} K_1\left(A/J \right) \xrightarrow{\partial}K_0\left(J \right) \xrightarrow{\iota_*}K_0\left(A \right) \xrightarrow{\pi} K_0\left(A/J \right)
+\ee
+(cf. \cite{blackadar:ko})
+\begin{definition}\label{index_map_defn}\cite{blackadar:ko}%	Definition 8.3.1.
+	$~$Let $u \in  GL_n(A/J)$, and let $w \in GL_{2n}(A)$ be a lift of $\mathrm{diag}(u,u^{-1})$. Define $\partial([u]) = \left[wp_nw^{-1}\right]- \left[p_n\right]\in K_0(J)$. The map $\partial$ is called the \textit{index map}.
+\end{definition}
+\begin{empt}\label{v_lift_empt}\cite{blackadar:ko}
+	%	8.3.2. The map @ is called the index map. The reason is the following. 
+	Suppose $A$ is a unital $C^*$-algebra and $u$ is a unitary in $\mathbb{M}_n(A/J)$. If $u$ lifts to a partial isometry $v \in \mathbb{M}_n(A)$, then $\mathrm{diag}\left(u, u^{-1} \right)$ lifts to the unitary
+	\be\label{partial_p_eqn}
+	w = \begin{pmatrix}
+		v & 1 - vv^*\\
+		1- v^*v& v^*
+	\end{pmatrix},
+	\ee
+	so 
+	\be\label{partial_u_eqn}
+	\begin{split}
+		\partial([u]) = \left[wp_nw^{-1}\right]- \left[p_n\right]=\left[\mathrm{diag}\left( v^*v, 1-vv^*\right) \right]- \left[p_n\right] = \\=\left[ 1-vv^*\right]- \left[1-v^*v\right].
+	\end{split}
+	\ee
+\end{empt}
+
+\begin{empt}\label{part_index_empt}
+	It is proven in \cite{blackadar:ko} that both groups $K_0\left( M\left( A\otimes\K\right)\right)$ and $K_1\left( M\left( A\otimes\K\right)\right)$ are trivial. From the equation \eqref{long_exact_seq_eqn} it follows that 
+	\be\label{partial_k_eqn}
+	\partial : K_1\left(  M\left( A\otimes\K\right)/\left( A\otimes\K\right)\right)\cong  K_0\left( A\otimes\K\right) 
+	\ee
+	is an isomorphism. If $u \in M\left( A\otimes\K\right)/\left( A\otimes\K\right)$ is an unitary which lifts to a partial isometry $v \in M\left( A\otimes\K\right)$ then similarly  \ref{v_lift_empt} $~v$ is a partial isometry. Moreover  one has
+	\be\label{d_u_iv_eqn}
+	\partial \left[u\right]= \mathrm{Index}~v\in K_0\left(A \otimes \K\right).
+	\ee
+	(cf. Definition \ref{index_map_defn}).
+\end{empt}
+
+\begin{proposition}\label{trivial_mk_prop}\cite{blackadar:ko}
+	%	Proposition 12.2.1. 
+	If A is any $C^*$-algebra, $K_0\left(M\left(A \otimes \K \right)  \right) = K_1\left(M\left(A \otimes \K \right)  \right)= \{0\}$. 
+\end{proposition}
+\begin{empt}\label{k_bott_empt}\cite{blackadar:ko}
+	There are two connections between $K_0$ and $K_1$. First, we have that $K_1\left( A\right)\cong K_0\left(S A\right)$ for any $A$, where% $SA = C_0\left\R, A \right) \cong A \otimes C_0\left( \R\right)$ , and the more difficult 
+	result that $K_0\left( A\right)\cong K_1\left( SA\right)$ (Bott periodicity). And secondly, if $J$ is a (closed
+	two-sided) ideal in $A$, there are connecting homomorphisms from $K_1\left(A/J \right)$  to
+	$K_0\left(J \right)$ and from $K_0\left(A/J \right)$  to
+	$K_1\left(J \right)$, called the index and exponential maps
+	respectively (both denoted $\partial$), making the following six-term sequence exact
+	everywhere:
+	\newline
+	\begin{tikzcd}
+		K_0\left(J \right) \arrow[r, "\iota_*"] & K_0\left(A \right) \arrow[r, "\pi_*"]& K_0\left(A/J \right)\arrow[d, "\partial"]\\
+		K_1\left(A/J \right)\arrow[u, "\partial"] & K_1\left(A\right)\arrow[l, "\pi_*"]& K_1\left(J \right)\arrow[l, "\iota_*"] 
+	\end{tikzcd}
+	\\
+	This is called the fundamental exact sequence of $K$-theory, and is the principal
+	tool used in the calculation of the $K$-groups of standard $C^*$-algebras.
+\end{empt}
+
+%In the special case A = B(H), J = K(H), and K0(K) is identied with Z in thestandard way, the map @ is exactly the map which sends a unitary in the Calkinalgebra to its Fredholm index.Unitaries in a quotient do not lift to partial isometries in general, so thedenition of @ must be stated in the more complicated way given above.
+
+\subsection{Universal coefficient theorem}
+\paragraph*{}	The universal coefficient theorem \cite{blackadar:ko} establishes (in particular) a relationship between $K$ - theory and $K$- homology. 
+\begin{theorem}
+	%	Theorem 15.8.1. 
+	Let $A$ be a $C^*$-algebra. The following conditions are equivalent:
+	\begin{enumerate}
+		\item[(i)]  For every $C^*$-algebra $B$, the algebraic tensor product $A\otimes B$ has a unique
+		$C^*$--cross norm.
+		\item[(ii)]  The identity map from $A$ to $A$ can be approximated pointwise in norm by	completely positive finite-rank contractions.
+		\item[(iii)]  $A^{**}$- is an injective ("hyperfinite") von Neumann algebra.
+		\item[(iv)]  A is $C^*$-amenable: every derivation from $A$ into a dual normal Banach $A$-
+		module is inner.
+	\end{enumerate}
+	A $C^*$-algebra satisfying these conditions is called nuclear.
+\end{theorem}
+
+
+\begin{definition}\label{N_defn}\cite{blackadar:ko}
+	%	Definition 22.3.4.
+	Let $N$ be the smallest class of separable nuclear $C^*$-algebras
+	with the following properties:
+	\begin{enumerate}
+		\item [(N1)] $N$ contains $\C$.
+		\item [(N2)] $N$ is closed under countable inductive limits.
+		\item [(N3)]If $0 \to A \to D \to B \to 0$ is an exact sequence, and two of the terms are
+		in $N$, then so is the third.
+		\item [(N4)] $N$ is closed under $KK$-equivalence.
+	\end{enumerate}
+\end{definition}
+\begin{remark}\label{type_I_N_rem}
+	It is known (cf. \cite{blackadar:ko})	that 	any $C^*$-algebra of type I (cf. Definition \ref{typeI_lem}) is an $N$-algebra.
+\end{remark}
+
+For any separable $C^*$-algebras $A$ and $B$, there are maps
+\bean
+\a  : K_*\left(A \right) \otimes K_*\left(B \right)\to  K_*\left(A \otimes B\right) ,\\
+\b : K^*\left(A \right) \otimes K_*\left(B \right)\to KK^*\left( A, B\right),\\
+\ga : KK^*\left( A, B\right) \to \Hom\left(K_*\left(A \right) , K_*\left(B \right) \right) 
+\eean
+which are natural in $A$ and $B$.
+
+
+These maps are defined using the intersection product. $\a$
+comes from the
+pairing $KK^*\left(\C, A \right) \otimes KK^*\left(\C, B \right)\to  KK^*\left(\C,A \otimes B\right)$. 
+The map $\b$ comes from the pairing $KK^*\left(A, \C \right) \times KK^*\left(\C, B \right) \to KK^*\left(A, B \right)$.
+
+
+Finally, $\ga$ is the adjoint of the pairing $KK^*\left( \C, A\right) \times	KK^*\left(A, B \right)\to KK^*\left( \C, B\right)$.
+%\paragraph{title}
+%$KK^*\left( \C, A\right) \times	KK^*\left(A, \C \right)\to KK^*\left( \C, \C\right)$.
+%\paragraph{title}
+\begin{theorem}
+	\label{uct_thm}\cite{blackadar:ko}
+	%	Theorem 	23.1.1 	
+	(Universal 	Coefficient 	Theorem 	(UCT)).	%[Rosenberg 	and Schochet 1987] 
+	Let 
+	$A$ 
+	and 
+	$B$ 
+	be 
+	separable 
+	$C^*$-algebras, with $A\in N$. Then 
+	there 
+	is 
+	a 
+	short 
+	exact 
+	sequence 
+	\begin{equation}\label{uct_eqn}
+		0\to		\mathrm{\Ext}^1_\Z(K_*(A), K_*(B)) \xrightarrow{\delta} KK^*(A, B) \xrightarrow{\ga} \mathrm{Hom}(K_*(A), K_*(B))\to 0
+	\end{equation}
+	The 
+	map 
+	$\ga$ 
+	has 
+	degree 
+	0 and 
+	$\delta$
+	has 
+	degree 
+	1. The 
+	sequence 
+	is 
+	natural 
+	in 
+	each 
+	variable, and 
+	splits 
+	unnaturally. So 
+	if 
+	$K\left( A\right)$  is 
+	free 
+	or 
+	$K\left( A\right)$ is 
+	divisible, then 
+	$\ga$
+	is 
+	an 
+	isomorphism. 
+\end{theorem}
+\begin{remark}\label{n_alg_rem}
+	The class $N$ of $C^*$-algebras is defined in \cite{blackadar:ko} (Definition 22.3.4).
+\end{remark}
+If $\tau \in KK^1(A, B)$ is represented by extension
+\begin{equation}\nonumber
+	0 \to  B \to D \to A \to  0
+\end{equation}
+then $\gamma$ is given as connecting maps $\partial$ in the associated six-term exact sequence of $K$-theory
+\newline
+\newline
+\begin{tikzpicture}
+	\matrix (m) [matrix of math nodes,row sep=3em,column sep=4em,minimum width=2em]
+	{
+		K_0(B) &    K_0(D)&  {K_0(A)}\\
+		K_1(A)	& K_1(D)   & K_1(B) \\};
+	\path[-stealth]
+	(m-1-1) edge node [above] {} (m-1-2)
+	(m-1-2) edge node [above] {} (m-1-3)
+	(m-2-3) edge node [above] {} (m-2-2)
+	(m-2-1) edge node [right] {$\partial$} (m-1-1)
+	(m-1-3) edge node [right] {$\partial$} (m-2-3)
+	(m-2-2) edge node [above] {}  (m-2-1);
+	
+\end{tikzpicture}
+\newline
+
+If $\gamma(\tau)=0$ for an extension $\tau$ then the six-term $K$-theory exact sequence degenerates into two short exact sequences 
+\begin{equation}\nonumber
+	0 \to K_j(A) \to K_j(D) \to K_j(B) \to 0 \quad (j=0,1)
+\end{equation}
+and thus determines an element $\kappa(\tau)\in \mathrm{\Ext}^1(K_*(A), K_*(B))$. Homomorphism $\delta$ is inverse to $\kappa$.
+\begin{definition}\label{k_hom_defn}\cite{blackadar:ko}
+	If $A$ is a $C^*$-algebra then $K$-\textit{homology} functor $K^*$ is given by $K^*\left( A\right)\bydef KK^*\left( A, \C\right)$. 
+\end{definition}
+\paragraph{!!!}
+\begin{empt}
+	We now show that the intersection product on KK1 generalizes the pairing
+	between $K$-theory and $K$-homology. Let $B$ be a trivially graded $\sigma$-unital $C^*$-algebra. If $p$ is a projection in $Q(B)$, then $p$ defines an element $x \in KK\left(\C, B \right)$  as
+	in 17.6.4. Similarly, if $y \in KK^1\left(B ,\C\right)$ then $y$ may be regarded as an invertible extension $\tau$ of $B$ by  $\K$ (i.e. $\tau B \to Q$) %by 17.6.4. If x 2 M(B)+ with q(x) = p,then e2ix is a unitary in ~B, so ~(e2ix) is a unitary in Q, where ~ is the unitalextension of  to ~B.
+\end{empt}
+\paragraph{!!!}
+\begin{definition}\label{busby_defn}\cite{blackadar:ko}
+	If 
+	\be\label{ext_eqn}
+	0 \to 	B \to D \to A \to 0
+	\ee
+	is an extension of $C^*$-algebra, then natural $*$-homomorphism 
+	\be\label{busby_eqn}
+	A \to Q\left(B \right) \bydef M\left(B \right)/B 
+	\ee
+	is said to be  the \textit{Busby invariant}.
+\end{definition}
+\begin{remark}
+	The {Busby invariant} uniquely defines the extension up to isomorphism.
+\end{remark}
+\begin{empt}\label{busby_k_1_empt}\cite{blackadar:ko}  
+	It is proven that any $x \in K_1\left(A \right)$ corresponds to a class of isomorphism of extension
+	\be\label{ext_k_eqn}
+	0 \to 	\K \to D \to  A \to 0.
+	\ee
+	So $x$ can be represented by the Busby invariant
+	\be\label{busby_k_eqn}
+	A \to Q\left(\K \right) \bydef M\left(\K\right)/\K. 
+	\ee
+\end{empt}
+
+\begin{empt}\label{cirle_k1_empt}\cite{blackadar:ko}
+	
+	For any $C^*$-algebra $A$ there is a natural homomorphism
+	\begin{equation}\label{free_spec_eqn}
+		\gamma: K^1(A) \to \mathrm{Hom}(K_1(A), K_0(\mathbb{C})) \approx \mathrm{Hom}(K_1(A), \mathbb{Z})
+	\end{equation}
+	which is the adjoint of following pairing
+	\begin{equation}\nonumber
+		KK(\mathbb{C}, A) \otimes KK(A, \mathbb{C}) \to KK(\mathbb{C}, \mathbb{C})\cong\Z.
+	\end{equation}
+	On the other hand  the equation \eqref{free_spec_eqn} comes from \eqref{uct_eqn}.
+	If $\tau \in KK^1(A, \mathbb{C})$ is represented by extension
+	\begin{equation}\nonumber
+		0 \to  \mathbb{C} \to D \to A \to  0
+	\end{equation}
+	then $\gamma$ is given as connecting maps $\partial$ in the associated six-term exact sequence of $K$ theory
+	\newline
+	\newline
+	\begin{tikzpicture}
+		\matrix (m) [matrix of math nodes,row sep=3em,column sep=4em,minimum width=2em]
+		{
+			K_0(\mathbb{C}) &    K_0(D)&  {K_0(A)}\\
+			K_1(A)	& K_1(D)   & K_1(\mathbb{C}) \\};
+		\path[-stealth]
+		(m-1-1) edge node [above] {} (m-1-2)
+		(m-1-2) edge node [above] {} (m-1-3)
+		(m-2-3) edge node [above] {} (m-2-2)
+		(m-2-1) edge node [right] {$\partial$} (m-1-1)
+		(m-1-3) edge node [right] {$\partial$} (m-2-3)
+		(m-2-2) edge node [above] {}  (m-2-1);
+		
+	\end{tikzpicture}
+	\newline
+	
+	%\[
+	%\begin{diagram}
+	% \node{ K_0(\mathbb{C})) } \arrow{e}  \node{K_0(D)}  \arrow{e}  %\node{K_0(A)}  \arrow{s,r}{\partial}  \\
+	%\node{K_1(A)} \arrow{n, l}{\partial} \node{K_1(D)} \arrow{w} %\node{K_1(\mathbb{C})} \arrow{w}
+	%\end{diagram}
+	%\]	
+	If $\gamma(\tau)=0$ for an extension $\tau$ then the six-term $K$-theory exact sequence degenerates into two short exact sequences 
+	\begin{equation}\nonumber
+		0 \to K_j(A) \to K_j(D) \to K_j(\mathbb{C}) \to 0 \quad (j=0,1)
+	\end{equation}
+	and thus determines an element $\kappa(\tau)\in \mathrm{\Ext}^1(K_*(A), K_*(\mathbb{C})$. 
+	In result we have a sequence of Abelian group homomorphisms
+	\begin{equation}\label{uct_c_eqn}
+		\mathrm{\Ext}^1(K_0(A), K_0(\mathbb{C})) \to KK^1(A, \mathbb{C}) \to \mathrm{Hom}(K_1(A), K_0(\mathbb{C}))
+	\end{equation}
+	such that composition of the homomorphisms is trivial. Above sequence can be rewritten by following way
+	\begin{equation}\label{uct_c}
+		\mathrm{\Ext}^1(K_0(A), \mathbb{Z}) \xrightarrow{\psi} K^1(A) \xrightarrow{\varphi} \mathrm{Hom}(K_1(A), \mathbb{Z})).
+	\end{equation}
+	If $G$ is an Abelian group that 
+	\begin{equation}\nonumber
+		\mathrm{\Ext}^1(G, \mathbb{Z}) = \mathrm{\Ext}^1(G_{tors}, \mathbb{Z}),
+	\end{equation}
+	\begin{equation}\nonumber
+		\mathrm{Hom}(G, \mathbb{Z}) =  \mathrm{Hom}(G / G_{tors}, \mathbb{Z})).
+	\end{equation}
+	From (\ref{uct_c}) it follows that $K^1(A)$ depends on $K_0(A)_{tors}$ and $K_1(A)/K_1(A)_{tors}$. We say that dependence \eqref{uct_c} on $K_0(A)_{tors}$ is a {\it torsion special case} and dependence (\ref{free_spec_eqn}) of $K^1(A)$ on $K_1(A)/K_1(A)_{tors}$ is a {\it free special case}.
+	
+	\subsection{Suspensions, mapping cones and Puppe sequences}
+	\begin{definition}\label{suspension_defn}\cite{blackadar:ko}
+		%Definition 8.2.1.
+		The \textit{suspension} of $A$, denoted $SA$, is
+		\be
+		\left\{f : \R \to A\left|f \quad \mathrm{continuous}, \quad \lim_{x \to \infty }\left\|f\left( x\right)= 0  \right\| \right.\right\}
+		\ee
+		with pointwise  operations and sup norm, $SA$ is a local Banach algebra which is
+		complete if $A$ is; if $A$ is a $C^*$-algebra, then so is $SA \cong C_0\left( \R\right) \otimes A$. We also say that 	$SA$ is the \textit{algebraic suspension}.
+	\end{definition}
+	\begin{theorem}\label{suspension_thm}\cite{blackadar:ko}
+		%Theorem 8.2.2. 
+		$K_1(A)$ is naturally isomorphic to $K_0(SA)$, i .e. there is an isomorphism $\th_A$ : $K_1(A)\to  K_0\left(SA \right)$ such that, whenever $\phi: A\to B$, the
+		following diagram commutes:
+		\newline
+		\begin{tikzcd}
+			K_1\left(A \right) \arrow[r, "K_1\left(\phi \right)" ]  \arrow[d, "\th_A" ]& K_1\left(B \right)\arrow[d, "\th_B" ]\\ 
+			K_0\left(SA \right) \arrow[r, "K_0\left(\phi \right)" ] & K_0\left(SB \right)
+		\end{tikzcd}
+		\\
+		(In the language of category theory, $\th$ gives an invertible natural transformation
+		from $K_1$ to $K_0\circ S$).
+	\end{theorem}
+	
+	\begin{definition}\label{mapping_cone_defn}\cite{blackadar:ko}
+		%Definition 19.4.1. 
+		\begin{enumerate}
+			\item[(a)] If $A$ is a (graded) $C^*$-algebra, the \textit{cone} of $A$, denoted	$CA$, is the (graded) $C^*$-algebra $A \hat \otimes C\left(\left[0, 1\right) \right)  \cong C_0\left(\left[0, 1\right), A \right)$ (with the obvious grading).
+			\item[(b)] If $\phi: A\to B$ is a (graded) $*$-homomorphism, then the \textit{mapping cone} of $\phi$,
+			denoted $C_\phi$, is the (graded) $C^*$-subalgebra $\left\{\left. \left(x, f \right) \in A\oplus CB\right| \phi\left(x\right) = f\left(0 \right)  \right\}$ of $A\oplus CB$
+		\end{enumerate}
+		
+		The mapping cone construction is an important example of a pullback.
+		
+	\end{definition}
+	There are maps $p: C_\phi\to A$ and $\iota : SB \to C_\phi$ given by $p(x, f) = x$, $\iota (f) =(0, f)$. (We identify $SB$ with $C_0((0, 1);B)$).
+	There is a standard short exact sequence 
+	\be\label{cone_ip_eqn}
+	0 \to SB \xrightarrow{\iota} C_\phi \xrightarrow{p} A \to 0
+	\ee
+	associated to $C_\phi$. The mapping cone construction is natural in $A$ and $B$, i.e. if
+	we have a commutative diagram
+	\newline
+	\begin{tikzcd}
+		A_1 \arrow[r, "\phi"] \arrow[d, "f"]   & B_1 \arrow[d, "g"] \\
+		A_2  \arrow[r, "\psi"] & B_2
+	\end{tikzcd}
+	\\
+	there is a map  $\om : C_\phi \to C_\psi$  making the following diagram commutative:
+	\newline
+	\begin{tikzcd}
+		0 \arrow[r] &SB_1 \arrow[r]\arrow[d, "Sg"]   & C_\phi \arrow[d, "\om"] \arrow[r] & A_1 \arrow[d, "f"]\arrow[r] & 0\\
+		0  \arrow[r] & SB_2 \arrow[r]& C_\psi \arrow[r] & A_2 \arrow[r]& 0
+	\end{tikzcd}
+	
+	\begin{theorem}\label{puppe_sequence_thm}\cite{blackadar:ko}
+		%Theorem 19.4.3 
+		(Puppe Sequences). Let $A$, $B$, $D$ be graded $C^*$-algebras and  $\phi: A\to B$ a graded $*$-homomorphism. Then the following sequences are exact: 
+		\bean
+		KK\left(D, SA  \right)\xrightarrow{S{\phi^*}} KK\left(D, SB  \right)\xrightarrow{\iota^*} KK\left(D, C_\phi \right)\xrightarrow{p^*} KK\left(D, A  \right)\xrightarrow{\phi^*}KK\left(D, B  \right),\\
+		KK\left(B,D  \right)\xrightarrow{\phi^*} KK\left(A, D \right)\xrightarrow{p^*} KK\left( C_\phi, D \right)\xrightarrow{\iota^*} KK\left(SB, D \right)\xrightarrow{S{\phi^*}}KK\left(SA,D  \right).
+		\eean
+		
+	\end{theorem}
+\end{empt}
+
+\subsection{Fredholm picture of $KK$-theory}
+Let $A$ be an  unital, trivially
+graded $C^*$-algebra and $B$ is a $\sigma$-unital and trivially graded. We may identify $B\left(\ell^2\left( B\right)  \right)$  with $\mathbb{M}_2\left(  M\left( B \otimes \K\right)\right)$
+, with the diagonal-off diagonal grading.% as in 14.1.2(a). 
+With this identification, $\phi \bydef \left(\phi_0, \phi_1 \right)$ , where $\phi_j$ is a unital homomorphism from $A$ to $M\left( B \otimes \K\right)$, and
+\bean
+F \bydef \begin{pmatrix}
+	0 & T^*\\
+	T & 0
+\end{pmatrix}
+\eean
+for some $T \in  M\left( B \otimes \K\right)$ with $\left\|T \right\|\le 1$ . The intertwining conditions for $F$ and
+$\phi$ become $T^*T -1, ~ TT^* - 1, ~ T\phi_1\left(a \right) - \phi_0\left(a \right) \in B\otimes \K$
+for all $a \in A$. The
+equivalence relation $\sim_h$ is homotopy of triples $\left(\phi_0, \phi_1, T \right)$   (with strong-operator
+continuity).% oh [resp. c] is generated by unitary equivalence, norm-homotopy[resp. compact perturbation] of T, and adding on degenerate triples (where T isa unitary exactly intertwining 0 and 1).
+A Kasparov module in the Fredholm picture is often denoted by a triple
+$\left(E^{(0)}\oplus E^{(1)},\phi^{(0)}\oplus \phi^{(1)}  \right) $, where $T \in B\left(E^{(0)}, E^{(1)} \right)$ is an operator with the
+right algebraic and intertwining properties as above. Modules expressed in this
+way give the \textit{Fredholm picture} of $KK(A,B)$.
+\subsection{$KK$-equivalence}
+\begin{definition}
+	%Definition 19.1.1. 
+	An element $x \in KK(A,B)$ is a $KK$-\textit{equivalence} if there is
+	$y \in  KK\left( B, A\right)$  with $xy = 1_A$, $yx = 1_B$. $A$ and $B$ are $KK$-\textit{equivalent} if there
+	exists a $KK$-equivalence in $KK(A,B)$.
+\end{definition}
+
+If $x \in KK\left(A, B \right)$  is a $KK$-equivalence, then for any $D$, $x \hat \oplus_B \left(\cdot \right) KK\left(B, D \right) KK\left(A, D \right)$
+and $\left(\cdot \right)\hat \otimes x :  KK\left(D, A \right) \to KK\left(D, B \right)$ are isomorphisms; these
+isomorphisms are natural in $D$ by associativity. So $KK$-equivalent $C^*$-algebras
+"behave identically" with regard to $KK$-theory. In particular, if $A$ and $B$ are
+trivially graded, right multiplication by $x$ gives an isomorphism from $K_j\left( B\right)\bydef  KK^j\left( \C, B\right)$ , and left multiplication by $y$ gives an isomorphism from $Ext_j\left( A\right)^{-1}  = KK^j\left(A, \C \right)$  to $Ext_j\left( B\right)^{-1}  = KK^j\left(B, \C \right)$
+If $x \in KK\left( A, B\right)$  is a $KK$-equivalence with inverse $y$, then $y\check \otimes_A \left(\cdot  \right) \hat \otimes _B y$
+a ring-isomorphism from $KK\left( A, A\right)$ onto $KK\left( B, B\right)$
+Note that the notion of $KK$-equivalence is only defined for separable %C*$
+algebras.
+
+\subsection{Equivariant theory}\label{equiv_k_sec}
+\paragraph*{}
+Let $A$ be a $C^*$-algebra, $G$ a locally compact group, and a continuous homomorphism
+from $G$ into $\Aut\left( A\right)$ , the group of *-automorphisms of $A$ with the
+topology of pointwise norm-convergence. A \textit{covariant representation} of the \textit{covariant
+	system} $\left( A, G, \a\right)$ is a pair of representations $\left(\pi, \rho \right)$  of $A$ and $G$ on the
+same Hilbert space such that $\rho\left(g \right) \pi\left( a\right) \left(\rho \right)^* =\pi\left( ga\right)$  for all $a \in A$, $g \in G$,
+Let $\left( A, G, \a\right)$  be a covariant system, with $A$ unital. There is an obvious
+binary operation on the set of projective $\left( A, G, \a\right)$ -modules, direct sum. There is a category of $\mathbb{V}^G\left( A\right) $ of projective  $\left( A, G, \a\right)$ -modules
+
+\begin{definition}\label{equiv_k_defn}
+	$K^G_0\left( A\right) $ is the Grothendieck group of $\mathbb{V}^G\left( A\right)$.
+\end{definition}
+
+\begin{definition}\label{repr_ring_defn}
+	%Definition 11.1.3. 
+	The representation ring $R\left(G \right)$  of $G$ is the ring whose elements
+	are formal differences of equivalence classes of finite-dimensional representations
+	of $G$, with direct sum and tensor product as the ring operations. The
+	trivial one-dimensional representation is the multiplicative identity. If $G$ is a finite group then 
+	By decomposing a representation into a direct sum of irreducibles, the additive
+	group of $R\left(G \right)$  can be identified with $K_0\left(\Z\left[G\right] \right)$.
+\end{definition}
+\begin{theorem}\label{equiv_k_thm}
+	Let $\left( A, G, \a\right)$ be a covariant system (with $G$ compact). There
+	is a natural isomorphism $K^G_0\left( A\right) \cong K_0\left(A\rtimes  G\right)$.
+\end{theorem}
+\begin{remark}\label{k_repr_rem}
+	$K^G_0 (A)$ is not only an Abelian group; it has a natural structure as an $R(G)$-
+	module, with the action of $\left[W\right]$ sending $p(V \otimes A)$ to $\left(1 \otimes p \right) \left(W\otimes V\otimes A \right)$
+	Note that if $\C$ is given the trivial $G$-action, then $K_0^G\left(\C \right)\cong R\left(G \right)$.
+\end{remark}
+\begin{proposition}\label{k_repr_prop}
+	%Proposition 11.5.2. 
+	$K^G_0$ is a functor from unital covariant $G$-systems to $R(G)$-
+	modules.
+\end{proposition} 
+
+
+
+\begin{theorem}\label{kk_pairing_thm}
+	%Theorem 20.3.1.   
+	Let $A_1$, $A_2$, $B_1$, $B_2$, $D$,  be G-algebras. Then there is a bilinear
+	pairing
+	\be\label{kk_pairing_eqn}
+	\hat \otimes_D: KK^m_G\left(A_1, B_1 \hat \otimes D \right) \times KK^n_G\left(D \hat \otimes A_2, B_2 \right) \to KK^{m+n}\left(A_1 \hat \otimes A_2, B_1 \hat \otimes B_2 \right) 
+	\ee
+	which is associative and functorial in all possible senses.
+\end{theorem}
+
+\begin{theorem}
+	%Theorem 20.4.5.
+	For any $A$ and $B$, $KK_G\left(A, B \right)$  is an $R_0\left(G \right)$ -module via intersection product. Functoriality of $KK_G$ and the bilinearity of the product respect the module structure, i.e. $KK_G$ is a bifunctor from pairs of $G$-algebras
+	to $R_0\left( G\right)$ -modules. Similarly, $KK^*_G$
+	is a bifunctor from pairs of $G$-algebras to
+	graded $R_*\left(G \right)$ -modules. $KK_G\left(A, A \right)$  is an $R_0\left( G\right)$-algebra; $KK^*_G\left(A, A \right)$ 
+	is a graded
+	$R_*\left( G\right)$-algebra.
+\end{theorem}
+\subsection{Miscellany}	
+
+\begin{proposition}\label{nt_khom_prop}\cite{had:ntk,sudo:ntk}
+	%Proposition 5. 
+	For $0\le \th \le 1$, the $K$-homology groups of the $C\left(\T^2_\th \right)$ are $K^j\left(C\left(\T^2_\th \right) \right)\bydef  KK^j\left( C\left(\T^2_\th \right), \C\right) \cong \Z^2$.
+	
+	
+\end{proposition}
+
+\
 \subsection{Inductive limits of $C^*$-algebras}
 \begin{definition}\label{principal_defn}\cite{takeda:inductive}
 	An  injective $*$-homomorphism  $\phi: A \hookto B$ of unital $C^*$-algebras is said to be \textit{unital} if and only if $\phi\left(1_A\right)= 1_B$. 
@@ -11212,17 +11841,7 @@ The questions we would like to address in this picture concern the cohomogical e
 	\item we must assume that the brane volume is \emph{compact} at any instant of time, thus, e.g. for $S = \mathbb{R}^{1,3} \times X$, the brane must be a particle in the non-compact directions $\mathbb{R}^{1,3}$; in the other cases we cannot describe the D-brane charge as a homology cycle conserved in time;
 	\item the equations are not Lorentz-invariant, since the whole world-volume is non-compact and we cannot have a global formulation.
 \end{itemize}
-The second question arises also in classical electromagnetism, since the world-line of a particle is not compact, while the first is specific to D-brane theory. We now introduce suitable homology and cohomology theories in order to solve these problems.
-
-
-
-\section{Miscellany}
-	\begin{proposition}\label{nt_khom_prop}\cite{had:ntk,sudo:ntk}
-		%Proposition 5. 
-		For $0\le \th \le 1$, the $K$-homology groups of the $C\left(\T^2_\th \right)$ are $K^j\left(C\left(\T^2_\th \right) \right)\bydef  KK^j\left( C\left(\T^2_\th \right), \C\right) \cong \Z^2$.
-	
-	\end{proposition}
-	
+The second question arises also in classical electromagnetism, since the world-line of a particle is not compact, while the first is specific to D-brane theory. We now introduce suitable homology and cohomology theories in order to solve these problems.	
 		\end{appendices}
 	
 	
