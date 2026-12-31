@@ -729,10 +729,16 @@ One could consider the Gelfand space to contain hypothetical {\it Einstein’s  gh
 
 Although Einstein’s ghosts do not physically exist, they provide useful invariants.
 The use of hypothetical objects is typical in modern physics. For example Faddeev–Popov ghosts \cite{chen_fp}  are extraneous fields which are introduced into gauge quantum field theories to maintain the consistency of the path integral formulation.
-Tachyonic particle travels faster than light. The faster-than-light particles cannot exist because they are inconsistent with the known laws of physics. If such particles did exist, they perhaps could be used to send signals faster than light and into the past. According to the theory of relativity, this would violate causality, leading to logical paradoxes such as the grandfather paradox. Nevertheless, particle physicists continue to use the term "tachyon" when discussing tachyonic fields, including in the context of tachyon condensation \cite{sen_tachyon}..
+%Tachyonic particle travels faster than light. The faster-than-light particles cannot exist because they are inconsistent with the known laws of physics. If such particles did exist, they perhaps could be used to send signals faster than light and into the past. According to the theory of relativity, this would violate causality, leading to logical paradoxes such as the grandfather paradox. Nevertheless, particle physicists continue to use the term "tachyon" when discussing tachyonic fields, including in the context of tachyon condensation \cite{sen_tachyon}..
 
 
-Any physical phenomenon described by a noncommutative $C^*$-algebra is equivalent to a phenomenon described by the Gelfand space.
+Any physical phenomenon described by a noncommutative $C^*$-algebra is equivalent to a phenomenon described by the Gelfand space. Actual physics predictions  can be obtained from classical geometry constructions followed by the exclusion of Einstein's ghosts.
+
+One of the most important tasks of physics is the elimination  the ultraviolet divergences
+of quantum field theory. It was suggested very early on by the founding fathers of quantum mechanics, most notably
+Heisenberg, in the pioneering days of quantum field theory that one could use a noncommutative
+structure for spacetime coordinates at very small length scales to introduce an effective ultraviolet
+cutoff (cf. \cite{szabo_qft}). An  equivalent way of cutoff is the exclusion of the influence of  Einstein’s ghosts.
 
 Modern physical research employs both a commutative (geometric) and a non-commutative (algebraic) description. The geometric description involves points; however, these points may lack physical meaning, as defining the position of a point requires the use of test particles. However, test particles may correspond to non-commuting operators in a Hilbert space.
 
@@ -2140,6 +2146,8 @@ where $\sX_A \bydef  \mathfrak{Gelfand}\left(A \otimes \K \right)\times \R^{1-p}
 which states the required by this theorem natural equivalence of functors.
 \end{proof}
 
+
+
 \subsection{Multiplicative structures}
 \paragraph{} The Appendix \ref{mult_k_sec} describes the internal cup  product on the topological $K$-theory given by 
 \be\label{k_top_p_eqn}
@@ -2203,6 +2211,27 @@ The  cohomological internal cup product $\smile_{\mathrm{coh}}$ satisfies to the
  	(ii) Follows from the Corollary \ref{commut_cohom_cor}.\\
  	(iii) Can be deduced from the diagram \eqref{funct_cup_eqn}.
  \end{proof}
+ 
+ \begin{empt}!!!!
+ 	
+ 	From \eqref{gen_form_eqn}
+ 	\be\label{gen_c_eqn}
+ 	KK\left(\C , B_1 \right) \widehat \otimes 1_{B_2}\in KK\left(B_2, B_1 \widehat \otimes B_2 \right) 
+ 	\ee 
+ \end{empt}
+ \begin{theorem}\label{kunn_tp_thm!}!!!\cite{blackadar:ko}
+ 	%Theorem 23.1.3 (Kunneth Theorem for Tensor Products (KTP)).[Schochet 1982] 
+ 	Let A and B be $C^*$-algebras, with $A \in  N$. Then there is a short
+ 	exact sequence
+ 	\be
+ 	0 \to K^*\left(A \right) \otimes K_*\left(B \right)\xrightarrow{\a} K^*\left(A\otimes  B \right) \xrightarrow{\sigma} \mathrm{Tor}^{\Z}\left( K_*\left( A\right) , K_*\left(B \right) \right) \to 0
+ 	\ee
+ 	The map $0$ has degree $1$ and has degree 1. The sequence is natural in each
+ 	variable, and splits unnaturally. So if $K_*\left( A\right)$  or $K_*\left( B\right)$ is torsion-free, $\a$ is an
+ 	isomorphism.
+ \end{theorem}
+ 
+ 
  
 \subsection{Graded $K$-theoretic ring}
 \paragraph{} It is known (cf. Appendix \ref{mult_k_sec}) that the topological  $K$-theory yields a contravariant  functor from the category  locally compact spaces  to the category of graded rings. Here we extend the domain of this functor.
@@ -2482,8 +2511,10 @@ If both $A$ and $B$ is are separable $C^*$-algebras then  for any nondegenerate 
 The explained here method of calculation of $K$-homology is an analog of the Alexander duality theorem (cf. Theorem \ref{al_dual_therem}). In both cases we consider an inclusion to ambient spaces $(\mathfrak{Gelfand}\left( Q\left( \H\right)\right)$ and $\R^n$. Then homology groups become cohomology groups of complements.
 \end{remark}
 
-\subsection{$KK$-theory}!!!
+\subsection{$KK$-theory}
 \paragraph{}
+
+
 
 
 \section{Algebraic topology of the noncommutative torus}
@@ -9400,10 +9431,10 @@ product.
 	
 \end{theorem}
 \begin{corollary}\label{kk_ext_cor}\cite{kasparov_ext}
-	%COROLLARY 3. 
+	%COROLLARY 3. 56 568
 	The $K$-functor $KK^p\left( E, D\right)$  for the algebra $D$, obtained as a result of the
-	extension $\{0\} \hookto B_1 \hookto D \onto A\onto \{0\}$ (where $B_1 = B$ or  $\K\times B$, and the algebras $A$ and $E$ are
-	nuclear and separable) depends only on the class $\a \in KK^1\left(A,B \right)$  determined by this extension. An analogous assertion holds for $KK^J\left(D, E \right)$  in the case where $D$ is nuclear and separable.
+	extension $\{0\} \hookto B_1 \hookto D \onto A\onto \{0\}$ (where $B_1 = B$ or  $\K\otimes B$, and the algebras $A$ and $E$ are
+	nuclear and separable) depends only on the class $\a \in KK^1\left(A,B \right)$  determined by this extension. An analogous assertion holds for $KK^p\left(D, E \right)$  in the case where $D$ is nuclear and separable.
 \end{corollary}
 
 \begin{corollary}\label{comm_impl_cor}\cite{ros_scho_ku_u}
@@ -9413,7 +9444,14 @@ commutative $C^*$-algebra $C$ with $\hat C^\sim$ finite-dimensional. If $K_*\lef
 one may take $\hat C^\sim$ to be a finite (3-dimensional) cell complex. Any two
 algebras in $N$. with the same (abstract) $K$-groups are $KK$-equivalent.
 \end{corollary}
-
+\begin{empt}\label{gen_form_empt}\cite{blackadar:ko} %180 194 PAGE
+Let $A_1, A_2, B_1, B_2$ and $D$ be graded $C^*$-algebras with $A_1$ and $A_2$ separable and $B_1$
+and $D$ $\sigma$-unital, and let $x \in KK\left( A_1, B_1 \widehat\otimes D \right)$, $~y \in KK\left(D \widehat \otimes A_2, B_2 \right)$ We define $x \widehat \otimes_D y$ to be the composite
+\be\label{gen_form_eqn}
+\left( x \widehat \otimes 1_{A_2}\right)\widehat \otimes_E \left( 1_{{}B_1} \widehat \otimes y\right) \in KK\left( A_1\widehat \otimes A_2, B_1\widehat \otimes B_2 \right) 
+\ee
+where $E \bydef B_1 \widehat \otimes D \widehat \otimes A_2$.  % This makes sense since A2 (x) 2 KK(A1 ^A2; B1 ^D ^A2) and B1 (y) 2 KK(B1 ^D ^A2; B1 ^B2).
+\end{empt}
 \begin{theorem}\cite{blackadar:ko}
 	%Theorem 23.1.1 (Universal Coefficient Theorem (UCT)). [Rosenbergand Schochet 1987]
 	Let $A$ and $B$ be separable $C^*$-algebras, with $A \in N$ (cf. Definition \ref{N_defn}), and suppose $K_*\left( A\right) $ or $K_*\left( B\right)$
@@ -9437,12 +9475,12 @@ algebras in $N$. with the same (abstract) $K$-groups are $KK$-equivalent.
 	isomorphism.
 \end{theorem}
 
-\begin{theorem}\cite{blackadar:ko}
+\begin{theorem}\label{kunn_tp_thm}\cite{blackadar:ko}
 %Theorem 23.1.3 (Kunneth Theorem for Tensor Products (KTP)).[Schochet 1982] 
 Let A and B be $C^*$-algebras, with $A \in  N$. Then there is a short
 exact sequence
 \be
-	0 \to K^*\left(A \right) \otimes K_*\left(B \right)\xrightarrow{\a} K*\left(A\otimes  B \right) \xrightarrow{\sigma} \mathrm{Tor}^{\Z}\left( K_*\left( A\right) , K_*\left(B \right) \right) \to 0
+	0 \to K^*\left(A \right) \otimes K_*\left(B \right)\xrightarrow{\a} K^*\left(A\otimes  B \right) \xrightarrow{\sigma} \mathrm{Tor}^{\Z}\left( K_*\left( A\right) , K_*\left(B \right) \right) \to 0
 \ee
 The map $0$ has degree $1$ and has degree 1. The sequence is natural in each
 variable, and splits unnaturally. So if $K_*\left( A\right)$  or $K_*\left( B\right)$ is torsion-free, $\a$ is an
@@ -12209,6 +12247,9 @@ Kay Schwieger, Stefan Wagner. \textit{Noncommutative Coverings of Quantum Tori}.
 		\bibitem{spanier:at} E.H. Spanier. {\it Algebraic Topology.} McGraw-Hill. New York. 1966.
 		
 \bibitem{sen_tachyon} Ashoke Sen, Barton Zwiebach. {\it Tachyon condensation in string field theory} 	arXiv:hep-th/9912249, 1999.
+
+\bibitem{szabo_qft}Richard J. Szabo. {\it Quantum field theory on noncommutative spaces}. Available online at www.sciencedirect.com. Physics Reports 378 (2003) 207 – 299, 2003.
+
 		
 \bibitem{counter_topology}	Lynn Arthur Steen,
 J. Arthur Seebach. \textit{Counterexamples in topology}, Springer-Verlag,
